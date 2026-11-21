@@ -1,0 +1,180 @@
+{
+  "evaluation_id": "7f8b36f0c6f7645fe59e177f09ceb2ded01fabd59ef3879751c85ac908b258a4",
+  "labels": [
+    {
+      "pair_id": "shape_pair_001",
+      "color": 0.5,
+      "shape": 0.75
+    },
+    {
+      "pair_id": "shape_pair_002",
+      "color": 1,
+      "shape": 0.75
+    },
+    {
+      "pair_id": "shape_pair_003",
+      "color": 1,
+      "shape": 1
+    },
+    {
+      "pair_id": "shape_pair_004",
+      "color": 0.5,
+      "shape": 0.5
+    },
+    {
+      "pair_id": "shape_pair_005",
+      "color": 0.5,
+      "shape": 0.5
+    },
+    {
+      "pair_id": "shape_pair_006",
+      "color": 0.5,
+      "shape": 0.75
+    },
+    {
+      "pair_id": "shape_pair_015",
+      "color": 0.75,
+      "shape": 0.75
+    },
+    {
+      "pair_id": "shape_pair_021",
+      "color": 0.5,
+      "shape": 0.75
+    },
+    {
+      "pair_id": "shape_pair_022",
+      "color": 1,
+      "shape": 1
+    },
+    {
+      "pair_id": "shape_pair_023",
+      "color": 0.75,
+      "shape": 1
+    },
+    {
+      "pair_id": "shape_pair_024",
+      "color": 0.5,
+      "shape": 1
+    },
+    {
+      "pair_id": "shape_pair_025",
+      "color": 1,
+      "shape": 1
+    },
+    {
+      "pair_id": "shape_pair_026",
+      "color": 1,
+      "shape": 0.5
+    },
+    {
+      "pair_id": "shape_pair_027",
+      "color": 0.25,
+      "shape": 0.5
+    },
+    {
+      "pair_id": "shape_pair_028",
+      "color": 0.25,
+      "shape": 0.5
+    },
+    {
+      "pair_id": "shape_pair_029",
+      "color": 0,
+      "shape": 0.5
+    },
+    {
+      "pair_id": "shape_pair_030",
+      "color": 0.75,
+      "shape": 0.5
+    },
+    {
+      "pair_id": "shape_pair_031",
+      "color": 0.5,
+      "shape": 0.25
+    },
+    {
+      "pair_id": "shape_pair_032",
+      "color": 0.25,
+      "shape": 0.75
+    },
+    {
+      "pair_id": "shape_pair_033",
+      "color": 0.25,
+      "shape": 0.75
+    },
+    {
+      "pair_id": "shape_pair_034",
+      "color": 0,
+      "shape": 0.25
+    },
+    {
+      "pair_id": "shape_pair_035",
+      "color": 0.25,
+      "shape": 0.75
+    },
+    {
+      "pair_id": "shape_pair_036",
+      "color": 0,
+      "shape": 0.75
+    },
+    {
+      "pair_id": "shape_pair_037",
+      "color": 0,
+      "shape": 0.75
+    },
+    {
+      "pair_id": "shape_pair_038",
+      "color": 0,
+      "shape": 0.75
+    },
+    {
+      "pair_id": "shape_pair_039",
+      "color": 0.75,
+      "shape": 0.75
+    },
+    {
+      "pair_id": "shape_pair_040",
+      "color": 1,
+      "shape": 1
+    },
+    {
+      "pair_id": "shape_pair_041",
+      "color": 0,
+      "shape": 0.75
+    },
+    {
+      "pair_id": "shape_pair_042",
+      "color": 0.75,
+      "shape": 0.5
+    },
+    {
+      "pair_id": "shape_pair_043",
+      "color": 1,
+      "shape": 0.75
+    },
+    {
+      "pair_id": "shape_pair_044",
+      "color": 1,
+      "shape": 0.75
+    },
+    {
+      "pair_id": "shape_pair_045",
+      "color": 0.25,
+      "shape": 1
+    },
+    {
+      "pair_id": "shape_pair_047",
+      "color": 1,
+      "shape": 0.75
+    },
+    {
+      "pair_id": "shape_pair_059",
+      "color": 0.25,
+      "shape": 0.75
+    },
+    {
+      "pair_id": "shape_pair_061",
+      "color": 0.25,
+      "shape": 1
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "snapshot_id": "c9cadbd5e84c6abfebab74f4d31abdb033b26003524abd1243125df9ce22f423",
+  "queries": 500,
+  "repeats": 3,
+  "exact_matches": 1500,
+  "median_tree_seconds": 0.006051500000467058,
+  "median_numpy_scan_seconds": 0.0023352499993052334,
+  "mean_tree_distance_calls": 445.916,
+  "scope": "Loaded identical 500-image snapshot; excludes DB, extraction, model, export."
+}

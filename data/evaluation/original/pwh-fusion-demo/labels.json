@@ -1,0 +1,215 @@
+{
+  "evaluation_id": "4cfef8936a15d55ca7e369b84caab1faa0333471c22f6e312a5e493d040e90e0",
+  "labels": [
+    {
+      "pair_id": "fusion_demo_pair_005",
+      "color": 1,
+      "shape": 0
+    },
+    {
+      "pair_id": "fusion_demo_pair_010",
+      "color": 0.5,
+      "shape": 0.25
+    },
+    {
+      "pair_id": "fusion_demo_pair_011",
+      "color": 0.75,
+      "shape": 0.5
+    },
+    {
+      "pair_id": "fusion_demo_pair_013",
+      "color": 0.75,
+      "shape": 0.25
+    },
+    {
+      "pair_id": "fusion_demo_pair_014",
+      "color": 0.25,
+      "shape": 0.25
+    },
+    {
+      "pair_id": "fusion_demo_pair_015",
+      "color": 0.5,
+      "shape": 0.25
+    },
+    {
+      "pair_id": "fusion_demo_pair_017",
+      "color": 0.75,
+      "shape": 0.25
+    },
+    {
+      "pair_id": "fusion_demo_pair_020",
+      "color": 0.75,
+      "shape": 0.5
+    },
+    {
+      "pair_id": "fusion_demo_pair_021",
+      "color": 0.25,
+      "shape": 0.25
+    },
+    {
+      "pair_id": "fusion_demo_pair_025",
+      "color": 0.5,
+      "shape": 0.25
+    },
+    {
+      "pair_id": "fusion_demo_pair_026",
+      "color": 1,
+      "shape": 1
+    },
+    {
+      "pair_id": "fusion_demo_pair_027",
+      "color": 1,
+      "shape": 1
+    },
+    {
+      "pair_id": "fusion_demo_pair_028",
+      "color": 1,
+      "shape": 1
+    },
+    {
+      "pair_id": "fusion_demo_pair_029",
+      "color": 1,
+      "shape": 1
+    },
+    {
+      "pair_id": "fusion_demo_pair_030",
+      "color": 1,
+      "shape": 1
+    },
+    {
+      "pair_id": "fusion_demo_pair_031",
+      "color": 1,
+      "shape": 1
+    },
+    {
+      "pair_id": "fusion_demo_pair_038",
+      "color": 0.75,
+      "shape": 1
+    },
+    {
+      "pair_id": "fusion_demo_pair_039",
+      "color": 0.5,
+      "shape": 0.75
+    },
+    {
+      "pair_id": "fusion_demo_pair_040",
+      "color": 0.5,
+      "shape": 0.75
+    },
+    {
+      "pair_id": "fusion_demo_pair_041",
+      "color": 0.75,
+      "shape": 1
+    },
+    {
+      "pair_id": "fusion_demo_pair_042",
+      "color": 0.75,
+      "shape": 0.75
+    },
+    {
+      "pair_id": "fusion_demo_pair_043",
+      "color": 0.5,
+      "shape": 0.75
+    },
+    {
+      "pair_id": "fusion_demo_pair_044",
+      "color": 0.25,
+      "shape": 0.5
+    },
+    {
+      "pair_id": "fusion_demo_pair_054",
+      "color": 0.25,
+      "shape": 0.5
+    },
+    {
+      "pair_id": "fusion_demo_pair_067",
+      "color": 1,
+      "shape": 1
+    },
+    {
+      "pair_id": "fusion_demo_pair_074",
+      "color": 1,
+      "shape": 0.5
+    },
+    {
+      "pair_id": "fusion_demo_pair_079",
+      "color": 1,
+      "shape": 0.75
+    },
+    {
+      "pair_id": "fusion_demo_pair_080",
+      "color": 1,
+      "shape": 0.75
+    },
+    {
+      "pair_id": "fusion_demo_pair_081",
+      "color": 0.75,
+      "shape": 0.75
+    },
+    {
+      "pair_id": "fusion_demo_pair_082",
+      "color": 1,
+      "shape": 0.75
+    },
+    {
+      "pair_id": "fusion_demo_pair_083",
+      "color": 1,
+      "shape": 0.5
+    },
+    {
+      "pair_id": "fusion_demo_pair_084",
+      "color": 1,
+      "shape": 0.75
+    },
+    {
+      "pair_id": "fusion_demo_pair_085",
+      "color": 0.75,
+      "shape": 0.75
+    },
+    {
+      "pair_id": "fusion_demo_pair_086",
+      "color": 0.75,
+      "shape": 1
+    },
+    {
+      "pair_id": "fusion_demo_pair_087",
+      "color": 1,
+      "shape": 0.75
+    },
+    {
+      "pair_id": "fusion_demo_pair_088",
+      "color": 0.75,
+      "shape": 0.75
+    },
+    {
+      "pair_id": "fusion_demo_pair_089",
+      "color": 0.75,
+      "shape": 0.75
+    },
+    {
+      "pair_id": "fusion_demo_pair_090",
+      "color": 0.75,
+      "shape": 0.5
+    },
+    {
+      "pair_id": "fusion_demo_pair_091",
+      "color": 0.75,
+      "shape": 0.75
+    },
+    {
+      "pair_id": "fusion_demo_pair_092",
+      "color": 0.75,
+      "shape": 0.75
+    },
+    {
+      "pair_id": "fusion_demo_pair_093",
+      "color": 0.75,
+      "shape": 0.75
+    },
+    {
+      "pair_id": "fusion_demo_pair_094",
+      "color": 0.75,
+      "shape": 0.75
+    }
+  ]
+}

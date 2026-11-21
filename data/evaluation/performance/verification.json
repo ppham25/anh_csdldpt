@@ -1,0 +1,63 @@
+{
+  "gui_default": "C70",
+  "shared_worker_pid_across_requests": true,
+  "grouped_demo_output_path_verified": true,
+  "repeated_top5_identical": true,
+  "gui_runtime_feature_cache_hits": true,
+  "keep_fill_review_flow_verified": true,
+  "review_choices_are_synthetic_fixtures_not_quality_labels": true,
+  "review_reuses_prepared_files": true,
+  "worker_stopped_on_gui_close": true,
+  "automatic_mask_checks": {
+    "0": {
+      "query": "demo_green_rect",
+      "raw_mask_exact": true
+    },
+    "1": {
+      "query": "demo_champagne",
+      "raw_mask_exact": true
+    },
+    "2": {
+      "query": "demo_green_rect",
+      "raw_mask_exact": true
+    }
+  },
+  "source_sha256": {
+    "scripts/pwh_session.py": "dced822447db37be057255206037f61fd415bc75b0b80d82f46f255aa19cc826",
+    "scripts/demo_pwh.py": "f434144d6347c900a088c865f3af8d8e52402b416d21bad25025aa249b105f44",
+    "scripts/pwh_body_experiment.py": "29a83ff8e4ce244a5cb7ec0782f6e66bbd90040bff3418058f2571d78a81a71d",
+    "scripts/search_external_image.py": "a2f9c3bb676f46c172e2037eee33b95f8287f8e0244873bccd2f5ac1b865e31c",
+    "scripts/benchmark_c70.py": "1faebda5e3a8b49bb3a438d598a45bf17a3729ae4d6a07ea8b71d7006ba14090",
+    "tests/test_pwh_session.py": "c8b3c0196ba9b1a90393ab1f80349823cbec5517f078de3e36384daaad41cd87"
+  },
+  "tests_passed": 210,
+  "pwh_tests_passed": 46,
+  "mode_switch_cache_isolation_verified": true,
+  "source_hashes_verified": true,
+  "protected_assignment_preserved": true,
+  "new_readme_links_verified": 6,
+  "readme_sha256": "48b2796c70fbcf01f675b3f2cfad33f25ca0a37d2eb18a1dbdb0c142b0892597",
+  "runtime_id": "c9cadbd5e84c6abfebab74f4d31abdb033b26003524abd1243125df9ce22f423",
+  "quality_weights_and_snapshot_unchanged": true,
+  "paired_masked_measurements": {
+    "add_032": {
+      "session_masked": 0.4051529999997001,
+      "one_shot_masked": 3.1127762000105577
+    },
+    "wine_0349": {
+      "session_masked": 0.35411179999937303,
+      "one_shot_masked": 3.184194200002821
+    },
+    "demo_champagne": {
+      "session_masked": 0.2882698000030359,
+      "one_shot_masked": 2.8707302999973763
+    }
+  },
+  "benchmark_sha256": "2c35b14460a5e718707c43f76805cab9127a332b90abe68df1178cc94c8ab1bb",
+  "retrieval_sha256": "e91b888c1ea513befbf69a1ad343d681053a4b62ad75222428aae7fae46ccbf2",
+  "known_C70_queries_compared": 12,
+  "extra_masked_roster_queries_executed": 2,
+  "first_model_initialization_seconds": 30.55319910000253,
+  "cache_scope": "RAM only, 8-entry LRU per mask/feature cache; not Top-5 replay.",
+  "limitation": "Warm DB checks assume immutable snapshot contents under the content-hash _id; new versions must receive new IDs."
+}

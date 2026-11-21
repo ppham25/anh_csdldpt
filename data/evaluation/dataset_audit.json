@@ -1,0 +1,152 @@
+{
+  "image_count": 500,
+  "sizes": {
+    "300×400": 500
+  },
+  "formats": {
+    "JPEG": 500
+  },
+  "unique_file_hashes": 500,
+  "manifest_sha256": "dfa81b4712a355e93cbe02c0936ba0e4a3e0bae86b316c327ccd58e7bbca3101",
+  "bbox_height_fraction_percentiles": {
+    "min": 0.5075,
+    "p10": 0.765,
+    "median": 0.8525,
+    "p90": 0.8775,
+    "max": 1.0
+  },
+  "horizontal_offset_fraction_percentiles": {
+    "min": 0.0,
+    "median": 0.0016666666666666668,
+    "p90": 0.008500000000000037,
+    "max": 0.13333333333333333
+  },
+  "centering_or_scale_review_candidates": [
+    {
+      "image_id": "add_003",
+      "horizontal_offset_fraction": 0.011666666666666667,
+      "bbox_height_fraction": 0.61
+    },
+    {
+      "image_id": "add_005",
+      "horizontal_offset_fraction": 0.008333333333333333,
+      "bbox_height_fraction": 0.6225
+    },
+    {
+      "image_id": "add_006",
+      "horizontal_offset_fraction": 0.0,
+      "bbox_height_fraction": 0.63
+    },
+    {
+      "image_id": "add_010",
+      "horizontal_offset_fraction": 0.058333333333333334,
+      "bbox_height_fraction": 0.63
+    },
+    {
+      "image_id": "add_014",
+      "horizontal_offset_fraction": 0.043333333333333335,
+      "bbox_height_fraction": 0.5175
+    },
+    {
+      "image_id": "add_015",
+      "horizontal_offset_fraction": 0.09,
+      "bbox_height_fraction": 0.6275
+    },
+    {
+      "image_id": "add_016",
+      "horizontal_offset_fraction": 0.075,
+      "bbox_height_fraction": 0.7925
+    },
+    {
+      "image_id": "add_018",
+      "horizontal_offset_fraction": 0.005,
+      "bbox_height_fraction": 0.6375
+    },
+    {
+      "image_id": "add_019",
+      "horizontal_offset_fraction": 0.006666666666666667,
+      "bbox_height_fraction": 0.635
+    },
+    {
+      "image_id": "add_026",
+      "horizontal_offset_fraction": 0.0033333333333333335,
+      "bbox_height_fraction": 0.6175
+    },
+    {
+      "image_id": "add_027",
+      "horizontal_offset_fraction": 0.05333333333333334,
+      "bbox_height_fraction": 0.585
+    },
+    {
+      "image_id": "add_031",
+      "horizontal_offset_fraction": 0.0,
+      "bbox_height_fraction": 0.6475
+    },
+    {
+      "image_id": "add_037",
+      "horizontal_offset_fraction": 0.005,
+      "bbox_height_fraction": 0.5075
+    },
+    {
+      "image_id": "add_039",
+      "horizontal_offset_fraction": 0.0016666666666666668,
+      "bbox_height_fraction": 0.5725
+    },
+    {
+      "image_id": "add_042",
+      "horizontal_offset_fraction": 0.12666666666666668,
+      "bbox_height_fraction": 0.5075
+    },
+    {
+      "image_id": "add_043",
+      "horizontal_offset_fraction": 0.005,
+      "bbox_height_fraction": 0.6225
+    },
+    {
+      "image_id": "add_055",
+      "horizontal_offset_fraction": 0.07,
+      "bbox_height_fraction": 0.78
+    },
+    {
+      "image_id": "add_058",
+      "horizontal_offset_fraction": 0.06,
+      "bbox_height_fraction": 0.8
+    },
+    {
+      "image_id": "add_060",
+      "horizontal_offset_fraction": 0.09833333333333333,
+      "bbox_height_fraction": 0.78
+    },
+    {
+      "image_id": "add_062",
+      "horizontal_offset_fraction": 0.075,
+      "bbox_height_fraction": 0.815
+    },
+    {
+      "image_id": "add_065",
+      "horizontal_offset_fraction": 0.13,
+      "bbox_height_fraction": 0.6675
+    },
+    {
+      "image_id": "add_066",
+      "horizontal_offset_fraction": 0.11833333333333333,
+      "bbox_height_fraction": 0.705
+    },
+    {
+      "image_id": "add_067",
+      "horizontal_offset_fraction": 0.10333333333333333,
+      "bbox_height_fraction": 0.5075
+    },
+    {
+      "image_id": "add_068",
+      "horizontal_offset_fraction": 0.08333333333333333,
+      "bbox_height_fraction": 0.52
+    },
+    {
+      "image_id": "wine_0339",
+      "horizontal_offset_fraction": 0.13333333333333333,
+      "bbox_height_fraction": 0.92
+    }
+  ],
+  "caveat": "BBox from predicted mask, not ground truth. Review candidates are diagnostics, not automatic rejection."
+}

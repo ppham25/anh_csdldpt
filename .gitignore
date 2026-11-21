@@ -1,0 +1,9 @@
+.venv*/
+.cache/
+__pycache__/
+*.pyc
+results/
+dist/
+archive/
+_cleanup_work/
+data/models/birefnet-general.onnx

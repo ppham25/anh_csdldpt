@@ -1,0 +1,2510 @@
+{
+  "schema_version": 1,
+  "parent": "outputs\\pwh_fusion_review_20261116",
+  "parent_protocol_sha256": "4ad437f44eec797d23d82c780d6c5d67f07399ee6f83197a85812dc6bd2e86ef",
+  "parent_study_sha256": "fd946e6d08aab5035c7b3684ee2c0318b35208c579b70a3a5b7289882881e6fc",
+  "model": "outputs\\pwh_body_v1",
+  "model_id": "bc52143d40d0e3d2dd7027d5fcfad04ff0903fe6df370d1c8b8b6762b8509c13",
+  "methods": [
+    "C70",
+    "max_scaled_mean_plus_max",
+    "grid_7_2_1",
+    "grid_8_1_1",
+    "color_50_then_C70",
+    "color_100_then_C70"
+  ],
+  "strategy_specs": {
+    "C70": {
+      "kind": "linear",
+      "weights": [
+        0.7,
+        0.25,
+        0.05
+      ],
+      "normalization": "current",
+      "eligible": true
+    },
+    "max_scaled_mean_plus_max": {
+      "kind": "mean_max",
+      "normalization": "max",
+      "eligible": true
+    },
+    "grid_7_2_1": {
+      "kind": "linear",
+      "weights": [
+        0.7,
+        0.2,
+        0.1
+      ],
+      "normalization": "current",
+      "eligible": true,
+      "grid": true
+    },
+    "grid_8_1_1": {
+      "kind": "linear",
+      "weights": [
+        0.8,
+        0.1,
+        0.1
+      ],
+      "normalization": "current",
+      "eligible": true,
+      "grid": true
+    },
+    "color_50_then_C70": {
+      "kind": "linear",
+      "weights": [
+        0.7,
+        0.25,
+        0.05
+      ],
+      "normalization": "current",
+      "stages": [
+        [
+          0,
+          50
+        ]
+      ],
+      "eligible": true
+    },
+    "color_100_then_C70": {
+      "kind": "linear",
+      "weights": [
+        0.7,
+        0.25,
+        0.05
+      ],
+      "normalization": "current",
+      "stages": [
+        [
+          0,
+          100
+        ]
+      ],
+      "eligible": true
+    }
+  },
+  "label_sources": {
+    "outputs/pwh_joint_v2_evaluation/protocol.json": "385d40bc94d483a09c2efd2c7be6d7752166a53f926041e6b264df5acb018500",
+    "pwh-joint-labels.json": "071563ec682f178e2be8bded3121a218c4ecae2a78795a08aa1ce2d778cd06b4",
+    "pwh-labels.json": "488e45c76a9df33b8eea7afcf27c88b7c130c1e2839bfeeccdfbf69ea7177077",
+    "outputs/pwh_shape_v1_evaluation/protocol.json": "95b4cab16e5cb49653843ef73ee9201b95ccdfe9d85ecd073072a0e2778c39d4",
+    "pwh-shape-labels.json": "d9df38396ff2845912512ea8086081a2e32a982fb761bd10467e1b25c19147fb",
+    "outputs/pwh_body_v1_evaluation/protocol.json": "df8129710b05dd112e49d84d93fdbb64266fd6a44edd8a12616ad3298bee16e7",
+    "pwh-body-labels.json": "98891df271817bfd35e3a1deb2406eeaef3ff30ed90108ea09ce488640fdedf5"
+  },
+  "old_queries": [
+    "add_031",
+    "add_043",
+    "wine_0064",
+    "wine_0099",
+    "demo_white",
+    "demo_green_rect",
+    "demo_champagne",
+    "add_026"
+  ],
+  "demo_queries": [
+    {
+      "id": "add_032",
+      "source": "my_images/add_032.jpg",
+      "source_sha256": "9b043a410108ea1395436976a1c9a1f4b2f2a2b608748b2efe4c67358f9ad742",
+      "mask_source": "outputs/birefnet_add_01/add_032/mask.png",
+      "mask_sha256": "ca0b5ed543f86679a861cd7dddb59575aa5dc7c4bab159dad6dcd32642d9fb3d",
+      "corpus_index": 27
+    },
+    {
+      "id": "add_057",
+      "source": "my_images/add_057.jpg",
+      "source_sha256": "d59d6b24e9f795d3da24017acbafbe38f64df2589195ebb3cf7a7974939f2c77",
+      "mask_source": "outputs/birefnet_refresh_49_20261021_01/add_057/mask.png",
+      "mask_sha256": "6fe04c38462a38a05b7fd49d7755692afdd431392c02fe0b6f4904a4a0b60820",
+      "corpus_index": 46
+    },
+    {
+      "id": "wine_0445",
+      "source": "my_images/wine_0445.jpg",
+      "source_sha256": "eed29c56d4b2cece2d91dc0ffae75ea4709da77c2e739a8d264af02eb13963b6",
+      "mask_source": "outputs/birefnet_full_01/batch_008/wine_0445/mask.png",
+      "mask_sha256": "dc36d0080a900871533c91ed4021c97d69b8b20cb3c9b7097964b723166a30a6",
+      "corpus_index": 434
+    },
+    {
+      "id": "wine_0349",
+      "source": "my_images/wine_0349.jpg",
+      "source_sha256": "b21e0fdd3a1119ceedd78fd30f03ad1be6918f4494f4bc19d711a34d54a4e563",
+      "mask_source": "outputs/birefnet_full_01/batch_006/wine_0349/mask.png",
+      "mask_sha256": "7aaa9e4ec7ffb807ccd4d8ea501b24fae7dc3d8e9f116a57bce636f24bb7e630",
+      "corpus_index": 350
+    }
+  ],
+  "user_demo_roster": [
+    "add_032",
+    "wine_0533",
+    "add_057",
+    "wine_0271",
+    "wine_0445",
+    "wine_0349",
+    "demo_champagne",
+    "wine_0099"
+  ],
+  "pairs": [
+    {
+      "pair_id": "fusion_demo_pair_001",
+      "query": "add_026",
+      "candidate": "add_068",
+      "occurrences": [
+        {
+          "method": "max_scaled_mean_plus_max",
+          "rank": 5
+        },
+        {
+          "method": "grid_7_2_1",
+          "rank": 5
+        },
+        {
+          "method": "grid_8_1_1",
+          "rank": 3
+        }
+      ],
+      "reused": {
+        "color": 1,
+        "shape": 0.75
+      }
+    },
+    {
+      "pair_id": "fusion_demo_pair_002",
+      "query": "add_026",
+      "candidate": "wine_0102",
+      "occurrences": [
+        {
+          "method": "C70",
+          "rank": 2
+        },
+        {
+          "method": "max_scaled_mean_plus_max",
+          "rank": 2
+        },
+        {
+          "method": "grid_7_2_1",
+          "rank": 2
+        },
+        {
+          "method": "grid_8_1_1",
+          "rank": 2
+        },
+        {
+          "method": "color_50_then_C70",
+          "rank": 2
+        },
+        {
+          "method": "color_100_then_C70",
+          "rank": 2
+        }
+      ],
+      "reused": {
+        "color": 1,
+        "shape": 0.75
+      }
+    },
+    {
+      "pair_id": "fusion_demo_pair_003",
+      "query": "add_026",
+      "candidate": "wine_0127",
+      "occurrences": [
+        {
+          "method": "C70",
+          "rank": 1
+        },
+        {
+          "method": "max_scaled_mean_plus_max",
+          "rank": 1
+        },
+        {
+          "method": "grid_7_2_1",
+          "rank": 1
+        },
+        {
+          "method": "grid_8_1_1",
+          "rank": 1
+        },
+        {
+          "method": "color_50_then_C70",
+          "rank": 1
+        },
+        {
+          "method": "color_100_then_C70",
+          "rank": 1
+        }
+      ],
+      "reused": {
+        "color": 1,
+        "shape": 1
+      }
+    },
+    {
+      "pair_id": "fusion_demo_pair_004",
+      "query": "add_026",
+      "candidate": "wine_0200",
+      "occurrences": [
+        {
+          "method": "C70",
+          "rank": 5
+        },
+        {
+          "method": "max_scaled_mean_plus_max",
+          "rank": 3
+        },
+        {
+          "method": "grid_7_2_1",
+          "rank": 3
+        },
+        {
+          "method": "grid_8_1_1",
+          "rank": 4
+        },
+        {
+          "method": "color_50_then_C70",
+          "rank": 4
+        },
+        {
+          "method": "color_100_then_C70",
+          "rank": 5
+        }
+      ],
+      "reused": {
+        "color": 0.5,
+        "shape": 0.5
+      }
+    },
+    {
+      "pair_id": "fusion_demo_pair_005",
+      "query": "add_026",
+      "candidate": "wine_0339",
+      "occurrences": [
+        {
+          "method": "grid_8_1_1",
+          "rank": 5
+        }
+      ],
+      "reused": null
+    },
+    {
+      "pair_id": "fusion_demo_pair_006",
+      "query": "add_026",
+      "candidate": "wine_0360",
+      "occurrences": [
+        {
+          "method": "color_50_then_C70",
+          "rank": 5
+        }
+      ],
+      "reused": {
+        "color": 1,
+        "shape": 0.5
+      }
+    },
+    {
+      "pair_id": "fusion_demo_pair_007",
+      "query": "add_026",
+      "candidate": "wine_0370",
+      "occurrences": [
+        {
+          "method": "C70",
+          "rank": 4
+        },
+        {
+          "method": "color_100_then_C70",
+          "rank": 4
+        }
+      ],
+      "reused": {
+        "color": 0.5,
+        "shape": 0.5
+      }
+    },
+    {
+      "pair_id": "fusion_demo_pair_008",
+      "query": "add_026",
+      "candidate": "wine_0381(1)",
+      "occurrences": [
+        {
+          "method": "C70",
+          "rank": 3
+        },
+        {
+          "method": "max_scaled_mean_plus_max",
+          "rank": 4
+        },
+        {
+          "method": "grid_7_2_1",
+          "rank": 4
+        },
+        {
+          "method": "color_50_then_C70",
+          "rank": 3
+        },
+        {
+          "method": "color_100_then_C70",
+          "rank": 3
+        }
+      ],
+      "reused": {
+        "color": 0.75,
+        "shape": 0.75
+      }
+    },
+    {
+      "pair_id": "fusion_demo_pair_009",
+      "query": "add_031",
+      "candidate": "add_005",
+      "occurrences": [
+        {
+          "method": "color_100_then_C70",
+          "rank": 4
+        }
+      ],
+      "reused": {
+        "color": 0.5,
+        "shape": 0.5
+      }
+    },
+    {
+      "pair_id": "fusion_demo_pair_010",
+      "query": "add_031",
+      "candidate": "add_012",
+      "occurrences": [
+        {
+          "method": "max_scaled_mean_plus_max",
+          "rank": 5
+        }
+      ],
+      "reused": null
+    },
+    {
+      "pair_id": "fusion_demo_pair_011",
+      "query": "add_031",
+      "candidate": "add_020",
+      "occurrences": [
+        {
+          "method": "color_100_then_C70",
+          "rank": 2
+        }
+      ],
+      "reused": null
+    },
+    {
+      "pair_id": "fusion_demo_pair_012",
+      "query": "add_031",
+      "candidate": "add_026",
+      "occurrences": [
+        {
+          "method": "C70",
+          "rank": 4
+        }
+      ],
+      "reused": {
+        "color": 0,
+        "shape": 0.5
+      }
+    },
+    {
+      "pair_id": "fusion_demo_pair_013",
+      "query": "add_031",
+      "candidate": "add_036",
+      "occurrences": [
+        {
+          "method": "grid_8_1_1",
+          "rank": 4
+        }
+      ],
+      "reused": null
+    },
+    {
+      "pair_id": "fusion_demo_pair_014",
+      "query": "add_031",
+      "candidate": "wine_0106",
+      "occurrences": [
+        {
+          "method": "max_scaled_mean_plus_max",
+          "rank": 2
+        },
+        {
+          "method": "grid_8_1_1",
+          "rank": 5
+        }
+      ],
+      "reused": null
+    },
+    {
+      "pair_id": "fusion_demo_pair_015",
+      "query": "add_031",
+      "candidate": "wine_0112",
+      "occurrences": [
+        {
+          "method": "max_scaled_mean_plus_max",
+          "rank": 1
+        },
+        {
+          "method": "grid_7_2_1",
+          "rank": 3
+        }
+      ],
+      "reused": null
+    },
+    {
+      "pair_id": "fusion_demo_pair_016",
+      "query": "add_031",
+      "candidate": "wine_0163",
+      "occurrences": [
+        {
+          "method": "max_scaled_mean_plus_max",
+          "rank": 3
+        },
+        {
+          "method": "grid_7_2_1",
+          "rank": 4
+        },
+        {
+          "method": "grid_8_1_1",
+          "rank": 2
+        },
+        {
+          "method": "color_50_then_C70",
+          "rank": 4
+        }
+      ],
+      "reused": {
+        "color": 0.75,
+        "shape": 0.25
+      }
+    },
+    {
+      "pair_id": "fusion_demo_pair_017",
+      "query": "add_031",
+      "candidate": "wine_0285",
+      "occurrences": [
+        {
+          "method": "grid_8_1_1",
+          "rank": 3
+        }
+      ],
+      "reused": null
+    },
+    {
+      "pair_id": "fusion_demo_pair_018",
+      "query": "add_031",
+      "candidate": "wine_0313",
+      "occurrences": [
+        {
+          "method": "color_50_then_C70",
+          "rank": 3
+        }
+      ],
+      "reused": {
+        "color": 0.25,
+        "shape": 0.25
+      }
+    },
+    {
+      "pair_id": "fusion_demo_pair_019",
+      "query": "add_031",
+      "candidate": "wine_0375(1)",
+      "occurrences": [
+        {
+          "method": "C70",
+          "rank": 5
+        }
+      ],
+      "reused": {
+        "color": 0.25,
+        "shape": 1
+      }
+    },
+    {
+      "pair_id": "fusion_demo_pair_020",
+      "query": "add_031",
+      "candidate": "wine_0387(1)",
+      "occurrences": [
+        {
+          "method": "color_100_then_C70",
+          "rank": 3
+        }
+      ],
+      "reused": null
+    },
+    {
+      "pair_id": "fusion_demo_pair_021",
+      "query": "add_031",
+      "candidate": "wine_0392(1)",
+      "occurrences": [
+        {
+          "method": "color_50_then_C70",
+          "rank": 2
+        },
+        {
+          "method": "color_100_then_C70",
+          "rank": 5
+        }
+      ],
+      "reused": null
+    },
+    {
+      "pair_id": "fusion_demo_pair_022",
+      "query": "add_031",
+      "candidate": "wine_0445",
+      "occurrences": [
+        {
+          "method": "C70",
+          "rank": 3
+        },
+        {
+          "method": "grid_7_2_1",
+          "rank": 5
+        }
+      ],
+      "reused": {
+        "color": 0.5,
+        "shape": 0.75
+      }
+    },
+    {
+      "pair_id": "fusion_demo_pair_023",
+      "query": "add_031",
+      "candidate": "wine_0531",
+      "occurrences": [
+        {
+          "method": "C70",
+          "rank": 1
+        },
+        {
+          "method": "max_scaled_mean_plus_max",
+          "rank": 4
+        },
+        {
+          "method": "grid_7_2_1",
+          "rank": 1
+        },
+        {
+          "method": "grid_8_1_1",
+          "rank": 1
+        },
+        {
+          "method": "color_50_then_C70",
+          "rank": 1
+        },
+        {
+          "method": "color_100_then_C70",
+          "rank": 1
+        }
+      ],
+      "reused": {
+        "color": 0.5,
+        "shape": 0.75
+      }
+    },
+    {
+      "pair_id": "fusion_demo_pair_024",
+      "query": "add_031",
+      "candidate": "wine_0533",
+      "occurrences": [
+        {
+          "method": "C70",
+          "rank": 2
+        },
+        {
+          "method": "grid_7_2_1",
+          "rank": 2
+        }
+      ],
+      "reused": {
+        "color": 0.5,
+        "shape": 0.75
+      }
+    },
+    {
+      "pair_id": "fusion_demo_pair_025",
+      "query": "add_031",
+      "candidate": "wine_0562",
+      "occurrences": [
+        {
+          "method": "color_50_then_C70",
+          "rank": 5
+        }
+      ],
+      "reused": null
+    },
+    {
+      "pair_id": "fusion_demo_pair_026",
+      "query": "add_032",
+      "candidate": "wine_0023",
+      "occurrences": [
+        {
+          "method": "C70",
+          "rank": 1
+        },
+        {
+          "method": "max_scaled_mean_plus_max",
+          "rank": 1
+        },
+        {
+          "method": "grid_7_2_1",
+          "rank": 1
+        },
+        {
+          "method": "grid_8_1_1",
+          "rank": 1
+        },
+        {
+          "method": "color_50_then_C70",
+          "rank": 1
+        },
+        {
+          "method": "color_100_then_C70",
+          "rank": 1
+        }
+      ],
+      "reused": null
+    },
+    {
+      "pair_id": "fusion_demo_pair_027",
+      "query": "add_032",
+      "candidate": "wine_0062",
+      "occurrences": [
+        {
+          "method": "C70",
+          "rank": 4
+        },
+        {
+          "method": "max_scaled_mean_plus_max",
+          "rank": 4
+        },
+        {
+          "method": "grid_7_2_1",
+          "rank": 4
+        },
+        {
+          "method": "grid_8_1_1",
+          "rank": 4
+        },
+        {
+          "method": "color_50_then_C70",
+          "rank": 4
+        },
+        {
+          "method": "color_100_then_C70",
+          "rank": 4
+        }
+      ],
+      "reused": null
+    },
+    {
+      "pair_id": "fusion_demo_pair_028",
+      "query": "add_032",
+      "candidate": "wine_0078",
+      "occurrences": [
+        {
+          "method": "C70",
+          "rank": 2
+        },
+        {
+          "method": "max_scaled_mean_plus_max",
+          "rank": 2
+        },
+        {
+          "method": "grid_7_2_1",
+          "rank": 2
+        },
+        {
+          "method": "grid_8_1_1",
+          "rank": 2
+        },
+        {
+          "method": "color_50_then_C70",
+          "rank": 2
+        },
+        {
+          "method": "color_100_then_C70",
+          "rank": 2
+        }
+      ],
+      "reused": null
+    },
+    {
+      "pair_id": "fusion_demo_pair_029",
+      "query": "add_032",
+      "candidate": "wine_0080",
+      "occurrences": [
+        {
+          "method": "C70",
+          "rank": 5
+        },
+        {
+          "method": "color_50_then_C70",
+          "rank": 5
+        },
+        {
+          "method": "color_100_then_C70",
+          "rank": 5
+        }
+      ],
+      "reused": null
+    },
+    {
+      "pair_id": "fusion_demo_pair_030",
+      "query": "add_032",
+      "candidate": "wine_0090",
+      "occurrences": [
+        {
+          "method": "C70",
+          "rank": 3
+        },
+        {
+          "method": "max_scaled_mean_plus_max",
+          "rank": 5
+        },
+        {
+          "method": "grid_7_2_1",
+          "rank": 3
+        },
+        {
+          "method": "grid_8_1_1",
+          "rank": 3
+        },
+        {
+          "method": "color_50_then_C70",
+          "rank": 3
+        },
+        {
+          "method": "color_100_then_C70",
+          "rank": 3
+        }
+      ],
+      "reused": null
+    },
+    {
+      "pair_id": "fusion_demo_pair_031",
+      "query": "add_032",
+      "candidate": "wine_0104",
+      "occurrences": [
+        {
+          "method": "max_scaled_mean_plus_max",
+          "rank": 3
+        },
+        {
+          "method": "grid_7_2_1",
+          "rank": 5
+        },
+        {
+          "method": "grid_8_1_1",
+          "rank": 5
+        }
+      ],
+      "reused": null
+    },
+    {
+      "pair_id": "fusion_demo_pair_032",
+      "query": "add_043",
+      "candidate": "add_070",
+      "occurrences": [
+        {
+          "method": "C70",
+          "rank": 4
+        },
+        {
+          "method": "max_scaled_mean_plus_max",
+          "rank": 5
+        },
+        {
+          "method": "grid_7_2_1",
+          "rank": 5
+        },
+        {
+          "method": "grid_8_1_1",
+          "rank": 5
+        },
+        {
+          "method": "color_50_then_C70",
+          "rank": 4
+        },
+        {
+          "method": "color_100_then_C70",
+          "rank": 4
+        }
+      ],
+      "reused": {
+        "color": 0.75,
+        "shape": 0.75
+      }
+    },
+    {
+      "pair_id": "fusion_demo_pair_033",
+      "query": "add_043",
+      "candidate": "add_083",
+      "occurrences": [
+        {
+          "method": "C70",
+          "rank": 1
+        },
+        {
+          "method": "max_scaled_mean_plus_max",
+          "rank": 3
+        },
+        {
+          "method": "grid_7_2_1",
+          "rank": 1
+        },
+        {
+          "method": "grid_8_1_1",
+          "rank": 3
+        },
+        {
+          "method": "color_50_then_C70",
+          "rank": 1
+        },
+        {
+          "method": "color_100_then_C70",
+          "rank": 1
+        }
+      ],
+      "reused": {
+        "color": 0.5,
+        "shape": 0.75
+      }
+    },
+    {
+      "pair_id": "fusion_demo_pair_034",
+      "query": "add_043",
+      "candidate": "add_091",
+      "occurrences": [
+        {
+          "method": "C70",
+          "rank": 3
+        },
+        {
+          "method": "max_scaled_mean_plus_max",
+          "rank": 1
+        },
+        {
+          "method": "grid_7_2_1",
+          "rank": 3
+        },
+        {
+          "method": "grid_8_1_1",
+          "rank": 2
+        },
+        {
+          "method": "color_50_then_C70",
+          "rank": 3
+        },
+        {
+          "method": "color_100_then_C70",
+          "rank": 3
+        }
+      ],
+      "reused": {
+        "color": 0.75,
+        "shape": 0.75
+      }
+    },
+    {
+      "pair_id": "fusion_demo_pair_035",
+      "query": "add_043",
+      "candidate": "wine_0016",
+      "occurrences": [
+        {
+          "method": "C70",
+          "rank": 2
+        },
+        {
+          "method": "max_scaled_mean_plus_max",
+          "rank": 2
+        },
+        {
+          "method": "grid_7_2_1",
+          "rank": 2
+        },
+        {
+          "method": "grid_8_1_1",
+          "rank": 1
+        },
+        {
+          "method": "color_50_then_C70",
+          "rank": 2
+        },
+        {
+          "method": "color_100_then_C70",
+          "rank": 2
+        }
+      ],
+      "reused": {
+        "color": 0.75,
+        "shape": 1
+      }
+    },
+    {
+      "pair_id": "fusion_demo_pair_036",
+      "query": "add_043",
+      "candidate": "wine_0167",
+      "occurrences": [
+        {
+          "method": "C70",
+          "rank": 5
+        },
+        {
+          "method": "grid_7_2_1",
+          "rank": 4
+        },
+        {
+          "method": "color_50_then_C70",
+          "rank": 5
+        },
+        {
+          "method": "color_100_then_C70",
+          "rank": 5
+        }
+      ],
+      "reused": {
+        "color": 0,
+        "shape": 0.25
+      }
+    },
+    {
+      "pair_id": "fusion_demo_pair_037",
+      "query": "add_043",
+      "candidate": "wine_0491",
+      "occurrences": [
+        {
+          "method": "max_scaled_mean_plus_max",
+          "rank": 4
+        },
+        {
+          "method": "grid_8_1_1",
+          "rank": 4
+        }
+      ],
+      "reused": {
+        "color": 0.75,
+        "shape": 0.75
+      }
+    },
+    {
+      "pair_id": "fusion_demo_pair_038",
+      "query": "add_057",
+      "candidate": "add_024",
+      "occurrences": [
+        {
+          "method": "C70",
+          "rank": 3
+        },
+        {
+          "method": "max_scaled_mean_plus_max",
+          "rank": 3
+        },
+        {
+          "method": "grid_7_2_1",
+          "rank": 3
+        },
+        {
+          "method": "grid_8_1_1",
+          "rank": 3
+        },
+        {
+          "method": "color_50_then_C70",
+          "rank": 3
+        },
+        {
+          "method": "color_100_then_C70",
+          "rank": 3
+        }
+      ],
+      "reused": null
+    },
+    {
+      "pair_id": "fusion_demo_pair_039",
+      "query": "add_057",
+      "candidate": "add_049",
+      "occurrences": [
+        {
+          "method": "max_scaled_mean_plus_max",
+          "rank": 5
+        },
+        {
+          "method": "grid_7_2_1",
+          "rank": 5
+        },
+        {
+          "method": "grid_8_1_1",
+          "rank": 4
+        }
+      ],
+      "reused": null
+    },
+    {
+      "pair_id": "fusion_demo_pair_040",
+      "query": "add_057",
+      "candidate": "add_055",
+      "occurrences": [
+        {
+          "method": "C70",
+          "rank": 4
+        },
+        {
+          "method": "grid_7_2_1",
+          "rank": 4
+        },
+        {
+          "method": "color_50_then_C70",
+          "rank": 4
+        },
+        {
+          "method": "color_100_then_C70",
+          "rank": 4
+        }
+      ],
+      "reused": null
+    },
+    {
+      "pair_id": "fusion_demo_pair_041",
+      "query": "add_057",
+      "candidate": "add_059",
+      "occurrences": [
+        {
+          "method": "C70",
+          "rank": 1
+        },
+        {
+          "method": "max_scaled_mean_plus_max",
+          "rank": 1
+        },
+        {
+          "method": "grid_7_2_1",
+          "rank": 1
+        },
+        {
+          "method": "grid_8_1_1",
+          "rank": 1
+        },
+        {
+          "method": "color_50_then_C70",
+          "rank": 1
+        },
+        {
+          "method": "color_100_then_C70",
+          "rank": 1
+        }
+      ],
+      "reused": null
+    },
+    {
+      "pair_id": "fusion_demo_pair_042",
+      "query": "add_057",
+      "candidate": "add_086",
+      "occurrences": [
+        {
+          "method": "C70",
+          "rank": 2
+        },
+        {
+          "method": "max_scaled_mean_plus_max",
+          "rank": 2
+        },
+        {
+          "method": "grid_7_2_1",
+          "rank": 2
+        },
+        {
+          "method": "grid_8_1_1",
+          "rank": 2
+        },
+        {
+          "method": "color_50_then_C70",
+          "rank": 2
+        },
+        {
+          "method": "color_100_then_C70",
+          "rank": 2
+        }
+      ],
+      "reused": null
+    },
+    {
+      "pair_id": "fusion_demo_pair_043",
+      "query": "add_057",
+      "candidate": "wine_0017",
+      "occurrences": [
+        {
+          "method": "C70",
+          "rank": 5
+        },
+        {
+          "method": "color_50_then_C70",
+          "rank": 5
+        },
+        {
+          "method": "color_100_then_C70",
+          "rank": 5
+        }
+      ],
+      "reused": null
+    },
+    {
+      "pair_id": "fusion_demo_pair_044",
+      "query": "add_057",
+      "candidate": "wine_0515",
+      "occurrences": [
+        {
+          "method": "max_scaled_mean_plus_max",
+          "rank": 4
+        },
+        {
+          "method": "grid_8_1_1",
+          "rank": 5
+        }
+      ],
+      "reused": null
+    },
+    {
+      "pair_id": "fusion_demo_pair_045",
+      "query": "demo_champagne",
+      "candidate": "wine_0054",
+      "occurrences": [
+        {
+          "method": "C70",
+          "rank": 4
+        },
+        {
+          "method": "max_scaled_mean_plus_max",
+          "rank": 3
+        },
+        {
+          "method": "grid_7_2_1",
+          "rank": 2
+        },
+        {
+          "method": "grid_8_1_1",
+          "rank": 2
+        },
+        {
+          "method": "color_50_then_C70",
+          "rank": 4
+        },
+        {
+          "method": "color_100_then_C70",
+          "rank": 4
+        }
+      ],
+      "reused": {
+        "color": 1,
+        "shape": 1
+      }
+    },
+    {
+      "pair_id": "fusion_demo_pair_046",
+      "query": "demo_champagne",
+      "candidate": "wine_0055",
+      "occurrences": [
+        {
+          "method": "C70",
+          "rank": 5
+        },
+        {
+          "method": "max_scaled_mean_plus_max",
+          "rank": 4
+        },
+        {
+          "method": "grid_7_2_1",
+          "rank": 4
+        },
+        {
+          "method": "grid_8_1_1",
+          "rank": 4
+        },
+        {
+          "method": "color_50_then_C70",
+          "rank": 5
+        },
+        {
+          "method": "color_100_then_C70",
+          "rank": 5
+        }
+      ],
+      "reused": {
+        "color": 0.75,
+        "shape": 1
+      }
+    },
+    {
+      "pair_id": "fusion_demo_pair_047",
+      "query": "demo_champagne",
+      "candidate": "wine_0171",
+      "occurrences": [
+        {
+          "method": "C70",
+          "rank": 3
+        },
+        {
+          "method": "max_scaled_mean_plus_max",
+          "rank": 5
+        },
+        {
+          "method": "grid_7_2_1",
+          "rank": 5
+        },
+        {
+          "method": "grid_8_1_1",
+          "rank": 5
+        },
+        {
+          "method": "color_50_then_C70",
+          "rank": 3
+        },
+        {
+          "method": "color_100_then_C70",
+          "rank": 3
+        }
+      ],
+      "reused": {
+        "color": 1,
+        "shape": 1
+      }
+    },
+    {
+      "pair_id": "fusion_demo_pair_048",
+      "query": "demo_champagne",
+      "candidate": "wine_0211",
+      "occurrences": [
+        {
+          "method": "C70",
+          "rank": 2
+        },
+        {
+          "method": "max_scaled_mean_plus_max",
+          "rank": 2
+        },
+        {
+          "method": "grid_7_2_1",
+          "rank": 3
+        },
+        {
+          "method": "grid_8_1_1",
+          "rank": 3
+        },
+        {
+          "method": "color_50_then_C70",
+          "rank": 2
+        },
+        {
+          "method": "color_100_then_C70",
+          "rank": 2
+        }
+      ],
+      "reused": {
+        "color": 1,
+        "shape": 1
+      }
+    },
+    {
+      "pair_id": "fusion_demo_pair_049",
+      "query": "demo_champagne",
+      "candidate": "wine_0483",
+      "occurrences": [
+        {
+          "method": "C70",
+          "rank": 1
+        },
+        {
+          "method": "max_scaled_mean_plus_max",
+          "rank": 1
+        },
+        {
+          "method": "grid_7_2_1",
+          "rank": 1
+        },
+        {
+          "method": "grid_8_1_1",
+          "rank": 1
+        },
+        {
+          "method": "color_50_then_C70",
+          "rank": 1
+        },
+        {
+          "method": "color_100_then_C70",
+          "rank": 1
+        }
+      ],
+      "reused": {
+        "color": 1,
+        "shape": 1
+      }
+    },
+    {
+      "pair_id": "fusion_demo_pair_050",
+      "query": "demo_green_rect",
+      "candidate": "add_043",
+      "occurrences": [
+        {
+          "method": "C70",
+          "rank": 4
+        },
+        {
+          "method": "max_scaled_mean_plus_max",
+          "rank": 3
+        },
+        {
+          "method": "grid_7_2_1",
+          "rank": 3
+        },
+        {
+          "method": "grid_8_1_1",
+          "rank": 3
+        },
+        {
+          "method": "color_50_then_C70",
+          "rank": 4
+        },
+        {
+          "method": "color_100_then_C70",
+          "rank": 4
+        }
+      ],
+      "reused": {
+        "color": 1,
+        "shape": 0.5
+      }
+    },
+    {
+      "pair_id": "fusion_demo_pair_051",
+      "query": "demo_green_rect",
+      "candidate": "add_056",
+      "occurrences": [
+        {
+          "method": "max_scaled_mean_plus_max",
+          "rank": 4
+        },
+        {
+          "method": "grid_8_1_1",
+          "rank": 4
+        }
+      ],
+      "reused": {
+        "color": 1,
+        "shape": 0.75
+      }
+    },
+    {
+      "pair_id": "fusion_demo_pair_052",
+      "query": "demo_green_rect",
+      "candidate": "add_070",
+      "occurrences": [
+        {
+          "method": "C70",
+          "rank": 1
+        },
+        {
+          "method": "max_scaled_mean_plus_max",
+          "rank": 1
+        },
+        {
+          "method": "grid_7_2_1",
+          "rank": 2
+        },
+        {
+          "method": "grid_8_1_1",
+          "rank": 1
+        },
+        {
+          "method": "color_50_then_C70",
+          "rank": 1
+        },
+        {
+          "method": "color_100_then_C70",
+          "rank": 1
+        }
+      ],
+      "reused": {
+        "color": 0.75,
+        "shape": 0.5
+      }
+    },
+    {
+      "pair_id": "fusion_demo_pair_053",
+      "query": "demo_green_rect",
+      "candidate": "add_091",
+      "occurrences": [
+        {
+          "method": "C70",
+          "rank": 2
+        },
+        {
+          "method": "max_scaled_mean_plus_max",
+          "rank": 2
+        },
+        {
+          "method": "grid_7_2_1",
+          "rank": 1
+        },
+        {
+          "method": "grid_8_1_1",
+          "rank": 2
+        },
+        {
+          "method": "color_50_then_C70",
+          "rank": 2
+        },
+        {
+          "method": "color_100_then_C70",
+          "rank": 2
+        }
+      ],
+      "reused": {
+        "color": 0.75,
+        "shape": 0.5
+      }
+    },
+    {
+      "pair_id": "fusion_demo_pair_054",
+      "query": "demo_green_rect",
+      "candidate": "wine_0294",
+      "occurrences": [
+        {
+          "method": "max_scaled_mean_plus_max",
+          "rank": 5
+        },
+        {
+          "method": "grid_8_1_1",
+          "rank": 5
+        }
+      ],
+      "reused": null
+    },
+    {
+      "pair_id": "fusion_demo_pair_055",
+      "query": "demo_green_rect",
+      "candidate": "wine_0303",
+      "occurrences": [
+        {
+          "method": "C70",
+          "rank": 5
+        },
+        {
+          "method": "color_50_then_C70",
+          "rank": 5
+        },
+        {
+          "method": "color_100_then_C70",
+          "rank": 5
+        }
+      ],
+      "reused": {
+        "color": 0.5,
+        "shape": 0.5
+      }
+    },
+    {
+      "pair_id": "fusion_demo_pair_056",
+      "query": "demo_green_rect",
+      "candidate": "wine_0333",
+      "occurrences": [
+        {
+          "method": "grid_7_2_1",
+          "rank": 5
+        }
+      ],
+      "reused": {
+        "color": 0.25,
+        "shape": 1
+      }
+    },
+    {
+      "pair_id": "fusion_demo_pair_057",
+      "query": "demo_green_rect",
+      "candidate": "wine_0362",
+      "occurrences": [
+        {
+          "method": "C70",
+          "rank": 3
+        },
+        {
+          "method": "grid_7_2_1",
+          "rank": 4
+        },
+        {
+          "method": "color_50_then_C70",
+          "rank": 3
+        },
+        {
+          "method": "color_100_then_C70",
+          "rank": 3
+        }
+      ],
+      "reused": {
+        "color": 0.75,
+        "shape": 0.75
+      }
+    },
+    {
+      "pair_id": "fusion_demo_pair_058",
+      "query": "demo_white",
+      "candidate": "add_021",
+      "occurrences": [
+        {
+          "method": "C70",
+          "rank": 1
+        },
+        {
+          "method": "max_scaled_mean_plus_max",
+          "rank": 1
+        },
+        {
+          "method": "grid_7_2_1",
+          "rank": 1
+        },
+        {
+          "method": "grid_8_1_1",
+          "rank": 1
+        },
+        {
+          "method": "color_50_then_C70",
+          "rank": 1
+        },
+        {
+          "method": "color_100_then_C70",
+          "rank": 1
+        }
+      ],
+      "reused": {
+        "color": 1,
+        "shape": 1
+      }
+    },
+    {
+      "pair_id": "fusion_demo_pair_059",
+      "query": "demo_white",
+      "candidate": "wine_0107",
+      "occurrences": [
+        {
+          "method": "C70",
+          "rank": 5
+        },
+        {
+          "method": "color_50_then_C70",
+          "rank": 5
+        },
+        {
+          "method": "color_100_then_C70",
+          "rank": 5
+        }
+      ],
+      "reused": {
+        "color": 0.75,
+        "shape": 0.5
+      }
+    },
+    {
+      "pair_id": "fusion_demo_pair_060",
+      "query": "demo_white",
+      "candidate": "wine_0129",
+      "occurrences": [
+        {
+          "method": "C70",
+          "rank": 2
+        },
+        {
+          "method": "max_scaled_mean_plus_max",
+          "rank": 2
+        },
+        {
+          "method": "grid_7_2_1",
+          "rank": 2
+        },
+        {
+          "method": "grid_8_1_1",
+          "rank": 2
+        },
+        {
+          "method": "color_50_then_C70",
+          "rank": 2
+        },
+        {
+          "method": "color_100_then_C70",
+          "rank": 2
+        }
+      ],
+      "reused": {
+        "color": 1,
+        "shape": 0.75
+      }
+    },
+    {
+      "pair_id": "fusion_demo_pair_061",
+      "query": "demo_white",
+      "candidate": "wine_0438",
+      "occurrences": [
+        {
+          "method": "max_scaled_mean_plus_max",
+          "rank": 3
+        },
+        {
+          "method": "grid_7_2_1",
+          "rank": 4
+        },
+        {
+          "method": "grid_8_1_1",
+          "rank": 3
+        }
+      ],
+      "reused": {
+        "color": 0.75,
+        "shape": 0.5
+      }
+    },
+    {
+      "pair_id": "fusion_demo_pair_062",
+      "query": "demo_white",
+      "candidate": "wine_0442",
+      "occurrences": [
+        {
+          "method": "C70",
+          "rank": 4
+        },
+        {
+          "method": "max_scaled_mean_plus_max",
+          "rank": 4
+        },
+        {
+          "method": "grid_7_2_1",
+          "rank": 3
+        },
+        {
+          "method": "grid_8_1_1",
+          "rank": 4
+        },
+        {
+          "method": "color_50_then_C70",
+          "rank": 4
+        },
+        {
+          "method": "color_100_then_C70",
+          "rank": 4
+        }
+      ],
+      "reused": {
+        "color": 0,
+        "shape": 0.75
+      }
+    },
+    {
+      "pair_id": "fusion_demo_pair_063",
+      "query": "demo_white",
+      "candidate": "wine_0499",
+      "occurrences": [
+        {
+          "method": "C70",
+          "rank": 3
+        },
+        {
+          "method": "max_scaled_mean_plus_max",
+          "rank": 5
+        },
+        {
+          "method": "grid_7_2_1",
+          "rank": 5
+        },
+        {
+          "method": "grid_8_1_1",
+          "rank": 5
+        },
+        {
+          "method": "color_50_then_C70",
+          "rank": 3
+        },
+        {
+          "method": "color_100_then_C70",
+          "rank": 3
+        }
+      ],
+      "reused": {
+        "color": 0.75,
+        "shape": 0.5
+      }
+    },
+    {
+      "pair_id": "fusion_demo_pair_064",
+      "query": "wine_0064",
+      "candidate": "add_089",
+      "occurrences": [
+        {
+          "method": "max_scaled_mean_plus_max",
+          "rank": 3
+        },
+        {
+          "method": "grid_8_1_1",
+          "rank": 4
+        }
+      ],
+      "reused": {
+        "color": 0.5,
+        "shape": 0.5
+      }
+    },
+    {
+      "pair_id": "fusion_demo_pair_065",
+      "query": "wine_0064",
+      "candidate": "add_093",
+      "occurrences": [
+        {
+          "method": "C70",
+          "rank": 1
+        },
+        {
+          "method": "grid_7_2_1",
+          "rank": 3
+        },
+        {
+          "method": "grid_8_1_1",
+          "rank": 5
+        },
+        {
+          "method": "color_50_then_C70",
+          "rank": 1
+        },
+        {
+          "method": "color_100_then_C70",
+          "rank": 1
+        }
+      ],
+      "reused": {
+        "color": 0.75,
+        "shape": 1
+      }
+    },
+    {
+      "pair_id": "fusion_demo_pair_066",
+      "query": "wine_0064",
+      "candidate": "wine_0067",
+      "occurrences": [
+        {
+          "method": "C70",
+          "rank": 2
+        },
+        {
+          "method": "max_scaled_mean_plus_max",
+          "rank": 4
+        },
+        {
+          "method": "grid_7_2_1",
+          "rank": 2
+        },
+        {
+          "method": "grid_8_1_1",
+          "rank": 2
+        },
+        {
+          "method": "color_50_then_C70",
+          "rank": 2
+        },
+        {
+          "method": "color_100_then_C70",
+          "rank": 2
+        }
+      ],
+      "reused": {
+        "color": 0.75,
+        "shape": 0.75
+      }
+    },
+    {
+      "pair_id": "fusion_demo_pair_067",
+      "query": "wine_0064",
+      "candidate": "wine_0087",
+      "occurrences": [
+        {
+          "method": "max_scaled_mean_plus_max",
+          "rank": 5
+        }
+      ],
+      "reused": null
+    },
+    {
+      "pair_id": "fusion_demo_pair_068",
+      "query": "wine_0064",
+      "candidate": "wine_0140",
+      "occurrences": [
+        {
+          "method": "C70",
+          "rank": 3
+        },
+        {
+          "method": "max_scaled_mean_plus_max",
+          "rank": 1
+        },
+        {
+          "method": "grid_7_2_1",
+          "rank": 1
+        },
+        {
+          "method": "grid_8_1_1",
+          "rank": 1
+        },
+        {
+          "method": "color_50_then_C70",
+          "rank": 3
+        },
+        {
+          "method": "color_100_then_C70",
+          "rank": 3
+        }
+      ],
+      "reused": {
+        "color": 1,
+        "shape": 1
+      }
+    },
+    {
+      "pair_id": "fusion_demo_pair_069",
+      "query": "wine_0064",
+      "candidate": "wine_0372(1)",
+      "occurrences": [
+        {
+          "method": "C70",
+          "rank": 5
+        },
+        {
+          "method": "max_scaled_mean_plus_max",
+          "rank": 2
+        },
+        {
+          "method": "grid_7_2_1",
+          "rank": 5
+        },
+        {
+          "method": "grid_8_1_1",
+          "rank": 3
+        },
+        {
+          "method": "color_50_then_C70",
+          "rank": 5
+        },
+        {
+          "method": "color_100_then_C70",
+          "rank": 5
+        }
+      ],
+      "reused": {
+        "color": 0.5,
+        "shape": 0.5
+      }
+    },
+    {
+      "pair_id": "fusion_demo_pair_070",
+      "query": "wine_0064",
+      "candidate": "wine_0386",
+      "occurrences": [
+        {
+          "method": "C70",
+          "rank": 4
+        },
+        {
+          "method": "grid_7_2_1",
+          "rank": 4
+        },
+        {
+          "method": "color_50_then_C70",
+          "rank": 4
+        },
+        {
+          "method": "color_100_then_C70",
+          "rank": 4
+        }
+      ],
+      "reused": {
+        "color": 1,
+        "shape": 1
+      }
+    },
+    {
+      "pair_id": "fusion_demo_pair_071",
+      "query": "wine_0099",
+      "candidate": "add_015",
+      "occurrences": [
+        {
+          "method": "C70",
+          "rank": 4
+        },
+        {
+          "method": "color_50_then_C70",
+          "rank": 4
+        },
+        {
+          "method": "color_100_then_C70",
+          "rank": 4
+        }
+      ],
+      "reused": {
+        "color": 0.75,
+        "shape": 0.75
+      }
+    },
+    {
+      "pair_id": "fusion_demo_pair_072",
+      "query": "wine_0099",
+      "candidate": "add_021",
+      "occurrences": [
+        {
+          "method": "C70",
+          "rank": 2
+        },
+        {
+          "method": "max_scaled_mean_plus_max",
+          "rank": 3
+        },
+        {
+          "method": "grid_7_2_1",
+          "rank": 2
+        },
+        {
+          "method": "grid_8_1_1",
+          "rank": 2
+        },
+        {
+          "method": "color_50_then_C70",
+          "rank": 2
+        },
+        {
+          "method": "color_100_then_C70",
+          "rank": 2
+        }
+      ],
+      "reused": {
+        "color": 0.75,
+        "shape": 0.5
+      }
+    },
+    {
+      "pair_id": "fusion_demo_pair_073",
+      "query": "wine_0099",
+      "candidate": "wine_0074",
+      "occurrences": [
+        {
+          "method": "C70",
+          "rank": 1
+        },
+        {
+          "method": "max_scaled_mean_plus_max",
+          "rank": 1
+        },
+        {
+          "method": "grid_7_2_1",
+          "rank": 1
+        },
+        {
+          "method": "grid_8_1_1",
+          "rank": 1
+        },
+        {
+          "method": "color_50_then_C70",
+          "rank": 1
+        },
+        {
+          "method": "color_100_then_C70",
+          "rank": 1
+        }
+      ],
+      "reused": {
+        "color": 1,
+        "shape": 0.5
+      }
+    },
+    {
+      "pair_id": "fusion_demo_pair_074",
+      "query": "wine_0099",
+      "candidate": "wine_0107",
+      "occurrences": [
+        {
+          "method": "max_scaled_mean_plus_max",
+          "rank": 5
+        }
+      ],
+      "reused": null
+    },
+    {
+      "pair_id": "fusion_demo_pair_075",
+      "query": "wine_0099",
+      "candidate": "wine_0129",
+      "occurrences": [
+        {
+          "method": "max_scaled_mean_plus_max",
+          "rank": 4
+        },
+        {
+          "method": "grid_7_2_1",
+          "rank": 5
+        },
+        {
+          "method": "grid_8_1_1",
+          "rank": 4
+        }
+      ],
+      "reused": {
+        "color": 1,
+        "shape": 0.5
+      }
+    },
+    {
+      "pair_id": "fusion_demo_pair_076",
+      "query": "wine_0099",
+      "candidate": "wine_0167",
+      "occurrences": [
+        {
+          "method": "C70",
+          "rank": 3
+        },
+        {
+          "method": "max_scaled_mean_plus_max",
+          "rank": 2
+        },
+        {
+          "method": "grid_7_2_1",
+          "rank": 3
+        },
+        {
+          "method": "grid_8_1_1",
+          "rank": 3
+        },
+        {
+          "method": "color_50_then_C70",
+          "rank": 3
+        },
+        {
+          "method": "color_100_then_C70",
+          "rank": 3
+        }
+      ],
+      "reused": {
+        "color": 1,
+        "shape": 0.5
+      }
+    },
+    {
+      "pair_id": "fusion_demo_pair_077",
+      "query": "wine_0099",
+      "candidate": "wine_0218",
+      "occurrences": [
+        {
+          "method": "grid_7_2_1",
+          "rank": 4
+        },
+        {
+          "method": "grid_8_1_1",
+          "rank": 5
+        }
+      ],
+      "reused": {
+        "color": 1,
+        "shape": 0.75
+      }
+    },
+    {
+      "pair_id": "fusion_demo_pair_078",
+      "query": "wine_0099",
+      "candidate": "wine_0385",
+      "occurrences": [
+        {
+          "method": "C70",
+          "rank": 5
+        },
+        {
+          "method": "color_50_then_C70",
+          "rank": 5
+        },
+        {
+          "method": "color_100_then_C70",
+          "rank": 5
+        }
+      ],
+      "reused": {
+        "color": 0.75,
+        "shape": 1
+      }
+    },
+    {
+      "pair_id": "fusion_demo_pair_079",
+      "query": "wine_0349",
+      "candidate": "add_006",
+      "occurrences": [
+        {
+          "method": "C70",
+          "rank": 1
+        },
+        {
+          "method": "color_50_then_C70",
+          "rank": 1
+        },
+        {
+          "method": "color_100_then_C70",
+          "rank": 1
+        }
+      ],
+      "reused": null
+    },
+    {
+      "pair_id": "fusion_demo_pair_080",
+      "query": "wine_0349",
+      "candidate": "wine_0185",
+      "occurrences": [
+        {
+          "method": "C70",
+          "rank": 2
+        },
+        {
+          "method": "max_scaled_mean_plus_max",
+          "rank": 2
+        },
+        {
+          "method": "grid_7_2_1",
+          "rank": 1
+        },
+        {
+          "method": "grid_8_1_1",
+          "rank": 2
+        },
+        {
+          "method": "color_50_then_C70",
+          "rank": 2
+        },
+        {
+          "method": "color_100_then_C70",
+          "rank": 2
+        }
+      ],
+      "reused": null
+    },
+    {
+      "pair_id": "fusion_demo_pair_081",
+      "query": "wine_0349",
+      "candidate": "wine_0214",
+      "occurrences": [
+        {
+          "method": "C70",
+          "rank": 4
+        },
+        {
+          "method": "grid_7_2_1",
+          "rank": 3
+        },
+        {
+          "method": "grid_8_1_1",
+          "rank": 4
+        },
+        {
+          "method": "color_50_then_C70",
+          "rank": 4
+        },
+        {
+          "method": "color_100_then_C70",
+          "rank": 4
+        }
+      ],
+      "reused": null
+    },
+    {
+      "pair_id": "fusion_demo_pair_082",
+      "query": "wine_0349",
+      "candidate": "wine_0298",
+      "occurrences": [
+        {
+          "method": "C70",
+          "rank": 5
+        },
+        {
+          "method": "color_50_then_C70",
+          "rank": 5
+        },
+        {
+          "method": "color_100_then_C70",
+          "rank": 5
+        }
+      ],
+      "reused": null
+    },
+    {
+      "pair_id": "fusion_demo_pair_083",
+      "query": "wine_0349",
+      "candidate": "wine_0330",
+      "occurrences": [
+        {
+          "method": "max_scaled_mean_plus_max",
+          "rank": 5
+        }
+      ],
+      "reused": null
+    },
+    {
+      "pair_id": "fusion_demo_pair_084",
+      "query": "wine_0349",
+      "candidate": "wine_0348",
+      "occurrences": [
+        {
+          "method": "max_scaled_mean_plus_max",
+          "rank": 3
+        },
+        {
+          "method": "grid_7_2_1",
+          "rank": 5
+        },
+        {
+          "method": "grid_8_1_1",
+          "rank": 3
+        }
+      ],
+      "reused": null
+    },
+    {
+      "pair_id": "fusion_demo_pair_085",
+      "query": "wine_0349",
+      "candidate": "wine_0368",
+      "occurrences": [
+        {
+          "method": "grid_7_2_1",
+          "rank": 4
+        }
+      ],
+      "reused": null
+    },
+    {
+      "pair_id": "fusion_demo_pair_086",
+      "query": "wine_0349",
+      "candidate": "wine_0370",
+      "occurrences": [
+        {
+          "method": "max_scaled_mean_plus_max",
+          "rank": 4
+        },
+        {
+          "method": "grid_8_1_1",
+          "rank": 5
+        }
+      ],
+      "reused": null
+    },
+    {
+      "pair_id": "fusion_demo_pair_087",
+      "query": "wine_0349",
+      "candidate": "wine_0373(1)",
+      "occurrences": [
+        {
+          "method": "C70",
+          "rank": 3
+        },
+        {
+          "method": "max_scaled_mean_plus_max",
+          "rank": 1
+        },
+        {
+          "method": "grid_7_2_1",
+          "rank": 2
+        },
+        {
+          "method": "grid_8_1_1",
+          "rank": 1
+        },
+        {
+          "method": "color_50_then_C70",
+          "rank": 3
+        },
+        {
+          "method": "color_100_then_C70",
+          "rank": 3
+        }
+      ],
+      "reused": null
+    },
+    {
+      "pair_id": "fusion_demo_pair_088",
+      "query": "wine_0445",
+      "candidate": "add_014",
+      "occurrences": [
+        {
+          "method": "C70",
+          "rank": 3
+        },
+        {
+          "method": "grid_7_2_1",
+          "rank": 4
+        },
+        {
+          "method": "color_100_then_C70",
+          "rank": 3
+        }
+      ],
+      "reused": null
+    },
+    {
+      "pair_id": "fusion_demo_pair_089",
+      "query": "wine_0445",
+      "candidate": "wine_0270",
+      "occurrences": [
+        {
+          "method": "max_scaled_mean_plus_max",
+          "rank": 5
+        }
+      ],
+      "reused": null
+    },
+    {
+      "pair_id": "fusion_demo_pair_090",
+      "query": "wine_0445",
+      "candidate": "wine_0286",
+      "occurrences": [
+        {
+          "method": "max_scaled_mean_plus_max",
+          "rank": 3
+        },
+        {
+          "method": "grid_8_1_1",
+          "rank": 5
+        },
+        {
+          "method": "color_50_then_C70",
+          "rank": 5
+        }
+      ],
+      "reused": null
+    },
+    {
+      "pair_id": "fusion_demo_pair_091",
+      "query": "wine_0445",
+      "candidate": "wine_0350",
+      "occurrences": [
+        {
+          "method": "C70",
+          "rank": 5
+        },
+        {
+          "method": "grid_7_2_1",
+          "rank": 5
+        },
+        {
+          "method": "grid_8_1_1",
+          "rank": 4
+        },
+        {
+          "method": "color_50_then_C70",
+          "rank": 4
+        },
+        {
+          "method": "color_100_then_C70",
+          "rank": 5
+        }
+      ],
+      "reused": null
+    },
+    {
+      "pair_id": "fusion_demo_pair_092",
+      "query": "wine_0445",
+      "candidate": "wine_0375(1)",
+      "occurrences": [
+        {
+          "method": "C70",
+          "rank": 2
+        },
+        {
+          "method": "max_scaled_mean_plus_max",
+          "rank": 4
+        },
+        {
+          "method": "grid_7_2_1",
+          "rank": 2
+        },
+        {
+          "method": "grid_8_1_1",
+          "rank": 3
+        },
+        {
+          "method": "color_50_then_C70",
+          "rank": 2
+        },
+        {
+          "method": "color_100_then_C70",
+          "rank": 2
+        }
+      ],
+      "reused": null
+    },
+    {
+      "pair_id": "fusion_demo_pair_093",
+      "query": "wine_0445",
+      "candidate": "wine_0378(1)",
+      "occurrences": [
+        {
+          "method": "C70",
+          "rank": 1
+        },
+        {
+          "method": "max_scaled_mean_plus_max",
+          "rank": 2
+        },
+        {
+          "method": "grid_7_2_1",
+          "rank": 1
+        },
+        {
+          "method": "grid_8_1_1",
+          "rank": 2
+        },
+        {
+          "method": "color_50_then_C70",
+          "rank": 1
+        },
+        {
+          "method": "color_100_then_C70",
+          "rank": 1
+        }
+      ],
+      "reused": null
+    },
+    {
+      "pair_id": "fusion_demo_pair_094",
+      "query": "wine_0445",
+      "candidate": "wine_0568",
+      "occurrences": [
+        {
+          "method": "C70",
+          "rank": 4
+        },
+        {
+          "method": "max_scaled_mean_plus_max",
+          "rank": 1
+        },
+        {
+          "method": "grid_7_2_1",
+          "rank": 3
+        },
+        {
+          "method": "grid_8_1_1",
+          "rank": 1
+        },
+        {
+          "method": "color_50_then_C70",
+          "rank": 3
+        },
+        {
+          "method": "color_100_then_C70",
+          "rank": 4
+        }
+      ],
+      "reused": null
+    }
+  ],
+  "selection_rule": "Among methods with fully judged original-eight P@5 >= C70 0.90, maximize demo-four P@5, then worst demo-query P@5, then original-eight P@5, then fewer cascade stages, then linear fusion. All are development.",
+  "rule": "color>=.5 AND shape>=.5, equal query weights",
+  "split": "demo development",
+  "reported_same_product_pair": [
+    "wine_0023",
+    "wine_0078"
+  ],
+  "deduplication": "Identical SHA excluded; same product under different images retained. No SKU annotations available.",
+  "limitation": "Four cases chosen from user demo roster by scenario before new labels; not independent test.",
+  "evaluation_id": "4cfef8936a15d55ca7e369b84caab1faa0333471c22f6e312a5e493d040e90e0"
+}

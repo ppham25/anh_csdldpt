@@ -1,0 +1,930 @@
+{
+  "rule": "color >= 0.5 AND shape >= 0.5",
+  "scope": "development, one rater; not independent test",
+  "groups": {
+    "development": [
+      "add_031",
+      "add_043",
+      "wine_0064",
+      "wine_0099",
+      "demo_white",
+      "demo_green_rect",
+      "demo_champagne",
+      "add_026"
+    ],
+    "demo": [
+      "add_032",
+      "add_057",
+      "wine_0445",
+      "wine_0349"
+    ]
+  },
+  "judgments": [
+    {
+      "query": "add_026",
+      "candidate": "add_014",
+      "color": 0.5,
+      "shape": 0.75
+    },
+    {
+      "query": "add_026",
+      "candidate": "add_068",
+      "color": 1,
+      "shape": 0.75
+    },
+    {
+      "query": "add_026",
+      "candidate": "wine_0102",
+      "color": 1,
+      "shape": 0.75
+    },
+    {
+      "query": "add_026",
+      "candidate": "wine_0127",
+      "color": 1,
+      "shape": 1
+    },
+    {
+      "query": "add_026",
+      "candidate": "wine_0200",
+      "color": 0.5,
+      "shape": 0.5
+    },
+    {
+      "query": "add_026",
+      "candidate": "wine_0339",
+      "color": 1,
+      "shape": 0
+    },
+    {
+      "query": "add_026",
+      "candidate": "wine_0360",
+      "color": 1,
+      "shape": 0.5
+    },
+    {
+      "query": "add_026",
+      "candidate": "wine_0370",
+      "color": 0.5,
+      "shape": 0.5
+    },
+    {
+      "query": "add_026",
+      "candidate": "wine_0381(1)",
+      "color": 0.75,
+      "shape": 0.75
+    },
+    {
+      "query": "add_026",
+      "candidate": "wine_0531",
+      "color": 0.5,
+      "shape": 0.75
+    },
+    {
+      "query": "add_031",
+      "candidate": "add_005",
+      "color": 0.5,
+      "shape": 0.5
+    },
+    {
+      "query": "add_031",
+      "candidate": "add_012",
+      "color": 0.5,
+      "shape": 0.25
+    },
+    {
+      "query": "add_031",
+      "candidate": "add_014",
+      "color": 0.25,
+      "shape": 0.5
+    },
+    {
+      "query": "add_031",
+      "candidate": "add_020",
+      "color": 0.75,
+      "shape": 0.5
+    },
+    {
+      "query": "add_031",
+      "candidate": "add_026",
+      "color": 0,
+      "shape": 0.5
+    },
+    {
+      "query": "add_031",
+      "candidate": "add_030",
+      "color": 0.5,
+      "shape": 1
+    },
+    {
+      "query": "add_031",
+      "candidate": "add_036",
+      "color": 0.75,
+      "shape": 0.25
+    },
+    {
+      "query": "add_031",
+      "candidate": "add_037",
+      "color": 0,
+      "shape": 0.5
+    },
+    {
+      "query": "add_031",
+      "candidate": "wine_0106",
+      "color": 0.25,
+      "shape": 0.25
+    },
+    {
+      "query": "add_031",
+      "candidate": "wine_0112",
+      "color": 0.5,
+      "shape": 0.25
+    },
+    {
+      "query": "add_031",
+      "candidate": "wine_0163",
+      "color": 0.75,
+      "shape": 0.25
+    },
+    {
+      "query": "add_031",
+      "candidate": "wine_0285",
+      "color": 0.75,
+      "shape": 0.25
+    },
+    {
+      "query": "add_031",
+      "candidate": "wine_0313",
+      "color": 0.25,
+      "shape": 0.25
+    },
+    {
+      "query": "add_031",
+      "candidate": "wine_0375(1)",
+      "color": 0.25,
+      "shape": 1
+    },
+    {
+      "query": "add_031",
+      "candidate": "wine_0387(1)",
+      "color": 0.75,
+      "shape": 0.5
+    },
+    {
+      "query": "add_031",
+      "candidate": "wine_0392(1)",
+      "color": 0.25,
+      "shape": 0.25
+    },
+    {
+      "query": "add_031",
+      "candidate": "wine_0431",
+      "color": 1,
+      "shape": 0.25
+    },
+    {
+      "query": "add_031",
+      "candidate": "wine_0445",
+      "color": 0.5,
+      "shape": 0.75
+    },
+    {
+      "query": "add_031",
+      "candidate": "wine_0531",
+      "color": 0.5,
+      "shape": 0.75
+    },
+    {
+      "query": "add_031",
+      "candidate": "wine_0533",
+      "color": 0.5,
+      "shape": 0.75
+    },
+    {
+      "query": "add_031",
+      "candidate": "wine_0562",
+      "color": 0.5,
+      "shape": 0.25
+    },
+    {
+      "query": "add_032",
+      "candidate": "wine_0023",
+      "color": 1,
+      "shape": 1
+    },
+    {
+      "query": "add_032",
+      "candidate": "wine_0062",
+      "color": 1,
+      "shape": 1
+    },
+    {
+      "query": "add_032",
+      "candidate": "wine_0078",
+      "color": 1,
+      "shape": 1
+    },
+    {
+      "query": "add_032",
+      "candidate": "wine_0080",
+      "color": 1,
+      "shape": 1
+    },
+    {
+      "query": "add_032",
+      "candidate": "wine_0090",
+      "color": 1,
+      "shape": 1
+    },
+    {
+      "query": "add_032",
+      "candidate": "wine_0104",
+      "color": 1,
+      "shape": 1
+    },
+    {
+      "query": "add_043",
+      "candidate": "add_028",
+      "color": 0,
+      "shape": 0.75
+    },
+    {
+      "query": "add_043",
+      "candidate": "add_064",
+      "color": 1,
+      "shape": 0.75
+    },
+    {
+      "query": "add_043",
+      "candidate": "add_070",
+      "color": 0.75,
+      "shape": 0.75
+    },
+    {
+      "query": "add_043",
+      "candidate": "add_083",
+      "color": 0.5,
+      "shape": 0.75
+    },
+    {
+      "query": "add_043",
+      "candidate": "add_091",
+      "color": 0.75,
+      "shape": 0.75
+    },
+    {
+      "query": "add_043",
+      "candidate": "wine_0016",
+      "color": 0.75,
+      "shape": 1
+    },
+    {
+      "query": "add_043",
+      "candidate": "wine_0037",
+      "color": 0.25,
+      "shape": 1
+    },
+    {
+      "query": "add_043",
+      "candidate": "wine_0054",
+      "color": 0.75,
+      "shape": 0.75
+    },
+    {
+      "query": "add_043",
+      "candidate": "wine_0055",
+      "color": 0.25,
+      "shape": 0.5
+    },
+    {
+      "query": "add_043",
+      "candidate": "wine_0167",
+      "color": 0,
+      "shape": 0.25
+    },
+    {
+      "query": "add_043",
+      "candidate": "wine_0221",
+      "color": 0.25,
+      "shape": 0.5
+    },
+    {
+      "query": "add_043",
+      "candidate": "wine_0258",
+      "color": 0,
+      "shape": 0.75
+    },
+    {
+      "query": "add_043",
+      "candidate": "wine_0282",
+      "color": 0,
+      "shape": 0.75
+    },
+    {
+      "query": "add_043",
+      "candidate": "wine_0357",
+      "color": 0,
+      "shape": 0.5
+    },
+    {
+      "query": "add_043",
+      "candidate": "wine_0442",
+      "color": 0,
+      "shape": 0.5
+    },
+    {
+      "query": "add_043",
+      "candidate": "wine_0491",
+      "color": 0.75,
+      "shape": 0.75
+    },
+    {
+      "query": "add_057",
+      "candidate": "add_024",
+      "color": 0.75,
+      "shape": 1
+    },
+    {
+      "query": "add_057",
+      "candidate": "add_049",
+      "color": 0.5,
+      "shape": 0.75
+    },
+    {
+      "query": "add_057",
+      "candidate": "add_055",
+      "color": 0.5,
+      "shape": 0.75
+    },
+    {
+      "query": "add_057",
+      "candidate": "add_059",
+      "color": 0.75,
+      "shape": 1
+    },
+    {
+      "query": "add_057",
+      "candidate": "add_086",
+      "color": 0.75,
+      "shape": 0.75
+    },
+    {
+      "query": "add_057",
+      "candidate": "wine_0017",
+      "color": 0.5,
+      "shape": 0.75
+    },
+    {
+      "query": "add_057",
+      "candidate": "wine_0515",
+      "color": 0.25,
+      "shape": 0.5
+    },
+    {
+      "query": "demo_champagne",
+      "candidate": "wine_0046",
+      "color": 0.5,
+      "shape": 0.75
+    },
+    {
+      "query": "demo_champagne",
+      "candidate": "wine_0054",
+      "color": 1,
+      "shape": 1
+    },
+    {
+      "query": "demo_champagne",
+      "candidate": "wine_0055",
+      "color": 0.75,
+      "shape": 1
+    },
+    {
+      "query": "demo_champagne",
+      "candidate": "wine_0171",
+      "color": 1,
+      "shape": 1
+    },
+    {
+      "query": "demo_champagne",
+      "candidate": "wine_0211",
+      "color": 1,
+      "shape": 1
+    },
+    {
+      "query": "demo_champagne",
+      "candidate": "wine_0316",
+      "color": 0.5,
+      "shape": 1
+    },
+    {
+      "query": "demo_champagne",
+      "candidate": "wine_0483",
+      "color": 1,
+      "shape": 1
+    },
+    {
+      "query": "demo_green_rect",
+      "candidate": "add_043",
+      "color": 1,
+      "shape": 0.5
+    },
+    {
+      "query": "demo_green_rect",
+      "candidate": "add_046",
+      "color": 0.25,
+      "shape": 0.5
+    },
+    {
+      "query": "demo_green_rect",
+      "candidate": "add_048",
+      "color": 0.25,
+      "shape": 0.5
+    },
+    {
+      "query": "demo_green_rect",
+      "candidate": "add_056",
+      "color": 1,
+      "shape": 0.75
+    },
+    {
+      "query": "demo_green_rect",
+      "candidate": "add_070",
+      "color": 0.75,
+      "shape": 0.5
+    },
+    {
+      "query": "demo_green_rect",
+      "candidate": "add_078",
+      "color": 0,
+      "shape": 0.5
+    },
+    {
+      "query": "demo_green_rect",
+      "candidate": "add_091",
+      "color": 0.75,
+      "shape": 0.5
+    },
+    {
+      "query": "demo_green_rect",
+      "candidate": "wine_0035",
+      "color": 0.5,
+      "shape": 0.25
+    },
+    {
+      "query": "demo_green_rect",
+      "candidate": "wine_0108",
+      "color": 0.25,
+      "shape": 0.75
+    },
+    {
+      "query": "demo_green_rect",
+      "candidate": "wine_0112",
+      "color": 0.25,
+      "shape": 0.75
+    },
+    {
+      "query": "demo_green_rect",
+      "candidate": "wine_0238",
+      "color": 0,
+      "shape": 0.25
+    },
+    {
+      "query": "demo_green_rect",
+      "candidate": "wine_0245",
+      "color": 0.25,
+      "shape": 0.5
+    },
+    {
+      "query": "demo_green_rect",
+      "candidate": "wine_0253",
+      "color": 0,
+      "shape": 0.5
+    },
+    {
+      "query": "demo_green_rect",
+      "candidate": "wine_0258",
+      "color": 0.25,
+      "shape": 0.75
+    },
+    {
+      "query": "demo_green_rect",
+      "candidate": "wine_0279",
+      "color": 0,
+      "shape": 0.75
+    },
+    {
+      "query": "demo_green_rect",
+      "candidate": "wine_0282",
+      "color": 0,
+      "shape": 0.75
+    },
+    {
+      "query": "demo_green_rect",
+      "candidate": "wine_0294",
+      "color": 0.25,
+      "shape": 0.5
+    },
+    {
+      "query": "demo_green_rect",
+      "candidate": "wine_0303",
+      "color": 0.5,
+      "shape": 0.5
+    },
+    {
+      "query": "demo_green_rect",
+      "candidate": "wine_0333",
+      "color": 0.25,
+      "shape": 1
+    },
+    {
+      "query": "demo_green_rect",
+      "candidate": "wine_0357",
+      "color": 0,
+      "shape": 0.75
+    },
+    {
+      "query": "demo_green_rect",
+      "candidate": "wine_0362",
+      "color": 0.75,
+      "shape": 0.75
+    },
+    {
+      "query": "demo_green_rect",
+      "candidate": "wine_0392(1)",
+      "color": 0,
+      "shape": 0.75
+    },
+    {
+      "query": "demo_white",
+      "candidate": "add_015",
+      "color": 0.75,
+      "shape": 0.75
+    },
+    {
+      "query": "demo_white",
+      "candidate": "add_021",
+      "color": 1,
+      "shape": 1
+    },
+    {
+      "query": "demo_white",
+      "candidate": "add_043",
+      "color": 0,
+      "shape": 0.75
+    },
+    {
+      "query": "demo_white",
+      "candidate": "wine_0107",
+      "color": 0.75,
+      "shape": 0.5
+    },
+    {
+      "query": "demo_white",
+      "candidate": "wine_0129",
+      "color": 1,
+      "shape": 0.75
+    },
+    {
+      "query": "demo_white",
+      "candidate": "wine_0167",
+      "color": 1,
+      "shape": 0.75
+    },
+    {
+      "query": "demo_white",
+      "candidate": "wine_0367",
+      "color": 0.25,
+      "shape": 1
+    },
+    {
+      "query": "demo_white",
+      "candidate": "wine_0438",
+      "color": 0.75,
+      "shape": 0.5
+    },
+    {
+      "query": "demo_white",
+      "candidate": "wine_0442",
+      "color": 0,
+      "shape": 0.75
+    },
+    {
+      "query": "demo_white",
+      "candidate": "wine_0499",
+      "color": 0.75,
+      "shape": 0.5
+    },
+    {
+      "query": "wine_0064",
+      "candidate": "add_023",
+      "color": 0.75,
+      "shape": 0.75
+    },
+    {
+      "query": "wine_0064",
+      "candidate": "add_027",
+      "color": 1,
+      "shape": 0.75
+    },
+    {
+      "query": "wine_0064",
+      "candidate": "add_089",
+      "color": 0.5,
+      "shape": 0.5
+    },
+    {
+      "query": "wine_0064",
+      "candidate": "add_092",
+      "color": 0.75,
+      "shape": 0.75
+    },
+    {
+      "query": "wine_0064",
+      "candidate": "add_093",
+      "color": 0.75,
+      "shape": 1
+    },
+    {
+      "query": "wine_0064",
+      "candidate": "wine_0024",
+      "color": 0.75,
+      "shape": 1
+    },
+    {
+      "query": "wine_0064",
+      "candidate": "wine_0067",
+      "color": 0.75,
+      "shape": 0.75
+    },
+    {
+      "query": "wine_0064",
+      "candidate": "wine_0087",
+      "color": 1,
+      "shape": 1
+    },
+    {
+      "query": "wine_0064",
+      "candidate": "wine_0140",
+      "color": 1,
+      "shape": 1
+    },
+    {
+      "query": "wine_0064",
+      "candidate": "wine_0266",
+      "color": 0.5,
+      "shape": 0.5
+    },
+    {
+      "query": "wine_0064",
+      "candidate": "wine_0274",
+      "color": 0.25,
+      "shape": 0.75
+    },
+    {
+      "query": "wine_0064",
+      "candidate": "wine_0285",
+      "color": 0.5,
+      "shape": 0.5
+    },
+    {
+      "query": "wine_0064",
+      "candidate": "wine_0305",
+      "color": 0.75,
+      "shape": 0.5
+    },
+    {
+      "query": "wine_0064",
+      "candidate": "wine_0372(1)",
+      "color": 0.5,
+      "shape": 0.5
+    },
+    {
+      "query": "wine_0064",
+      "candidate": "wine_0386",
+      "color": 1,
+      "shape": 1
+    },
+    {
+      "query": "wine_0064",
+      "candidate": "wine_0418",
+      "color": 0.75,
+      "shape": 1
+    },
+    {
+      "query": "wine_0064",
+      "candidate": "wine_0519",
+      "color": 0.75,
+      "shape": 1
+    },
+    {
+      "query": "wine_0099",
+      "candidate": "add_015",
+      "color": 0.75,
+      "shape": 0.75
+    },
+    {
+      "query": "wine_0099",
+      "candidate": "add_021",
+      "color": 0.75,
+      "shape": 0.5
+    },
+    {
+      "query": "wine_0099",
+      "candidate": "add_039",
+      "color": 0,
+      "shape": 0.5
+    },
+    {
+      "query": "wine_0099",
+      "candidate": "wine_0074",
+      "color": 1,
+      "shape": 0.5
+    },
+    {
+      "query": "wine_0099",
+      "candidate": "wine_0107",
+      "color": 1,
+      "shape": 0.5
+    },
+    {
+      "query": "wine_0099",
+      "candidate": "wine_0129",
+      "color": 1,
+      "shape": 0.5
+    },
+    {
+      "query": "wine_0099",
+      "candidate": "wine_0167",
+      "color": 1,
+      "shape": 0.5
+    },
+    {
+      "query": "wine_0099",
+      "candidate": "wine_0218",
+      "color": 1,
+      "shape": 0.75
+    },
+    {
+      "query": "wine_0099",
+      "candidate": "wine_0250",
+      "color": 0,
+      "shape": 0.75
+    },
+    {
+      "query": "wine_0099",
+      "candidate": "wine_0262",
+      "color": 0,
+      "shape": 0.25
+    },
+    {
+      "query": "wine_0099",
+      "candidate": "wine_0278",
+      "color": 0.25,
+      "shape": 0.75
+    },
+    {
+      "query": "wine_0099",
+      "candidate": "wine_0302",
+      "color": 0.5,
+      "shape": 0.5
+    },
+    {
+      "query": "wine_0099",
+      "candidate": "wine_0338",
+      "color": 0,
+      "shape": 0.75
+    },
+    {
+      "query": "wine_0099",
+      "candidate": "wine_0360",
+      "color": 0.25,
+      "shape": 1
+    },
+    {
+      "query": "wine_0099",
+      "candidate": "wine_0362",
+      "color": 0.25,
+      "shape": 0.75
+    },
+    {
+      "query": "wine_0099",
+      "candidate": "wine_0368",
+      "color": 0.25,
+      "shape": 0.5
+    },
+    {
+      "query": "wine_0099",
+      "candidate": "wine_0385",
+      "color": 0.75,
+      "shape": 1
+    },
+    {
+      "query": "wine_0099",
+      "candidate": "wine_0387(1)",
+      "color": 0,
+      "shape": 0.75
+    },
+    {
+      "query": "wine_0099",
+      "candidate": "wine_0388(1)",
+      "color": 0,
+      "shape": 0.75
+    },
+    {
+      "query": "wine_0349",
+      "candidate": "add_006",
+      "color": 1,
+      "shape": 0.75
+    },
+    {
+      "query": "wine_0349",
+      "candidate": "wine_0185",
+      "color": 1,
+      "shape": 0.75
+    },
+    {
+      "query": "wine_0349",
+      "candidate": "wine_0214",
+      "color": 0.75,
+      "shape": 0.75
+    },
+    {
+      "query": "wine_0349",
+      "candidate": "wine_0298",
+      "color": 1,
+      "shape": 0.75
+    },
+    {
+      "query": "wine_0349",
+      "candidate": "wine_0330",
+      "color": 1,
+      "shape": 0.5
+    },
+    {
+      "query": "wine_0349",
+      "candidate": "wine_0348",
+      "color": 1,
+      "shape": 0.75
+    },
+    {
+      "query": "wine_0349",
+      "candidate": "wine_0368",
+      "color": 0.75,
+      "shape": 0.75
+    },
+    {
+      "query": "wine_0349",
+      "candidate": "wine_0370",
+      "color": 0.75,
+      "shape": 1
+    },
+    {
+      "query": "wine_0349",
+      "candidate": "wine_0373(1)",
+      "color": 1,
+      "shape": 0.75
+    },
+    {
+      "query": "wine_0445",
+      "candidate": "add_014",
+      "color": 0.75,
+      "shape": 0.75
+    },
+    {
+      "query": "wine_0445",
+      "candidate": "wine_0270",
+      "color": 0.75,
+      "shape": 0.75
+    },
+    {
+      "query": "wine_0445",
+      "candidate": "wine_0286",
+      "color": 0.75,
+      "shape": 0.5
+    },
+    {
+      "query": "wine_0445",
+      "candidate": "wine_0350",
+      "color": 0.75,
+      "shape": 0.75
+    },
+    {
+      "query": "wine_0445",
+      "candidate": "wine_0375(1)",
+      "color": 0.75,
+      "shape": 0.75
+    },
+    {
+      "query": "wine_0445",
+      "candidate": "wine_0378(1)",
+      "color": 0.75,
+      "shape": 0.75
+    },
+    {
+      "query": "wine_0445",
+      "candidate": "wine_0568",
+      "color": 0.75,
+      "shape": 0.75
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "database": "wine_cbir_trial",
+  "active_snapshot": "c9cadbd5e84c6abfebab74f4d31abdb033b26003524abd1243125df9ce22f423",
+  "active_snapshot_verification": {
+    "images": 500,
+    "features": 500,
+    "snapshot_id": "c9cadbd5e84c6abfebab74f4d31abdb033b26003524abd1243125df9ce22f423",
+    "writes": 0
+  },
+  "total_images": 500,
+  "total_feature_documents": 1000,
+  "total_snapshots": 2,
+  "image_example": {
+    "image_id": "wine_0064",
+    "bytes": 13013,
+    "width": 300,
+    "height": 400,
+    "sha256": "d2f8714849198fd98030a3122f80cd890f7dd019c0243e455db63256cdd13702"
+  },
+  "feature_example": {
+    "image_id": "wine_0064",
+    "snapshot_id": "c9cadbd5e84c6abfebab74f4d31abdb033b26003524abd1243125df9ce22f423",
+    "dimensions": {
+      "global_color": 128,
+      "regions": 384,
+      "shape": 9,
+      "glcm": 4,
+      "joint": 192,
+      "body_conditional": 10
+    }
+  },
+  "feature_indexes": {
+    "_id_": {
+      "v": 2,
+      "key": [
+        [
+          "_id",
+          1
+        ]
+      ]
+    },
+    "snapshot_id_1_image_id_1": {
+      "v": 2,
+      "key": [
+        [
+          "snapshot_id",
+          1
+        ],
+        [
+          "image_id",
+          1
+        ]
+      ],
+      "unique": true
+    }
+  },
+  "database_writes": 0
+}

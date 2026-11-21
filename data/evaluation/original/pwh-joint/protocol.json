@@ -1,0 +1,560 @@
+{
+  "schema_version": 1,
+  "model_id": "011d634c39465b9844ec7298e9de6d1b9a833974b8e2828e461fff6d2954ba37",
+  "methods": {
+    "B4": {
+      "weights": [
+        0.1,
+        0.45,
+        0.35,
+        0.1,
+        0.0
+      ],
+      "new": null
+    },
+    "J5": {
+      "weights": [
+        0.1,
+        0.1,
+        0.35,
+        0.1,
+        0.35
+      ],
+      "new": "joint"
+    }
+  },
+  "rankings": {
+    "add_031": {
+      "B4": [
+        "wine_0531",
+        "add_026",
+        "wine_0533",
+        "wine_0445",
+        "add_014"
+      ],
+      "J5": [
+        "wine_0531",
+        "wine_0533",
+        "wine_0445",
+        "add_026",
+        "add_037"
+      ]
+    },
+    "add_043": {
+      "B4": [
+        "wine_0167",
+        "wine_0282",
+        "add_064",
+        "wine_0221",
+        "add_083"
+      ],
+      "J5": [
+        "wine_0167",
+        "wine_0282",
+        "wine_0442",
+        "add_083",
+        "add_070"
+      ]
+    },
+    "wine_0064": {
+      "B4": [
+        "add_093",
+        "add_092",
+        "add_023",
+        "wine_0519",
+        "wine_0266"
+      ],
+      "J5": [
+        "add_023",
+        "add_093",
+        "wine_0067",
+        "wine_0274",
+        "wine_0305"
+      ]
+    },
+    "wine_0099": {
+      "B4": [
+        "wine_0385",
+        "wine_0338",
+        "wine_0368",
+        "wine_0388(1)",
+        "wine_0387(1)"
+      ],
+      "J5": [
+        "add_021",
+        "add_015",
+        "wine_0385",
+        "wine_0074",
+        "wine_0262"
+      ]
+    }
+  },
+  "pairs": [
+    {
+      "pair_id": "joint_pair_001",
+      "query": "add_031",
+      "candidate": "add_014",
+      "occurrences": [
+        {
+          "method": "B4",
+          "rank": 5
+        }
+      ],
+      "reused": {
+        "color": 0.25,
+        "shape": 0.5
+      }
+    },
+    {
+      "pair_id": "joint_pair_002",
+      "query": "add_031",
+      "candidate": "add_026",
+      "occurrences": [
+        {
+          "method": "B4",
+          "rank": 2
+        },
+        {
+          "method": "J5",
+          "rank": 4
+        }
+      ],
+      "reused": {
+        "color": 0,
+        "shape": 0.5
+      }
+    },
+    {
+      "pair_id": "joint_pair_003",
+      "query": "add_031",
+      "candidate": "add_037",
+      "occurrences": [
+        {
+          "method": "J5",
+          "rank": 5
+        }
+      ],
+      "reused": {
+        "color": 0,
+        "shape": 0.5
+      }
+    },
+    {
+      "pair_id": "joint_pair_004",
+      "query": "add_031",
+      "candidate": "wine_0445",
+      "occurrences": [
+        {
+          "method": "B4",
+          "rank": 4
+        },
+        {
+          "method": "J5",
+          "rank": 3
+        }
+      ],
+      "reused": {
+        "color": 0.5,
+        "shape": 0.75
+      }
+    },
+    {
+      "pair_id": "joint_pair_005",
+      "query": "add_031",
+      "candidate": "wine_0531",
+      "occurrences": [
+        {
+          "method": "B4",
+          "rank": 1
+        },
+        {
+          "method": "J5",
+          "rank": 1
+        }
+      ],
+      "reused": {
+        "color": 0.5,
+        "shape": 0.75
+      }
+    },
+    {
+      "pair_id": "joint_pair_006",
+      "query": "add_031",
+      "candidate": "wine_0533",
+      "occurrences": [
+        {
+          "method": "B4",
+          "rank": 3
+        },
+        {
+          "method": "J5",
+          "rank": 2
+        }
+      ],
+      "reused": {
+        "color": 0.5,
+        "shape": 0.75
+      }
+    },
+    {
+      "pair_id": "joint_pair_007",
+      "query": "add_043",
+      "candidate": "add_064",
+      "occurrences": [
+        {
+          "method": "B4",
+          "rank": 3
+        }
+      ],
+      "reused": null
+    },
+    {
+      "pair_id": "joint_pair_008",
+      "query": "add_043",
+      "candidate": "add_070",
+      "occurrences": [
+        {
+          "method": "J5",
+          "rank": 5
+        }
+      ],
+      "reused": null
+    },
+    {
+      "pair_id": "joint_pair_009",
+      "query": "add_043",
+      "candidate": "add_083",
+      "occurrences": [
+        {
+          "method": "B4",
+          "rank": 5
+        },
+        {
+          "method": "J5",
+          "rank": 4
+        }
+      ],
+      "reused": null
+    },
+    {
+      "pair_id": "joint_pair_010",
+      "query": "add_043",
+      "candidate": "wine_0167",
+      "occurrences": [
+        {
+          "method": "B4",
+          "rank": 1
+        },
+        {
+          "method": "J5",
+          "rank": 1
+        }
+      ],
+      "reused": {
+        "color": 0,
+        "shape": 0.25
+      }
+    },
+    {
+      "pair_id": "joint_pair_011",
+      "query": "add_043",
+      "candidate": "wine_0221",
+      "occurrences": [
+        {
+          "method": "B4",
+          "rank": 4
+        }
+      ],
+      "reused": null
+    },
+    {
+      "pair_id": "joint_pair_012",
+      "query": "add_043",
+      "candidate": "wine_0282",
+      "occurrences": [
+        {
+          "method": "B4",
+          "rank": 2
+        },
+        {
+          "method": "J5",
+          "rank": 2
+        }
+      ],
+      "reused": {
+        "color": 0,
+        "shape": 0.75
+      }
+    },
+    {
+      "pair_id": "joint_pair_013",
+      "query": "add_043",
+      "candidate": "wine_0442",
+      "occurrences": [
+        {
+          "method": "J5",
+          "rank": 3
+        }
+      ],
+      "reused": {
+        "color": 0,
+        "shape": 0.5
+      }
+    },
+    {
+      "pair_id": "joint_pair_014",
+      "query": "wine_0064",
+      "candidate": "add_023",
+      "occurrences": [
+        {
+          "method": "B4",
+          "rank": 3
+        },
+        {
+          "method": "J5",
+          "rank": 1
+        }
+      ],
+      "reused": {
+        "color": 0.75,
+        "shape": 0.75
+      }
+    },
+    {
+      "pair_id": "joint_pair_015",
+      "query": "wine_0064",
+      "candidate": "add_092",
+      "occurrences": [
+        {
+          "method": "B4",
+          "rank": 2
+        }
+      ],
+      "reused": {
+        "color": 0.75,
+        "shape": 0.75
+      }
+    },
+    {
+      "pair_id": "joint_pair_016",
+      "query": "wine_0064",
+      "candidate": "add_093",
+      "occurrences": [
+        {
+          "method": "B4",
+          "rank": 1
+        },
+        {
+          "method": "J5",
+          "rank": 2
+        }
+      ],
+      "reused": {
+        "color": 0.75,
+        "shape": 1
+      }
+    },
+    {
+      "pair_id": "joint_pair_017",
+      "query": "wine_0064",
+      "candidate": "wine_0067",
+      "occurrences": [
+        {
+          "method": "J5",
+          "rank": 3
+        }
+      ],
+      "reused": null
+    },
+    {
+      "pair_id": "joint_pair_018",
+      "query": "wine_0064",
+      "candidate": "wine_0266",
+      "occurrences": [
+        {
+          "method": "B4",
+          "rank": 5
+        }
+      ],
+      "reused": {
+        "color": 0.5,
+        "shape": 0.5
+      }
+    },
+    {
+      "pair_id": "joint_pair_019",
+      "query": "wine_0064",
+      "candidate": "wine_0274",
+      "occurrences": [
+        {
+          "method": "J5",
+          "rank": 4
+        }
+      ],
+      "reused": null
+    },
+    {
+      "pair_id": "joint_pair_020",
+      "query": "wine_0064",
+      "candidate": "wine_0305",
+      "occurrences": [
+        {
+          "method": "J5",
+          "rank": 5
+        }
+      ],
+      "reused": {
+        "color": 0.75,
+        "shape": 0.5
+      }
+    },
+    {
+      "pair_id": "joint_pair_021",
+      "query": "wine_0064",
+      "candidate": "wine_0519",
+      "occurrences": [
+        {
+          "method": "B4",
+          "rank": 4
+        }
+      ],
+      "reused": {
+        "color": 0.75,
+        "shape": 1
+      }
+    },
+    {
+      "pair_id": "joint_pair_022",
+      "query": "wine_0099",
+      "candidate": "add_015",
+      "occurrences": [
+        {
+          "method": "J5",
+          "rank": 2
+        }
+      ],
+      "reused": {
+        "color": 0.75,
+        "shape": 0.75
+      }
+    },
+    {
+      "pair_id": "joint_pair_023",
+      "query": "wine_0099",
+      "candidate": "add_021",
+      "occurrences": [
+        {
+          "method": "J5",
+          "rank": 1
+        }
+      ],
+      "reused": {
+        "color": 0.75,
+        "shape": 0.5
+      }
+    },
+    {
+      "pair_id": "joint_pair_024",
+      "query": "wine_0099",
+      "candidate": "wine_0074",
+      "occurrences": [
+        {
+          "method": "J5",
+          "rank": 4
+        }
+      ],
+      "reused": null
+    },
+    {
+      "pair_id": "joint_pair_025",
+      "query": "wine_0099",
+      "candidate": "wine_0262",
+      "occurrences": [
+        {
+          "method": "J5",
+          "rank": 5
+        }
+      ],
+      "reused": {
+        "color": 0,
+        "shape": 0.25
+      }
+    },
+    {
+      "pair_id": "joint_pair_026",
+      "query": "wine_0099",
+      "candidate": "wine_0338",
+      "occurrences": [
+        {
+          "method": "B4",
+          "rank": 2
+        }
+      ],
+      "reused": {
+        "color": 0,
+        "shape": 0.75
+      }
+    },
+    {
+      "pair_id": "joint_pair_027",
+      "query": "wine_0099",
+      "candidate": "wine_0368",
+      "occurrences": [
+        {
+          "method": "B4",
+          "rank": 3
+        }
+      ],
+      "reused": null
+    },
+    {
+      "pair_id": "joint_pair_028",
+      "query": "wine_0099",
+      "candidate": "wine_0385",
+      "occurrences": [
+        {
+          "method": "B4",
+          "rank": 1
+        },
+        {
+          "method": "J5",
+          "rank": 3
+        }
+      ],
+      "reused": {
+        "color": 0.75,
+        "shape": 1
+      }
+    },
+    {
+      "pair_id": "joint_pair_029",
+      "query": "wine_0099",
+      "candidate": "wine_0387(1)",
+      "occurrences": [
+        {
+          "method": "B4",
+          "rank": 5
+        }
+      ],
+      "reused": null
+    },
+    {
+      "pair_id": "joint_pair_030",
+      "query": "wine_0099",
+      "candidate": "wine_0388(1)",
+      "occurrences": [
+        {
+          "method": "B4",
+          "rank": 4
+        }
+      ],
+      "reused": null
+    }
+  ],
+  "old_labels_sha256": "488e45c76a9df33b8eea7afcf27c88b7c130c1e2839bfeeccdfbf69ea7177077",
+  "old_protocol_sha256": "ee47d8e77185e88958be50b4c3ec1f333f7ef867fc8277817b2aa768c57af429",
+  "split": "development",
+  "rule": "color>=0.5 AND shape>=0.5; equal query weights",
+  "limitation": "Same four reused development queries, one rater. New pairs missing until human rating; no test or winning configuration.",
+  "evaluation_id": "b81a4b8f160a2714f979a6de1aebb1de60c20409db89800a769629d562715593"
+}

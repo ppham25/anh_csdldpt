@@ -1,0 +1,30 @@
+{
+  "evaluation_id": "b81a4b8f160a2714f979a6de1aebb1de60c20409db89800a769629d562715593",
+  "quality": {
+    "B4": {
+      "per_query": {
+        "add_031": 0.6,
+        "add_043": 0.4,
+        "wine_0064": 1.0,
+        "wine_0099": 0.2
+      },
+      "missing_positions": 0,
+      "mean_p_at5": 0.55
+    },
+    "J5": {
+      "per_query": {
+        "add_031": 0.6,
+        "add_043": 0.4,
+        "wine_0064": 0.8,
+        "wine_0099": 0.8
+      },
+      "missing_positions": 0,
+      "mean_p_at5": 0.65
+    }
+  },
+  "split": "development",
+  "protocol_sha256": "385d40bc94d483a09c2efd2c7be6d7752166a53f926041e6b264df5acb018500",
+  "new_labels_sha256": "071563ec682f178e2be8bded3121a218c4ecae2a78795a08aa1ce2d778cd06b4",
+  "old_labels_sha256": "488e45c76a9df33b8eea7afcf27c88b7c130c1e2839bfeeccdfbf69ea7177077",
+  "limitation": "Same four reused development queries, one rater. New pairs missing until human rating; no test or winning configuration."
+}

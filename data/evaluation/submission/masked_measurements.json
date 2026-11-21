@@ -1,0 +1,362 @@
+[
+  {
+    "mode": "session_masked",
+    "query": "add_026",
+    "wall_seconds": 1.324611299962271,
+    "active_seconds": 1.3230735000106506,
+    "timings": {
+      "snapshot_load_seconds": 1.1520714999642223,
+      "mask_and_model_seconds": 2.00001522898674e-07,
+      "feature_extraction_seconds": 0.07295750000048429
+    },
+    "cache": {
+      "runtime_cache_hit": false,
+      "mask_cache_hit": false,
+      "feature_cache_hit": false,
+      "model_session_reused": false,
+      "cache_capacity": 8
+    }
+  },
+  {
+    "mode": "session_masked",
+    "query": "add_031",
+    "wall_seconds": 0.24263870000140741,
+    "active_seconds": 0.2404810999869369,
+    "timings": {
+      "snapshot_load_seconds": 0.00393370003439486,
+      "mask_and_model_seconds": 4.00003045797348e-07,
+      "feature_extraction_seconds": 0.1317509000073187
+    },
+    "cache": {
+      "runtime_cache_hit": true,
+      "mask_cache_hit": false,
+      "feature_cache_hit": false,
+      "model_session_reused": false,
+      "cache_capacity": 8
+    }
+  },
+  {
+    "mode": "session_masked",
+    "query": "add_032",
+    "wall_seconds": 0.14027590001933277,
+    "active_seconds": 0.13897410000208765,
+    "timings": {
+      "snapshot_load_seconds": 0.005136200052220374,
+      "mask_and_model_seconds": 4.00003045797348e-07,
+      "feature_extraction_seconds": 0.06285170000046492
+    },
+    "cache": {
+      "runtime_cache_hit": true,
+      "mask_cache_hit": false,
+      "feature_cache_hit": false,
+      "model_session_reused": false,
+      "cache_capacity": 8
+    }
+  },
+  {
+    "mode": "session_masked",
+    "query": "add_043",
+    "wall_seconds": 0.08694649999961257,
+    "active_seconds": 0.08568199997534975,
+    "timings": {
+      "snapshot_load_seconds": 0.003046999976504594,
+      "mask_and_model_seconds": 3.00002284348011e-07,
+      "feature_extraction_seconds": 0.036125099984928966
+    },
+    "cache": {
+      "runtime_cache_hit": true,
+      "mask_cache_hit": false,
+      "feature_cache_hit": false,
+      "model_session_reused": false,
+      "cache_capacity": 8
+    }
+  },
+  {
+    "mode": "session_masked",
+    "query": "add_057",
+    "wall_seconds": 0.1648620999767445,
+    "active_seconds": 0.1616117000230588,
+    "timings": {
+      "snapshot_load_seconds": 0.004217300040181726,
+      "mask_and_model_seconds": 4.00003045797348e-07,
+      "feature_extraction_seconds": 0.057022999972105026
+    },
+    "cache": {
+      "runtime_cache_hit": true,
+      "mask_cache_hit": false,
+      "feature_cache_hit": false,
+      "model_session_reused": false,
+      "cache_capacity": 8
+    }
+  },
+  {
+    "mode": "session_masked",
+    "query": "demo_champagne",
+    "wall_seconds": 0.12500360002741218,
+    "active_seconds": 0.12364780000643805,
+    "timings": {
+      "snapshot_load_seconds": 0.006445599952712655,
+      "mask_and_model_seconds": 3.00002284348011e-07,
+      "feature_extraction_seconds": 0.05649799999082461
+    },
+    "cache": {
+      "runtime_cache_hit": true,
+      "mask_cache_hit": false,
+      "feature_cache_hit": false,
+      "model_session_reused": false,
+      "cache_capacity": 8
+    }
+  },
+  {
+    "mode": "session_masked",
+    "query": "demo_green_rect",
+    "wall_seconds": 0.11851960001513362,
+    "active_seconds": 0.11578120000194758,
+    "timings": {
+      "snapshot_load_seconds": 0.0034697999944910407,
+      "mask_and_model_seconds": 3.00002284348011e-07,
+      "feature_extraction_seconds": 0.04312180000124499
+    },
+    "cache": {
+      "runtime_cache_hit": true,
+      "mask_cache_hit": false,
+      "feature_cache_hit": false,
+      "model_session_reused": false,
+      "cache_capacity": 8
+    }
+  },
+  {
+    "mode": "session_masked",
+    "query": "demo_white",
+    "wall_seconds": 0.19010680000064895,
+    "active_seconds": 0.18640549998963252,
+    "timings": {
+      "snapshot_load_seconds": 0.005590899963863194,
+      "mask_and_model_seconds": 4.00003045797348e-07,
+      "feature_extraction_seconds": 0.09903260000282899
+    },
+    "cache": {
+      "runtime_cache_hit": true,
+      "mask_cache_hit": false,
+      "feature_cache_hit": false,
+      "model_session_reused": false,
+      "cache_capacity": 8
+    }
+  },
+  {
+    "mode": "session_masked",
+    "query": "wine_0064",
+    "wall_seconds": 0.14772579999407753,
+    "active_seconds": 0.14568730001337826,
+    "timings": {
+      "snapshot_load_seconds": 0.005669800040777773,
+      "mask_and_model_seconds": 4.00003045797348e-07,
+      "feature_extraction_seconds": 0.0684328000061214
+    },
+    "cache": {
+      "runtime_cache_hit": true,
+      "mask_cache_hit": false,
+      "feature_cache_hit": false,
+      "model_session_reused": false,
+      "cache_capacity": 8
+    }
+  },
+  {
+    "mode": "session_masked",
+    "query": "wine_0099",
+    "wall_seconds": 0.30985130002954975,
+    "active_seconds": 0.30730680003762245,
+    "timings": {
+      "snapshot_load_seconds": 0.0052426999900490046,
+      "mask_and_model_seconds": 3.00002284348011e-07,
+      "feature_extraction_seconds": 0.18152669997652993
+    },
+    "cache": {
+      "runtime_cache_hit": true,
+      "mask_cache_hit": false,
+      "feature_cache_hit": false,
+      "model_session_reused": false,
+      "cache_capacity": 8
+    }
+  },
+  {
+    "mode": "session_masked",
+    "query": "wine_0271",
+    "wall_seconds": 0.2949580000131391,
+    "active_seconds": 0.2926691999891773,
+    "timings": {
+      "snapshot_load_seconds": 0.007141200010664761,
+      "mask_and_model_seconds": 5.00003807246685e-07,
+      "feature_extraction_seconds": 0.1628344000200741
+    },
+    "cache": {
+      "runtime_cache_hit": true,
+      "mask_cache_hit": false,
+      "feature_cache_hit": false,
+      "model_session_reused": false,
+      "cache_capacity": 8
+    }
+  },
+  {
+    "mode": "session_masked",
+    "query": "wine_0349",
+    "wall_seconds": 0.323647000011988,
+    "active_seconds": 0.3208409000071697,
+    "timings": {
+      "snapshot_load_seconds": 0.0057962999562732875,
+      "mask_and_model_seconds": 3.00002284348011e-07,
+      "feature_extraction_seconds": 0.19318719999864697
+    },
+    "cache": {
+      "runtime_cache_hit": true,
+      "mask_cache_hit": false,
+      "feature_cache_hit": false,
+      "model_session_reused": false,
+      "cache_capacity": 8
+    }
+  },
+  {
+    "mode": "session_masked",
+    "query": "wine_0445",
+    "wall_seconds": 0.4664850999834016,
+    "active_seconds": 0.46205180004471913,
+    "timings": {
+      "snapshot_load_seconds": 0.0088926000171341,
+      "mask_and_model_seconds": 1.800013706088066e-06,
+      "feature_extraction_seconds": 0.17078030004631728
+    },
+    "cache": {
+      "runtime_cache_hit": true,
+      "mask_cache_hit": false,
+      "feature_cache_hit": false,
+      "model_session_reused": false,
+      "cache_capacity": 8
+    }
+  },
+  {
+    "mode": "session_masked",
+    "query": "wine_0533",
+    "wall_seconds": 0.29016949998913333,
+    "active_seconds": 0.28566890000365674,
+    "timings": {
+      "snapshot_load_seconds": 0.015572600008454174,
+      "mask_and_model_seconds": 3.9994483813643456e-07,
+      "feature_extraction_seconds": 0.14861450000898913
+    },
+    "cache": {
+      "runtime_cache_hit": true,
+      "mask_cache_hit": false,
+      "feature_cache_hit": false,
+      "model_session_reused": false,
+      "cache_capacity": 8
+    }
+  },
+  {
+    "mode": "session_repeat",
+    "query": "wine_0349",
+    "wall_seconds": 0.15498499997192994,
+    "active_seconds": 0.15158190001966432,
+    "timings": {
+      "snapshot_load_seconds": 0.007384500000625849,
+      "mask_and_model_seconds": 1.400010660290718e-06,
+      "feature_extraction_seconds": 0.0016309000202454627
+    },
+    "cache": {
+      "runtime_cache_hit": true,
+      "mask_cache_hit": false,
+      "feature_cache_hit": true,
+      "model_session_reused": false,
+      "cache_capacity": 8
+    }
+  },
+  {
+    "mode": "session_repeat",
+    "query": "wine_0349",
+    "wall_seconds": 0.07901260000653565,
+    "active_seconds": 0.0776342999888584,
+    "timings": {
+      "snapshot_load_seconds": 0.004794800013769418,
+      "mask_and_model_seconds": 2.00001522898674e-07,
+      "feature_extraction_seconds": 0.00038730003871023655
+    },
+    "cache": {
+      "runtime_cache_hit": true,
+      "mask_cache_hit": false,
+      "feature_cache_hit": true,
+      "model_session_reused": false,
+      "cache_capacity": 8
+    }
+  },
+  {
+    "mode": "session_repeat",
+    "query": "wine_0349",
+    "wall_seconds": 0.0774801000370644,
+    "active_seconds": 0.07522840000456199,
+    "timings": {
+      "snapshot_load_seconds": 0.005386100034229457,
+      "mask_and_model_seconds": 2.00001522898674e-07,
+      "feature_extraction_seconds": 0.00040330004412680864
+    },
+    "cache": {
+      "runtime_cache_hit": true,
+      "mask_cache_hit": false,
+      "feature_cache_hit": true,
+      "model_session_reused": false,
+      "cache_capacity": 8
+    }
+  },
+  {
+    "mode": "one_shot_masked",
+    "query": "add_032",
+    "wall_seconds": 3.4535509000415914,
+    "active_seconds": 2.05122849997133,
+    "timings": {
+      "snapshot_load_seconds": 1.7350191999576055,
+      "mask_and_model_seconds": 5.00003807246685e-07,
+      "feature_extraction_seconds": 0.17401169997174293
+    },
+    "cache": {
+      "runtime_cache_hit": false,
+      "mask_cache_hit": false,
+      "feature_cache_hit": false,
+      "model_session_reused": false,
+      "cache_capacity": 8
+    }
+  },
+  {
+    "mode": "one_shot_masked",
+    "query": "wine_0349",
+    "wall_seconds": 3.4653013999923132,
+    "active_seconds": 2.0180446000304073,
+    "timings": {
+      "snapshot_load_seconds": 1.6265342000406235,
+      "mask_and_model_seconds": 3.00002284348011e-07,
+      "feature_extraction_seconds": 0.21091289998730645
+    },
+    "cache": {
+      "runtime_cache_hit": false,
+      "mask_cache_hit": false,
+      "feature_cache_hit": false,
+      "model_session_reused": false,
+      "cache_capacity": 8
+    }
+  },
+  {
+    "mode": "one_shot_masked",
+    "query": "demo_champagne",
+    "wall_seconds": 2.4272592999623157,
+    "active_seconds": 1.5379596999846399,
+    "timings": {
+      "snapshot_load_seconds": 1.3138082000077702,
+      "mask_and_model_seconds": 3.00002284348011e-07,
+      "feature_extraction_seconds": 0.10295319999568164
+    },
+    "cache": {
+      "runtime_cache_hit": false,
+      "mask_cache_hit": false,
+      "feature_cache_hit": false,
+      "model_session_reused": false,
+      "cache_capacity": 8
+    }
+  }
+]

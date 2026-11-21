@@ -1,0 +1,26 @@
+{
+  "scores": {
+    "C": {
+      "per_query": {
+        "add_031": 0.6,
+        "add_043": 0.0,
+        "wine_0064": 1.0,
+        "wine_0099": 0.8
+      },
+      "mean_p_at5": 0.6000000000000001
+    },
+    "PWH": {
+      "per_query": {
+        "add_031": 0.6,
+        "add_043": 0.0,
+        "wine_0064": 1.0,
+        "wine_0099": 0.4
+      },
+      "mean_p_at5": 0.5
+    }
+  },
+  "split": "development",
+  "protocol_sha256": "ee47d8e77185e88958be50b4c3ec1f333f7ef867fc8277817b2aa768c57af429",
+  "labels_sha256": "488e45c76a9df33b8eea7afcf27c88b7c130c1e2839bfeeccdfbf69ea7177077",
+  "evaluation_id": "5d66591482b3356f0b23b4cfc46495ea977660d8f7e61e9a565b34002a38fb19"
+}

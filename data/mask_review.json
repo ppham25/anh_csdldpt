@@ -1,0 +1,132 @@
+{
+  "853648e0826f76cbc5f2e9c43548583a7b19744e42a7875039a3fd433a22ae4c:40d414330e9d4c86e60092f42decabf94ede12aaa87b7ed3da5494e9ffd45eee": {
+    "source": "add_030",
+    "protected_holes": []
+  },
+  "874a19e5a208ea3babc27a574417a4265df9ba03a3f9dd9603d2664198fe3347:101ec7e65cc1a25199d2c26db15b0aa6d12807e5357cdd58a3ed5e6b4a0041fb": {
+    "source": "add_084",
+    "protected_holes": []
+  },
+  "e8e68458eea0a51e278c1fcdec55382e2dc225a8a0bbed15d4c678971d849761:12cebc04d16a8a77509c9bfde41a6dbda50d7e428bef4d883e50060170b7fd93": {
+    "source": "wine_0049",
+    "protected_holes": []
+  },
+  "7ce998174cf719b7f74e4a41f3cbe37605bc6cff8d1539d19a208a16dc315895:8116f994597bdf1268873b8244702dad2fd4aaa095cbce61a90256094667cace": {
+    "source": "wine_0080",
+    "protected_holes": []
+  },
+  "b147e90e4942745e39e12f45fc5906bf812e55cb796741b95369d9435891c662:93de49b2fead1ea8974f4040f2e46438cdf4add7e3939187ecb46944e3f99abc": {
+    "source": "wine_0099",
+    "protected_holes": []
+  },
+  "834fe89f03454a01628519fc8b7419e0a800213d641aee25be5f331a6fcf6424:96a7dfd01081def8ee466c8b9ac4a5b23489327a86cd366270abae0963fb37a2": {
+    "source": "wine_0102",
+    "protected_holes": []
+  },
+  "2f7fc317601f45fc1f5c18619ef718abf2adec9ea464da37481906f563f7823c:862ab9c2dcb62524d178372f44f56afbb0513959a27668fffd0b55c13ab068be": {
+    "source": "wine_0108",
+    "protected_holes": []
+  },
+  "e30724178540413856961e06b12034df48e1e57ec750d63aee3f235eb59a1d83:4e03b66f7b7ddc859b633e12c56ef0d9aefcbf78a836e78b1b1700057a8719f2": {
+    "source": "wine_0123",
+    "protected_holes": []
+  },
+  "48cef189bbe6c51ca41a5cf1b8da092e7b52c87f987bd524ca22418ea58b058b:c45244a74ddf4556126321922461c93ffd34fe45722a4fc9ad713cd745d64fcb": {
+    "source": "wine_0165",
+    "protected_holes": []
+  },
+  "ca48f8cc8001c24f1a03a8dd3802151a6bcfba9ce509be065a832972317eccd3:a1cb14d1f0d587686c4c7f2e9c00a5b998d7c37ca1b96d0e89ad3cdb8c515c90": {
+    "source": "wine_0193",
+    "protected_holes": []
+  },
+  "f29e4d2824f44b5b196d07a4c5dc00f6a2f70636f32aba5998144bab873b411d:03d3b56f80518872167f89f16af481f4e97bd937da81057fda1053487ef55ef8": {
+    "source": "wine_0200",
+    "protected_holes": []
+  },
+  "2335c8fa259988db3e2b91ea9c8f540082ea39a303f0f883692e5dbc69157e91:d6bd1fb7ae843a469569003ff1756d1c43c66882e0b8ec299642fc30796ee782": {
+    "source": "wine_0208",
+    "protected_holes": []
+  },
+  "a7658ec96d8f9bcab68e957c60e8abddddd105bfe9e96b43da981ff5ae8c1ba2:ee6a3ce95fd350e166f9791f2c8ad399f29f595274ebc8d36ddc30eb63501c69": {
+    "source": "wine_0238",
+    "protected_holes": []
+  },
+  "1032221087104bf754a13a8cdcdcac44416a5ef1363f94f27dfb3848d5a47867:faf04b3aea419572d98d510507736dd57ef8c7d3b7da9821dbd46986d459e6f6": {
+    "source": "wine_0240",
+    "protected_holes": []
+  },
+  "1a9608007f5ae4fc1f34fc7f9ff208dbac8453f6cc0aea8c4f04f38b363158c5:d6e63fb33f386f44bd36d1753ed3222af8c0825dc97873006e2ef7a4acb242e5": {
+    "source": "wine_0246",
+    "protected_holes": []
+  },
+  "0f8f68f6db750ad68c596b9636b128b6d1776e5257d2cc841a49a10ccf08ea8b:eb0c7d27712ee6bc14da344c74b91c02606547c66d8d85793a04008cbb1aa233": {
+    "source": "wine_0263",
+    "protected_holes": []
+  },
+  "ee6e00779e64bb7a0ee9ce2325e96e1665ff5412436ed35ddab4dfa879804a52:cde32d4819e8e9d99c3df2f80794f40f061c0f52c28d944ee2ff120b8785f817": {
+    "source": "wine_0332",
+    "protected_holes": []
+  },
+  "17488b03eef38ebf94c35e5f4131f4a73c6ab3927a67a076280957ce3fb5a035:1dae91716d4331081b7652b2898038f750df4bfb701658ff78a2ad09517cc363": {
+    "source": "wine_0339",
+    "protected_holes": []
+  },
+  "c7ba088476cccb9b7311046540e77568e1982027755113fdfc2959aac1411fb2:bd4ad747be06153c798ee6238604f7c34e0e461b4f3aa4b3c11239fe41f0df3d": {
+    "source": "wine_0341",
+    "protected_holes": []
+  },
+  "5134c61e5455eccba0f43c81fab67bfc1f8f42fbcddc0b066bfda3a748b6b1e9:90a568f125458f463fd061b9016a247f99fa319faba687eaf42fe20acb0c51ba": {
+    "source": "wine_0350",
+    "protected_holes": [
+      [
+        150,
+        60
+      ],
+      [
+        133,
+        61
+      ],
+      [
+        167,
+        62
+      ]
+    ]
+  },
+  "afe3abffd74692a82f676e2851b16a90bc6104ca58dea4f610eb83104214c45d:8ed268f4ef883962252b7bec07c0dacc98686c01f1a1f73f3d9f44712cc9bae2": {
+    "source": "wine_0368",
+    "protected_holes": []
+  },
+  "d31b0b646d4dde40655f409462fe1602b78909987ab9d3ba4f6db9fdb9a0390c:f960ccdfcb689a2eb12b1a238f6317961b5efd436b527dd2115a1eadbe996bee": {
+    "source": "wine_0370",
+    "protected_holes": []
+  },
+  "4a244a2344f5d4ac27a896f75967c8afd787db9995732b6b40650e772788da20:7c999b4557df285f8763f11493f1f77bf41f84aa7b2fe02184886426cc31e601": {
+    "source": "wine_0388(1)",
+    "protected_holes": [
+      [
+        108,
+        100
+      ]
+    ]
+  },
+  "4053dcfc9db882354c0d08f32587a7125d605e8c9d4c69925928643a7ba86ac7:9002195d86958d13d225e3f0cd16131256f2826f80a67cdf0bad871370fd5e38": {
+    "source": "wine_0443",
+    "protected_holes": []
+  },
+  "1c044dadf663e4b69970b06ff39affa44c38c303e51f5b3e1b526ebc966fadfb:4884e2470016dd67e7da5ab60d31b965eefe20913ab45e483ffa2f22a1acac87": {
+    "source": "wine_0540",
+    "protected_holes": []
+  },
+  "e679a3dd101604acffd7a1919ba54087caf26560bea26e5425314d565c27bec6:4cf76818a5d9e24a666e1c26673053bfbe3dca3a35c0c1ba08d18e69d5b96a64": {
+    "source": "wine_0559",
+    "protected_holes": []
+  },
+  "eca115b800dafca6cbc90dbf2f641cfe2671c68cc4402bb04425aeb5833fa98e:0772608b25a5651faba8b77389566751867667f5369b5ba73a5b0a322e0ac17b": {
+    "source": "demo_white",
+    "protected_holes": []
+  },
+  "65889a8e4234cef409cd83d9bd3e002e2d9163ef02b5520fd1ec41e2ab15c0c7:f29a6bd5fd68b414c0268d6f2f45a5b2d80215af3f8c331e4c1060b651bcd3ab": {
+    "source": "demo_green_rect",
+    "protected_holes": []
+  }
+}

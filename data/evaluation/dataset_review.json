@@ -1,0 +1,1633 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-16",
+  "review_type": "human_visual_audit_assisted_by_code",
+  "snapshot_id": "c9cadbd5e84c6abfebab74f4d31abdb033b26003524abd1243125df9ce22f423",
+  "manifest_sha256": "dfa81b4712a355e93cbe02c0936ba0e4a3e0bae86b316c327ccd58e7bbca3101",
+  "scope": {
+    "montage_screened": 500,
+    "montage_pages": 10,
+    "native_source_mask_pairs": 55,
+    "geometry_flagged": 9,
+    "detail_candidates": 49,
+    "overlap": 3,
+    "unreviewed_at_native_resolution": 445,
+    "detail_candidate_ids": [
+      "add_007",
+      "add_009",
+      "add_055",
+      "add_056",
+      "add_057",
+      "add_058",
+      "add_059",
+      "add_060",
+      "add_061",
+      "add_062",
+      "add_063",
+      "add_064",
+      "add_065",
+      "add_066",
+      "add_067",
+      "add_068",
+      "add_069",
+      "add_090",
+      "add_046",
+      "add_047",
+      "wine_0106",
+      "wine_0173(1)",
+      "wine_0174(1)",
+      "wine_0179",
+      "wine_0183",
+      "wine_0187",
+      "wine_0197",
+      "wine_0199",
+      "wine_0208",
+      "wine_0241",
+      "wine_0243",
+      "wine_0244",
+      "wine_0253",
+      "wine_0256",
+      "wine_0283",
+      "wine_0306",
+      "wine_0326",
+      "wine_0374(1)",
+      "wine_0381",
+      "wine_0419",
+      "wine_0426",
+      "wine_0468",
+      "wine_0476",
+      "wine_0514",
+      "wine_0515",
+      "wine_0532",
+      "wine_0533",
+      "wine_0547",
+      "wine_0555"
+    ],
+    "geometry_flagged_ids": [
+      "add_014",
+      "add_015",
+      "add_042",
+      "add_065",
+      "add_066",
+      "add_067",
+      "add_076",
+      "add_084",
+      "wine_0339"
+    ]
+  },
+  "categories": {
+    "geometry_offset": "Lệch bố cục theo ngưỡng rà",
+    "mask_border": "Mask sát/chạm biên",
+    "hand_contact": "Có tay cầm/đỡ chai",
+    "other_bottles_background": "Có chai khác trong nền",
+    "drink_display_background": "Nền tủ đồ uống",
+    "accessory_in_mask": "Dây/khóa chống trộm trong mask",
+    "occluding_object_in_mask": "Vật che phía trước lọt vào mask",
+    "incomplete_source": "Ảnh nguồn không thể hiện đủ chai",
+    "uncertain_background": "Vật nền chưa xác định chắc",
+    "adjacent_glass": "Ly bên cạnh chai",
+    "screen_cleared": "Chưa thấy tay/chai thứ hai sau xem kỹ"
+  },
+  "category_counts": {
+    "uncertain_background": 3,
+    "screen_cleared": 16,
+    "geometry_offset": 7,
+    "accessory_in_mask": 2,
+    "drink_display_background": 5,
+    "other_bottles_background": 14,
+    "hand_contact": 3,
+    "mask_border": 2,
+    "occluding_object_in_mask": 1,
+    "adjacent_glass": 1,
+    "incomplete_source": 6
+  },
+  "priority_meanings": {
+    "P1": "Ưu tiên thay/chụp lại hoặc rà mask ở phiên bản dữ liệu mới; chưa tự ý sửa/xóa.",
+    "P2": "Rà bố cục/nền theo cách hiểu yêu cầu đề.",
+    "P3": "Loại nghi ngờ tay/nhiều chai sau xem kỹ; không chứng nhận mọi tiêu chí."
+  },
+  "priority_counts": {
+    "P2": 27,
+    "P3": 16,
+    "P1": 12
+  },
+  "categories_are_nonexclusive": true,
+  "limits": [
+    "Rà trực quan ảnh hiện có 300×400, không có ảnh độ phân giải cao hơn để phục hồi chi tiết.",
+    "Montage 500 ảnh không tương đương kiểm định chi tiết 500 ảnh hay chứng nhận tất cả đều đạt đề.",
+    "Không có xác nhận mới của giảng viên về cách hiểu một chai/chụp ngang hoặc ngưỡng lệch tâm.",
+    "Mask một chủ thể không xóa chai khác khỏi ảnh nguồn; nền có thể nhìn xuyên kính trong vùng mask.",
+    "Mask không phục hồi phần chai bị tay/vật khác che hoặc bị cắt ngoài vùng ảnh chụp.",
+    "Không sửa ảnh/mask/manifest/nhãn/snapshot/DB, không suy ra thay đổi P@5 từ rà ảnh."
+  ],
+  "rows": [
+    {
+      "image_id": "add_007",
+      "source": "my_images/add_007.jpg",
+      "source_sha256": "46dd6877187e7ad11fe4f275df606a0a528b753e5825bfa294ec4ed1662e2d19",
+      "raw_mask_path": "outputs/birefnet_add_01/add_007/mask.png",
+      "raw_mask_sha256": "ccce121a8d86ce1d7c919b0859f43b6a38f874350892be524ec19c25683f780c",
+      "final_mask_array_sha256": "d34536b3135a3a57c9eea3725809502b0129af43836df81a1bb4b504230a1a60",
+      "geometry_flags": [],
+      "bbox": [
+        114,
+        82,
+        72,
+        278
+      ],
+      "center_dx_fraction": 0.0,
+      "center_dy_fraction": 0.0525,
+      "height_fraction": 0.695,
+      "tags": [
+        "uncertain_background"
+      ],
+      "observation": "Chai nghiêng, nền nhiều hộp/mảng cam và vật cắt một phần bên trái; chưa đủ chắc để gọi vật đó là chai thứ hai.",
+      "mask_observation": "Mask chọn chai chính.",
+      "recommended_action": "Giữ trạng thái nền chưa xác định; nếu cần kho thật sạch thì dùng ảnh nền đơn giản thay vì gán nhãn nhiều chai chắc chắn.",
+      "priority": "P2",
+      "confidence": "visual_native_300x400",
+      "lecturer_acceptance": "not_established"
+    },
+    {
+      "image_id": "add_009",
+      "source": "my_images/add_009.jpg",
+      "source_sha256": "574a84858568a654040b7793e8c75e92979b73534b314f675c09a0635ee306d3",
+      "raw_mask_path": "outputs/birefnet_add_01/add_009/mask.png",
+      "raw_mask_sha256": "1f4ed6e2058073ab15786594c0d7861cbb26fdafa64d5e2bee9bd1bf11abdf25",
+      "final_mask_array_sha256": "7f1429d6c62434ed9b0ef4e8d8936a59d8dea8b4cf1ce274a5ca9ee8b1e58ea2",
+      "geometry_flags": [],
+      "bbox": [
+        86,
+        51,
+        124,
+        307
+      ],
+      "center_dx_fraction": -0.006666666666666667,
+      "center_dy_fraction": 0.01125,
+      "height_fraction": 0.7675,
+      "tags": [
+        "screen_cleared"
+      ],
+      "observation": "Vật màu vàng bên phải là hộp bao bì, không phải chai thứ hai. Không thấy bàn tay.",
+      "mask_observation": "Mask tách chai chính khỏi hộp.",
+      "recommended_action": "Không đưa vào danh sách nhiều chai/tay chỉ vì có hộp bên cạnh.",
+      "priority": "P3",
+      "confidence": "visual_native_300x400",
+      "lecturer_acceptance": "not_established"
+    },
+    {
+      "image_id": "add_014",
+      "source": "my_images/add_014.jpg",
+      "source_sha256": "4501b1eec6d5bc850b75cb31a52789bab8e6647a16f1c6384c896f5e14f3da86",
+      "raw_mask_path": "outputs/birefnet_add_01/add_014/mask.png",
+      "raw_mask_sha256": "fdb8d46054305c8c0a83f9b690326dcb04a73478e691f186cdb03eb56c718983",
+      "final_mask_array_sha256": "041e18c92c40c107617e66485b84e8a6a2311c5d97b028f8a197befdbabd7711",
+      "geometry_flags": [
+        "bbox_center_offset_gt_10pct"
+      ],
+      "bbox": [
+        65,
+        142,
+        144,
+        207
+      ],
+      "center_dx_fraction": -0.043333333333333335,
+      "center_dy_fraction": 0.11375,
+      "height_fraction": 0.5175,
+      "tags": [
+        "geometry_offset"
+      ],
+      "observation": "Chai đầy đủ nhưng nhỏ và thấp trong khung; chiều cao bbox 51,75%, tâm lệch xuống 11,375%.",
+      "mask_observation": "Mask nhận một chai chính.",
+      "recommended_action": "Nếu chuẩn hóa kho phiên bản mới: cắt lại khung quanh chai, giữ tỷ lệ rồi căn giữa; không kéo giãn hình chai.",
+      "priority": "P2",
+      "confidence": "visual_native_300x400",
+      "lecturer_acceptance": "not_established"
+    },
+    {
+      "image_id": "add_015",
+      "source": "my_images/add_015.jpg",
+      "source_sha256": "dfac76bd10b76a620263bd2f911619918c43f2826256b9499584325b81898cc4",
+      "raw_mask_path": "outputs/birefnet_add_01/add_015/mask.png",
+      "raw_mask_sha256": "40a4fe265dd99ee9f95419e5591da67f91e335c92150b0b2cca35eeac557d1da",
+      "final_mask_array_sha256": "6669cf14aebb7cefa0e059aa2f994ce32085b8c9e70b70e7398389f95af69197",
+      "geometry_flags": [
+        "bbox_center_offset_gt_10pct"
+      ],
+      "bbox": [
+        121,
+        117,
+        112,
+        251
+      ],
+      "center_dx_fraction": 0.09,
+      "center_dy_fraction": 0.10625,
+      "height_fraction": 0.6275,
+      "tags": [
+        "geometry_offset"
+      ],
+      "observation": "Chai lệch xuống; có chữ/hộp trong nền, chưa thấy tay hoặc chai thứ hai rõ.",
+      "mask_observation": "Mask nhận một chai chính.",
+      "recommended_action": "Căn lại khung trong phiên bản mới; không cần coi ảnh này là lỗi nhận diện.",
+      "priority": "P2",
+      "confidence": "visual_native_300x400",
+      "lecturer_acceptance": "not_established"
+    },
+    {
+      "image_id": "add_042",
+      "source": "my_images/add_042.jpg",
+      "source_sha256": "45ad850c7727d8fd77ddb88079ff7a7b254b996fb1ddf4ea3a16e371db45ef61",
+      "raw_mask_path": "outputs/birefnet_add_01/add_042/mask.png",
+      "raw_mask_sha256": "71f6a2c892cf6f7ed1f6ab724d6e7a6319a6f8fa69915a7d3fe908dadd5ff0eb",
+      "final_mask_array_sha256": "7108df639906f84b244a7ddea8372f72d63d1c4c85fb193052fd82e159c368ff",
+      "geometry_flags": [
+        "bbox_center_offset_gt_10pct"
+      ],
+      "bbox": [
+        87,
+        95,
+        50,
+        203
+      ],
+      "center_dx_fraction": -0.12666666666666668,
+      "center_dy_fraction": -0.00875,
+      "height_fraction": 0.5075,
+      "tags": [
+        "geometry_offset"
+      ],
+      "observation": "Chai nhỏ lệch trái, có chữ/đồ họa bên phải.",
+      "mask_observation": "Mask nhận một chai chính.",
+      "recommended_action": "Cắt khung bớt phần chữ ngoài chai rồi căn giữa trong phiên bản mới.",
+      "priority": "P2",
+      "confidence": "visual_native_300x400",
+      "lecturer_acceptance": "not_established"
+    },
+    {
+      "image_id": "add_046",
+      "source": "my_images/add_046.jpg",
+      "source_sha256": "a49dadcde23206c336f2f9ca60c6449ef5c6e19fa3afb0e3852a4f128defe728",
+      "raw_mask_path": "outputs/birefnet_refresh_49_20261021_01/add_046/mask.png",
+      "raw_mask_sha256": "0e795808d6691481ad7a73f6fa8b8a9df93786451691d3441ccec599c9942835",
+      "final_mask_array_sha256": "2819b6a5df1316668bf86c309b1a3fbeee78e5dc8482b726231f1f4fec7cfa85",
+      "geometry_flags": [],
+      "bbox": [
+        90,
+        40,
+        103,
+        307
+      ],
+      "center_dx_fraction": -0.028333333333333332,
+      "center_dy_fraction": -0.01625,
+      "height_fraction": 0.7675,
+      "tags": [
+        "accessory_in_mask"
+      ],
+      "observation": "Khóa chống trộm và dây đen gắn quanh cổ chai.",
+      "mask_observation": "Silhouette C70 giữ cả phần khóa nhô phải và dây vươn trái; đây là vật phụ thật lọt vào đặc trưng dáng.",
+      "recommended_action": "Ưu tiên ảnh không gắn khóa. Nếu sửa mask cần phiên bản mới, kiểm tra phần cổ bị che và trích lại đặc trưng; không chỉ sửa ảnh minh họa.",
+      "priority": "P1",
+      "confidence": "visual_native_300x400",
+      "lecturer_acceptance": "not_established"
+    },
+    {
+      "image_id": "add_047",
+      "source": "my_images/add_047.jpg",
+      "source_sha256": "ade1a7edcc56fb06a2066e75808c8d88bd7b15a0586c04485658a817db241694",
+      "raw_mask_path": "outputs/birefnet_refresh_49_20261021_01/add_047/mask.png",
+      "raw_mask_sha256": "819c3463dbd72700b8f9535513e4b2a48f72da32c9aa0da73b11474c103d1f0f",
+      "final_mask_array_sha256": "f62a003de55c2ffe757dc209b84232975682de5b376447a4b719a4f088dd89b8",
+      "geometry_flags": [],
+      "bbox": [
+        96,
+        32,
+        99,
+        342
+      ],
+      "center_dx_fraction": -0.015,
+      "center_dy_fraction": 0.0075,
+      "height_fraction": 0.855,
+      "tags": [
+        "accessory_in_mask"
+      ],
+      "observation": "Khóa chống trộm và dây đen gắn quanh cổ chai.",
+      "mask_observation": "Silhouette C70 giữ cả phần khóa nhô phải và dây vươn trái; đây là vật phụ thật lọt vào đặc trưng dáng.",
+      "recommended_action": "Ưu tiên ảnh không gắn khóa. Nếu sửa mask cần phiên bản mới, kiểm tra phần cổ bị che và trích lại đặc trưng; không chỉ sửa ảnh minh họa.",
+      "priority": "P1",
+      "confidence": "visual_native_300x400",
+      "lecturer_acceptance": "not_established"
+    },
+    {
+      "image_id": "add_055",
+      "source": "my_images/add_055.jpg",
+      "source_sha256": "74d80fcef9a7ec7e60d96851d0aff045b6ff6d1c23daf480fd37bd21f54f6b66",
+      "raw_mask_path": "outputs/birefnet_refresh_49_20261021_01/add_055/mask.png",
+      "raw_mask_sha256": "10b2bbced994fa2bfd8e56a4c82ae66baa54be7813e1575b3ab8465ec2844de9",
+      "final_mask_array_sha256": "2d907c722ec34d3da8dddb2c8ed8c8e6a3c5c7cb32dcc44457e30329ba5da864",
+      "geometry_flags": [],
+      "bbox": [
+        91,
+        19,
+        76,
+        312
+      ],
+      "center_dx_fraction": -0.07,
+      "center_dy_fraction": -0.0625,
+      "height_fraction": 0.78,
+      "tags": [
+        "drink_display_background"
+      ],
+      "observation": "Chai chính đặt trước tủ đồ uống có nhiều bao bì/chai/lon; có người ở nền trong một số ảnh. Không khẳng định mọi vật chứa trong tủ đều là chai rượu.",
+      "mask_observation": "Mask chủ yếu giữ chai chính, không gộp toàn tủ. Nền vẫn có thể nhìn xuyên qua thủy tinh trong.",
+      "recommended_action": "Đưa vào nhóm rà theo cách hiểu đề về nền; ưu tiên nền đơn giản nếu làm kho phiên bản mới.",
+      "priority": "P2",
+      "confidence": "visual_native_300x400",
+      "lecturer_acceptance": "not_established"
+    },
+    {
+      "image_id": "add_056",
+      "source": "my_images/add_056.jpg",
+      "source_sha256": "b6393f515169933d74292af3df61e10f1629949860bdac845cb37f5773d66aa2",
+      "raw_mask_path": "outputs/birefnet_refresh_49_20261021_01/add_056/mask.png",
+      "raw_mask_sha256": "564546b59ad1e5f61093b1bbee5a7895ef4f0effe896b16a95af91a56f34a14e",
+      "final_mask_array_sha256": "37da6d126286c28326ab661957517ae55c347cacf1b10eab37de7ccd2b7a2f06",
+      "geometry_flags": [],
+      "bbox": [
+        104,
+        47,
+        72,
+        308
+      ],
+      "center_dx_fraction": -0.03333333333333333,
+      "center_dy_fraction": 0.0025,
+      "height_fraction": 0.77,
+      "tags": [
+        "drink_display_background"
+      ],
+      "observation": "Chai chính đặt trước tủ đồ uống có nhiều bao bì/chai/lon; có người ở nền trong một số ảnh. Không khẳng định mọi vật chứa trong tủ đều là chai rượu.",
+      "mask_observation": "Mask chủ yếu giữ chai chính, không gộp toàn tủ. Nền vẫn có thể nhìn xuyên qua thủy tinh trong.",
+      "recommended_action": "Đưa vào nhóm rà theo cách hiểu đề về nền; ưu tiên nền đơn giản nếu làm kho phiên bản mới.",
+      "priority": "P2",
+      "confidence": "visual_native_300x400",
+      "lecturer_acceptance": "not_established"
+    },
+    {
+      "image_id": "add_057",
+      "source": "my_images/add_057.jpg",
+      "source_sha256": "d59d6b24e9f795d3da24017acbafbe38f64df2589195ebb3cf7a7974939f2c77",
+      "raw_mask_path": "outputs/birefnet_refresh_49_20261021_01/add_057/mask.png",
+      "raw_mask_sha256": "6fe04c38462a38a05b7fd49d7755692afdd431392c02fe0b6f4904a4a0b60820",
+      "final_mask_array_sha256": "a0012745cf930178bf4dd28e2d2a18341f00a1cfedc3e8dffce1d8350d0af268",
+      "geometry_flags": [],
+      "bbox": [
+        101,
+        43,
+        78,
+        330
+      ],
+      "center_dx_fraction": -0.03333333333333333,
+      "center_dy_fraction": 0.02,
+      "height_fraction": 0.825,
+      "tags": [
+        "drink_display_background"
+      ],
+      "observation": "Chai chính đặt trước tủ đồ uống có nhiều bao bì/chai/lon; có người ở nền trong một số ảnh. Không khẳng định mọi vật chứa trong tủ đều là chai rượu.",
+      "mask_observation": "Mask chủ yếu giữ chai chính, không gộp toàn tủ. Nền vẫn có thể nhìn xuyên qua thủy tinh trong.",
+      "recommended_action": "Đưa vào nhóm rà theo cách hiểu đề về nền; ưu tiên nền đơn giản nếu làm kho phiên bản mới.",
+      "priority": "P2",
+      "confidence": "visual_native_300x400",
+      "lecturer_acceptance": "not_established"
+    },
+    {
+      "image_id": "add_058",
+      "source": "my_images/add_058.jpg",
+      "source_sha256": "c23b3ae017a9f81728d22e1a14aa6a2b604926d148b20cfb83771d0284332821",
+      "raw_mask_path": "outputs/birefnet_refresh_49_20261021_01/add_058/mask.png",
+      "raw_mask_sha256": "ce05f3442ace4add6767b88ed573c680672bd9e6e90a1b44ba6fa40e5fb212db",
+      "final_mask_array_sha256": "9dc7e712366d4c484f584c637b3e94b39cc91f48d17f8ce60e5b08bc68b4688c",
+      "geometry_flags": [],
+      "bbox": [
+        95,
+        31,
+        74,
+        320
+      ],
+      "center_dx_fraction": -0.06,
+      "center_dy_fraction": -0.0225,
+      "height_fraction": 0.8,
+      "tags": [
+        "drink_display_background"
+      ],
+      "observation": "Chai chính đặt trước tủ đồ uống có nhiều bao bì/chai/lon; có người ở nền trong một số ảnh. Không khẳng định mọi vật chứa trong tủ đều là chai rượu.",
+      "mask_observation": "Mask chủ yếu giữ chai chính, không gộp toàn tủ. Nền vẫn có thể nhìn xuyên qua thủy tinh trong.",
+      "recommended_action": "Đưa vào nhóm rà theo cách hiểu đề về nền; ưu tiên nền đơn giản nếu làm kho phiên bản mới.",
+      "priority": "P2",
+      "confidence": "visual_native_300x400",
+      "lecturer_acceptance": "not_established"
+    },
+    {
+      "image_id": "add_059",
+      "source": "my_images/add_059.jpg",
+      "source_sha256": "5bb2f1a8af4b9d7dee00d53a275c1d184c922cbe2d20b725f767fe7063acca2c",
+      "raw_mask_path": "outputs/birefnet_refresh_49_20261021_01/add_059/mask.png",
+      "raw_mask_sha256": "c52e3db157509de3b458e07ff0f5b10cf3cd8bb4a14980d8e3b342cf7e0dee40",
+      "final_mask_array_sha256": "23bef757404df260675a75f34031c6a531daff9a49424d3fd655c2ff350ab46f",
+      "geometry_flags": [],
+      "bbox": [
+        101,
+        54,
+        74,
+        294
+      ],
+      "center_dx_fraction": -0.04,
+      "center_dy_fraction": 0.0025,
+      "height_fraction": 0.735,
+      "tags": [
+        "drink_display_background"
+      ],
+      "observation": "Chai chính đặt trước tủ đồ uống có nhiều bao bì/chai/lon; có người ở nền trong một số ảnh. Không khẳng định mọi vật chứa trong tủ đều là chai rượu.",
+      "mask_observation": "Mask chủ yếu giữ chai chính, không gộp toàn tủ. Nền vẫn có thể nhìn xuyên qua thủy tinh trong.",
+      "recommended_action": "Đưa vào nhóm rà theo cách hiểu đề về nền; ưu tiên nền đơn giản nếu làm kho phiên bản mới.",
+      "priority": "P2",
+      "confidence": "visual_native_300x400",
+      "lecturer_acceptance": "not_established"
+    },
+    {
+      "image_id": "add_060",
+      "source": "my_images/add_060.jpg",
+      "source_sha256": "c25fd489b7ed255b992279b630af8bfd70835f555fdf1b3f1c7b1011e7b5bc82",
+      "raw_mask_path": "outputs/birefnet_refresh_49_20261021_01/add_060/mask.png",
+      "raw_mask_sha256": "ac7cc37a8317183b6eeffb6bb447c80a828664f4a0cea36e081ba4140225f7c8",
+      "final_mask_array_sha256": "96de60555f8bb69ef6cab286e23816a9ee3d4c7a8663678fc018f10a38ea62bf",
+      "geometry_flags": [],
+      "bbox": [
+        82,
+        53,
+        77,
+        312
+      ],
+      "center_dx_fraction": -0.09833333333333333,
+      "center_dy_fraction": 0.0225,
+      "height_fraction": 0.78,
+      "tags": [
+        "other_bottles_background"
+      ],
+      "observation": "Chai chính đặt trong cửa hàng, kệ có nhiều chai khác; một số ảnh có người phía xa.",
+      "mask_observation": "Mask chủ yếu giữ một chai chính; chưa thấy tay cầm che chai.",
+      "recommended_action": "Nếu đề yêu cầu đúng một chai cả trong nền thì cần ảnh thay/chuẩn hóa mới; mask một chủ thể không làm ảnh nguồn thành ảnh chỉ có một chai.",
+      "priority": "P2",
+      "confidence": "visual_native_300x400",
+      "lecturer_acceptance": "not_established"
+    },
+    {
+      "image_id": "add_061",
+      "source": "my_images/add_061.jpg",
+      "source_sha256": "c615ba63466806286ffb34dcf4e060526b286ddac27b82f0f75ab25918c8f64b",
+      "raw_mask_path": "outputs/birefnet_refresh_49_20261021_01/add_061/mask.png",
+      "raw_mask_sha256": "b4faef1bfef73487bc81d5c6ebe4574fa4a86ecf6804db71eefe20ec2c8670ab",
+      "final_mask_array_sha256": "4a192259a223ba00ac0d684bf995f93fae9c3898808103faf3c9f2d6b39bd0ee",
+      "geometry_flags": [],
+      "bbox": [
+        108,
+        33,
+        73,
+        327
+      ],
+      "center_dx_fraction": -0.018333333333333333,
+      "center_dy_fraction": -0.00875,
+      "height_fraction": 0.8175,
+      "tags": [
+        "other_bottles_background"
+      ],
+      "observation": "Chai chính đặt trong cửa hàng, kệ có nhiều chai khác; một số ảnh có người phía xa.",
+      "mask_observation": "Mask chủ yếu giữ một chai chính; chưa thấy tay cầm che chai.",
+      "recommended_action": "Nếu đề yêu cầu đúng một chai cả trong nền thì cần ảnh thay/chuẩn hóa mới; mask một chủ thể không làm ảnh nguồn thành ảnh chỉ có một chai.",
+      "priority": "P2",
+      "confidence": "visual_native_300x400",
+      "lecturer_acceptance": "not_established"
+    },
+    {
+      "image_id": "add_062",
+      "source": "my_images/add_062.jpg",
+      "source_sha256": "cfa348375b04368e3178a26ae95b378f9b29344769699c6f99448bd08a8d07db",
+      "raw_mask_path": "outputs/birefnet_refresh_49_20261021_01/add_062/mask.png",
+      "raw_mask_sha256": "ed09e27310fbf6d4be361140b931f0bf73b387287f53dd89f5b1ac41198c3569",
+      "final_mask_array_sha256": "623faf6a7dd395db0f82672e462dcbc5f63b6e4256ae650252420f92501a3860",
+      "geometry_flags": [],
+      "bbox": [
+        86,
+        29,
+        83,
+        326
+      ],
+      "center_dx_fraction": -0.075,
+      "center_dy_fraction": -0.02,
+      "height_fraction": 0.815,
+      "tags": [
+        "other_bottles_background"
+      ],
+      "observation": "Chai chính đặt trong cửa hàng, kệ có nhiều chai khác; một số ảnh có người phía xa.",
+      "mask_observation": "Mask chủ yếu giữ một chai chính; chưa thấy tay cầm che chai.",
+      "recommended_action": "Nếu đề yêu cầu đúng một chai cả trong nền thì cần ảnh thay/chuẩn hóa mới; mask một chủ thể không làm ảnh nguồn thành ảnh chỉ có một chai.",
+      "priority": "P2",
+      "confidence": "visual_native_300x400",
+      "lecturer_acceptance": "not_established"
+    },
+    {
+      "image_id": "add_063",
+      "source": "my_images/add_063.jpg",
+      "source_sha256": "98bf51190aeb80b931b6cd64ba87ce8cb753e12b671a9f8475924f6076b32da3",
+      "raw_mask_path": "outputs/birefnet_refresh_49_20261021_01/add_063/mask.png",
+      "raw_mask_sha256": "2a096e483a118fb393156be4d28c6ef72749eefb6996b6e455ddb4ca69f50bc8",
+      "final_mask_array_sha256": "c1a44af1e518998df85a0665c95740aacb78003f0833f94f97b7977b0b8f3660",
+      "geometry_flags": [],
+      "bbox": [
+        102,
+        79,
+        75,
+        272
+      ],
+      "center_dx_fraction": -0.035,
+      "center_dy_fraction": 0.0375,
+      "height_fraction": 0.68,
+      "tags": [
+        "other_bottles_background"
+      ],
+      "observation": "Chai chính đặt trong cửa hàng, kệ có nhiều chai khác; một số ảnh có người phía xa.",
+      "mask_observation": "Mask chủ yếu giữ một chai chính; chưa thấy tay cầm che chai.",
+      "recommended_action": "Nếu đề yêu cầu đúng một chai cả trong nền thì cần ảnh thay/chuẩn hóa mới; mask một chủ thể không làm ảnh nguồn thành ảnh chỉ có một chai.",
+      "priority": "P2",
+      "confidence": "visual_native_300x400",
+      "lecturer_acceptance": "not_established"
+    },
+    {
+      "image_id": "add_064",
+      "source": "my_images/add_064.jpg",
+      "source_sha256": "b539e45a2dc7385328074f8cd8cd715c13af3bb969b63e36190125eb65cd53a4",
+      "raw_mask_path": "outputs/birefnet_refresh_49_20261021_01/add_064/mask.png",
+      "raw_mask_sha256": "6ef513f6b681ca5a74fa228d1e429b8482f6c5469009a9f93cd41a83deb729a7",
+      "final_mask_array_sha256": "19774648666c465d5c7fbd9ad840efb30864fb63da2ada02320b13c5d8fdc67d",
+      "geometry_flags": [],
+      "bbox": [
+        97,
+        72,
+        78,
+        286
+      ],
+      "center_dx_fraction": -0.04666666666666667,
+      "center_dy_fraction": 0.0375,
+      "height_fraction": 0.715,
+      "tags": [
+        "other_bottles_background"
+      ],
+      "observation": "Chai chính đặt trong cửa hàng, kệ có nhiều chai khác; một số ảnh có người phía xa.",
+      "mask_observation": "Mask chủ yếu giữ một chai chính; chưa thấy tay cầm che chai.",
+      "recommended_action": "Nếu đề yêu cầu đúng một chai cả trong nền thì cần ảnh thay/chuẩn hóa mới; mask một chủ thể không làm ảnh nguồn thành ảnh chỉ có một chai.",
+      "priority": "P2",
+      "confidence": "visual_native_300x400",
+      "lecturer_acceptance": "not_established"
+    },
+    {
+      "image_id": "add_065",
+      "source": "my_images/add_065.jpg",
+      "source_sha256": "9cc5bfa499ee7c066a702078aeaf59e101f431adeb835e567de1f0cb7fe28599",
+      "raw_mask_path": "outputs/birefnet_refresh_49_20261021_01/add_065/mask.png",
+      "raw_mask_sha256": "c9bd318397dec81db0a2e7988b5f09c64792f6419c15bd4a103dffab10d90b37",
+      "final_mask_array_sha256": "d3bc19b0bdd53c592e45dece7f2826d199cd74174b9c9590387b12d02cde9c2a",
+      "geometry_flags": [
+        "bbox_center_offset_gt_10pct"
+      ],
+      "bbox": [
+        67,
+        64,
+        88,
+        267
+      ],
+      "center_dx_fraction": -0.13,
+      "center_dy_fraction": -0.00625,
+      "height_fraction": 0.6675,
+      "tags": [
+        "geometry_offset",
+        "other_bottles_background"
+      ],
+      "observation": "Chai chính lệch trái; nền cửa hàng có nhiều chai khác và người ở xa.",
+      "mask_observation": "Mask chủ yếu giữ một chai chính; không thấy gộp cả kệ/người vào silhouette.",
+      "recommended_action": "Nếu hiểu đề là chỉ một chai trong toàn ảnh: ưu tiên ảnh nền đơn giản; nếu giữ thì phải công bố nền nhiều chai. Cần căn lại khung khi chuẩn hóa phiên bản mới.",
+      "priority": "P2",
+      "confidence": "visual_native_300x400",
+      "lecturer_acceptance": "not_established"
+    },
+    {
+      "image_id": "add_066",
+      "source": "my_images/add_066.jpg",
+      "source_sha256": "09bdd9ea65973a3e4b4fda77ad4633b2c4c38358eefb5d1f9312410a8ad6b35f",
+      "raw_mask_path": "outputs/birefnet_refresh_49_20261021_01/add_066/mask.png",
+      "raw_mask_sha256": "174c474e136591da17375e979c2ff6ccdb841447caab5e4e8ecd062870eea167",
+      "final_mask_array_sha256": "84a7e0f1631f523278826df614e09bfd00c5a8555b08d7c60f6f4009ae159569",
+      "geometry_flags": [
+        "bbox_center_offset_gt_10pct"
+      ],
+      "bbox": [
+        73,
+        60,
+        83,
+        282
+      ],
+      "center_dx_fraction": -0.11833333333333333,
+      "center_dy_fraction": 0.0025,
+      "height_fraction": 0.705,
+      "tags": [
+        "geometry_offset",
+        "other_bottles_background"
+      ],
+      "observation": "Chai chính lệch trái; nền cửa hàng có nhiều chai khác và người ở xa.",
+      "mask_observation": "Mask chủ yếu giữ một chai chính; không thấy gộp cả kệ/người vào silhouette.",
+      "recommended_action": "Nếu hiểu đề là chỉ một chai trong toàn ảnh: ưu tiên ảnh nền đơn giản; nếu giữ thì phải công bố nền nhiều chai. Cần căn lại khung khi chuẩn hóa phiên bản mới.",
+      "priority": "P2",
+      "confidence": "visual_native_300x400",
+      "lecturer_acceptance": "not_established"
+    },
+    {
+      "image_id": "add_067",
+      "source": "my_images/add_067.jpg",
+      "source_sha256": "67eb22405396dca82a5dd6892b7f8753fb2ceaeae80f24d61994707d15a08291",
+      "raw_mask_path": "outputs/birefnet_refresh_49_20261021_01/add_067/mask.png",
+      "raw_mask_sha256": "203fc06f758dd0a8ba2920e8eec4053853edb1475c9f48795add4d016c9b4959",
+      "final_mask_array_sha256": "1fcc709d7fa4e9ddeca159b3c201c2583fdf1c0fa1f2d111f08da1bdfe84beef",
+      "geometry_flags": [
+        "bbox_center_offset_gt_10pct"
+      ],
+      "bbox": [
+        43,
+        128,
+        152,
+        203
+      ],
+      "center_dx_fraction": -0.10333333333333333,
+      "center_dy_fraction": 0.07375,
+      "height_fraction": 0.5075,
+      "tags": [
+        "geometry_offset",
+        "other_bottles_background"
+      ],
+      "observation": "Chai chính lệch trái; nền cửa hàng có nhiều chai khác và người ở xa.",
+      "mask_observation": "Mask chủ yếu giữ một chai chính; không thấy gộp cả kệ/người vào silhouette.",
+      "recommended_action": "Nếu hiểu đề là chỉ một chai trong toàn ảnh: ưu tiên ảnh nền đơn giản; nếu giữ thì phải công bố nền nhiều chai. Cần căn lại khung khi chuẩn hóa phiên bản mới.",
+      "priority": "P2",
+      "confidence": "visual_native_300x400",
+      "lecturer_acceptance": "not_established"
+    },
+    {
+      "image_id": "add_068",
+      "source": "my_images/add_068.jpg",
+      "source_sha256": "ddd2116768d58c728e084914f15c4f512148011825d8e31ccbcc51204639239c",
+      "raw_mask_path": "outputs/birefnet_refresh_49_20261021_01/add_068/mask.png",
+      "raw_mask_sha256": "9e6a57f08d213d8e59edb9f354f6c7ee5c6f0ea6f5b1efbe467c758a14e2219a",
+      "final_mask_array_sha256": "4ac4bd28301a62df4ea710619c7486c17a4e39be126d1f851866345b51e9e43a",
+      "geometry_flags": [],
+      "bbox": [
+        46,
+        95,
+        158,
+        208
+      ],
+      "center_dx_fraction": -0.08333333333333333,
+      "center_dy_fraction": -0.0025,
+      "height_fraction": 0.52,
+      "tags": [
+        "other_bottles_background"
+      ],
+      "observation": "Chai chính đặt trong cửa hàng, kệ có nhiều chai khác; một số ảnh có người phía xa.",
+      "mask_observation": "Mask chủ yếu giữ một chai chính; chưa thấy tay cầm che chai.",
+      "recommended_action": "Nếu đề yêu cầu đúng một chai cả trong nền thì cần ảnh thay/chuẩn hóa mới; mask một chủ thể không làm ảnh nguồn thành ảnh chỉ có một chai.",
+      "priority": "P2",
+      "confidence": "visual_native_300x400",
+      "lecturer_acceptance": "not_established"
+    },
+    {
+      "image_id": "add_069",
+      "source": "my_images/add_069.jpg",
+      "source_sha256": "7dbedda2ce402ece534701f16e1b893696d8d536b4e3a25304a8315238d81035",
+      "raw_mask_path": "outputs/birefnet_refresh_49_20261021_01/add_069/mask.png",
+      "raw_mask_sha256": "66cea37ffccd8090d20548f0bbb80bd5e04bc8abcdfa4aaef0b98ca966427388",
+      "final_mask_array_sha256": "37a2d249246a93cdb6eb603cc7043370e016ffb38f5dc6d4833c801b5c2a3d77",
+      "geometry_flags": [],
+      "bbox": [
+        97,
+        19,
+        95,
+        367
+      ],
+      "center_dx_fraction": -0.018333333333333333,
+      "center_dy_fraction": 0.00625,
+      "height_fraction": 0.9175,
+      "tags": [
+        "hand_contact",
+        "other_bottles_background"
+      ],
+      "observation": "Có tay giữ chai; nền quầy có chai khác.",
+      "mask_observation": "Phần tay ngoài thân phần lớn được loại, nhưng vùng chai bị ngón tay che không thể được phục hồi bằng mask.",
+      "recommended_action": "Ưu tiên ảnh chụp lại/thay cùng kiểu chai, không có tay che. Không lấp bằng pixel phỏng đoán.",
+      "priority": "P1",
+      "confidence": "visual_native_300x400",
+      "lecturer_acceptance": "not_established"
+    },
+    {
+      "image_id": "add_076",
+      "source": "my_images/add_076.jpg",
+      "source_sha256": "ba4b6b57812956de7f586d347bf2425bbaaa6c2794f4351ce4049bc9eb853d1d",
+      "raw_mask_path": "outputs/birefnet_refresh_49_20261021_01/add_076/mask.png",
+      "raw_mask_sha256": "b70431151d3c7dafd675a06a0cec9f5e20688e1cf0419deb8acc25b360104663",
+      "final_mask_array_sha256": "d56f8b21a856a9a4fc3f43cdecf45c72d994d513c2c8794867c9b7344397fd70",
+      "geometry_flags": [
+        "within_1px_of_frame"
+      ],
+      "bbox": [
+        99,
+        0,
+        101,
+        400
+      ],
+      "center_dx_fraction": -0.0016666666666666668,
+      "center_dy_fraction": 0.0,
+      "height_fraction": 1.0,
+      "tags": [
+        "mask_border"
+      ],
+      "observation": "Nắp và đáy nhìn còn đầy đủ ở ảnh nguồn nhưng lề rất mỏng; xem ảnh phóng to mép. Chưa có bằng chứng bị cắt mất chai.",
+      "mask_observation": "Mask lan tới hàng cuối ảnh; add_076 còn có foreground ở hàng đầu. Cờ biên được tính theo mask, không tự chứng minh ảnh nguồn bị cắt.",
+      "recommended_action": "Ưu tiên rà lại mask phần mép/đáy và thêm khoảng trắng khi chuẩn hóa phiên bản mới. Không tự kết luận phải thay vì mất nắp/đáy.",
+      "priority": "P2",
+      "confidence": "visual_native_300x400",
+      "lecturer_acceptance": "not_established"
+    },
+    {
+      "image_id": "add_084",
+      "source": "my_images/add_084.jpg",
+      "source_sha256": "6c1c7d06f3a6e9c3ec0a1c1c841df18c4f7b9f6d84ceeea9849613d9591d732d",
+      "raw_mask_path": "outputs/birefnet_refresh_49_20261021_01/add_084/mask.png",
+      "raw_mask_sha256": "67ae5b81dc0c073bec5c1e0afc1e0705603357161b565801a47ae0cd92111dd7",
+      "final_mask_array_sha256": "b7e45f7d3e20327e7caf4161fe55b847922ce7fd25f25e22c437747dbe9c3d51",
+      "geometry_flags": [
+        "within_1px_of_frame"
+      ],
+      "bbox": [
+        92,
+        3,
+        115,
+        397
+      ],
+      "center_dx_fraction": -0.0016666666666666668,
+      "center_dy_fraction": 0.00375,
+      "height_fraction": 0.9925,
+      "tags": [
+        "mask_border"
+      ],
+      "observation": "Nắp và đáy nhìn còn đầy đủ ở ảnh nguồn nhưng lề rất mỏng; xem ảnh phóng to mép. Chưa có bằng chứng bị cắt mất chai.",
+      "mask_observation": "Mask lan tới hàng cuối ảnh; add_076 còn có foreground ở hàng đầu. Cờ biên được tính theo mask, không tự chứng minh ảnh nguồn bị cắt.",
+      "recommended_action": "Ưu tiên rà lại mask phần mép/đáy và thêm khoảng trắng khi chuẩn hóa phiên bản mới. Không tự kết luận phải thay vì mất nắp/đáy.",
+      "priority": "P2",
+      "confidence": "visual_native_300x400",
+      "lecturer_acceptance": "not_established"
+    },
+    {
+      "image_id": "add_090",
+      "source": "my_images/add_090.jpg",
+      "source_sha256": "97e3487810a4ba216fe98632180b6e770f598ce1a60c306fae1db432b8af6179",
+      "raw_mask_path": "outputs/birefnet_refresh_49_20261021_01/add_090/mask.png",
+      "raw_mask_sha256": "ef197cfe25b79bbcc706a07d05e00de5835b753847730fc755e764c36ba5f966",
+      "final_mask_array_sha256": "62186bae4c9a7438c7d1a1b5d5f2a2e0556f1cc1449b8cf000e23067681fc5ca",
+      "geometry_flags": [],
+      "bbox": [
+        110,
+        45,
+        83,
+        327
+      ],
+      "center_dx_fraction": 0.005,
+      "center_dy_fraction": 0.02125,
+      "height_fraction": 0.8175,
+      "tags": [
+        "other_bottles_background"
+      ],
+      "observation": "Có nhiều chai ở nền quầy.",
+      "mask_observation": "Mask chủ yếu giữ chai chính.",
+      "recommended_action": "Rà theo yêu cầu một chai trong toàn ảnh; ưu tiên nền đơn giản nếu thay kho.",
+      "priority": "P2",
+      "confidence": "visual_native_300x400",
+      "lecturer_acceptance": "not_established"
+    },
+    {
+      "image_id": "wine_0106",
+      "source": "my_images/wine_0106.jpg",
+      "source_sha256": "c076dd15a52ca64ea19226beb41afb685da6aabeae196bc0c4a1d209f327e0ba",
+      "raw_mask_path": "outputs/birefnet_full_01/batch_002/wine_0106/mask.png",
+      "raw_mask_sha256": "4f1a60f7beb39ab134df7d875a8c734c43447b3d2a9594a24376eae3914cdcea",
+      "final_mask_array_sha256": "a4289d4bfb385a60f8947d187b6a58e7e39c984cb05fa5842b1afee992355537",
+      "geometry_flags": [],
+      "bbox": [
+        99,
+        29,
+        101,
+        342
+      ],
+      "center_dx_fraction": -0.0016666666666666668,
+      "center_dy_fraction": 0.0,
+      "height_fraction": 0.855,
+      "tags": [
+        "screen_cleared"
+      ],
+      "observation": "Chai Jägermeister nền trắng có watermark; chưa thấy tay/chai khác.",
+      "mask_observation": "Chưa thấy gộp một vật ngoài chai lớn vào silhouette ở mức ảnh đang có.",
+      "recommended_action": "Không đưa vào nhóm lỗi tay/nhiều chai đã xác nhận. Đây không phải chứng nhận đạt mọi điều kiện của đề.",
+      "priority": "P3",
+      "confidence": "visual_native_300x400",
+      "lecturer_acceptance": "not_established"
+    },
+    {
+      "image_id": "wine_0173(1)",
+      "source": "my_images/wine_0173(1).jpg",
+      "source_sha256": "64d3c54e4f56475ae5477f7ccc06ace3624d5788aa1c5fae93dc28aaaa665ea9",
+      "raw_mask_path": "outputs/birefnet_full_01/batch_003/wine_0173(1)/mask.png",
+      "raw_mask_sha256": "8e73d8b34c6052222bad3cb4045e6dd5536da2374d35dc82f651e45e1affb2b1",
+      "final_mask_array_sha256": "b3781a73f02508721632750cb8e9cb215df790db32618bce213c64ff2025a13f",
+      "geometry_flags": [],
+      "bbox": [
+        99,
+        43,
+        101,
+        333
+      ],
+      "center_dx_fraction": -0.0016666666666666668,
+      "center_dy_fraction": 0.02375,
+      "height_fraction": 0.8325,
+      "tags": [
+        "screen_cleared"
+      ],
+      "observation": "Nền là vải/rèm, không phải bàn tay.",
+      "mask_observation": "Chưa thấy gộp một vật ngoài chai lớn vào silhouette ở mức ảnh đang có.",
+      "recommended_action": "Không đưa vào nhóm lỗi tay/nhiều chai đã xác nhận. Đây không phải chứng nhận đạt mọi điều kiện của đề.",
+      "priority": "P3",
+      "confidence": "visual_native_300x400",
+      "lecturer_acceptance": "not_established"
+    },
+    {
+      "image_id": "wine_0174(1)",
+      "source": "my_images/wine_0174(1).jpg",
+      "source_sha256": "de0c45dafdb873c27f4e76b216705e6836c66c995af232c5dac8fb03488a6b88",
+      "raw_mask_path": "outputs/birefnet_full_01/batch_003/wine_0174(1)/mask.png",
+      "raw_mask_sha256": "f1e872c31a830a0ced7428f3dff85ff50b93c12bd234c4421c1701cc4eb71f90",
+      "final_mask_array_sha256": "8fe71929be5d1f8ab11da6ab0ca859c842508d629a33352a7ffbfd881d7f88b4",
+      "geometry_flags": [],
+      "bbox": [
+        111,
+        33,
+        81,
+        339
+      ],
+      "center_dx_fraction": 0.005,
+      "center_dy_fraction": 0.00625,
+      "height_fraction": 0.8475,
+      "tags": [
+        "screen_cleared"
+      ],
+      "observation": "Nền sáng có bóng/trang trí lá; chưa thấy chai thứ hai.",
+      "mask_observation": "Chưa thấy gộp một vật ngoài chai lớn vào silhouette ở mức ảnh đang có.",
+      "recommended_action": "Không đưa vào nhóm lỗi tay/nhiều chai đã xác nhận. Đây không phải chứng nhận đạt mọi điều kiện của đề.",
+      "priority": "P3",
+      "confidence": "visual_native_300x400",
+      "lecturer_acceptance": "not_established"
+    },
+    {
+      "image_id": "wine_0179",
+      "source": "my_images/wine_0179.jpg",
+      "source_sha256": "0af4be86c98f1e72ccc84bf3056fefec275cbb0b6c54c0ba8aa96f66f2d2e8bd",
+      "raw_mask_path": "outputs/birefnet_full_01/batch_003/wine_0179/mask.png",
+      "raw_mask_sha256": "a053142534634e9c50cc6315d0a1ffab099353ab6ed4010d09b98b8c1eefd86f",
+      "final_mask_array_sha256": "1e83057c31a1a4bb0988b7c1ca4624fbe0bfe34d80d35297ffb52793236c24f5",
+      "geometry_flags": [],
+      "bbox": [
+        107,
+        32,
+        85,
+        344
+      ],
+      "center_dx_fraction": -0.0016666666666666668,
+      "center_dy_fraction": 0.01,
+      "height_fraction": 0.86,
+      "tags": [
+        "screen_cleared"
+      ],
+      "observation": "Nền cây lá; chưa thấy tay/chai khác rõ.",
+      "mask_observation": "Chưa thấy gộp một vật ngoài chai lớn vào silhouette ở mức ảnh đang có.",
+      "recommended_action": "Không đưa vào nhóm lỗi tay/nhiều chai đã xác nhận. Đây không phải chứng nhận đạt mọi điều kiện của đề.",
+      "priority": "P3",
+      "confidence": "visual_native_300x400",
+      "lecturer_acceptance": "not_established"
+    },
+    {
+      "image_id": "wine_0183",
+      "source": "my_images/wine_0183.jpg",
+      "source_sha256": "97d19e103ba6955b05c96d2ca42693ea5337d996c1b1be3a804ea7c7b4ba30f0",
+      "raw_mask_path": "outputs/birefnet_full_01/batch_003/wine_0183/mask.png",
+      "raw_mask_sha256": "fdf8d76b1377020467991b3bd98e4913a689c5062517d360e775d5f39170871c",
+      "final_mask_array_sha256": "1d29ad02b7e715ef9f1efed05ba5618614a4f9784905ee3f8a4a64bc031417a5",
+      "geometry_flags": [],
+      "bbox": [
+        106,
+        32,
+        88,
+        341
+      ],
+      "center_dx_fraction": 0.0,
+      "center_dy_fraction": 0.00625,
+      "height_fraction": 0.8525,
+      "tags": [
+        "screen_cleared"
+      ],
+      "observation": "Nền xanh ngoài trời bị mờ; chưa thấy tay/chai khác rõ.",
+      "mask_observation": "Chưa thấy gộp một vật ngoài chai lớn vào silhouette ở mức ảnh đang có.",
+      "recommended_action": "Không đưa vào nhóm lỗi tay/nhiều chai đã xác nhận. Đây không phải chứng nhận đạt mọi điều kiện của đề.",
+      "priority": "P3",
+      "confidence": "visual_native_300x400",
+      "lecturer_acceptance": "not_established"
+    },
+    {
+      "image_id": "wine_0187",
+      "source": "my_images/wine_0187.jpg",
+      "source_sha256": "4538e0b6082f13a913136fdd2e25407587b504004d0929074d45329f8d2a8893",
+      "raw_mask_path": "outputs/birefnet_full_01/batch_004/wine_0187/mask.png",
+      "raw_mask_sha256": "09d1a949b144134abb2eaed992d50733de9db649affb169b8d1407b2f5c023eb",
+      "final_mask_array_sha256": "c85b08b567df8f2130add6d1563f373258764091127e0354161d0a773a3edc86",
+      "geometry_flags": [],
+      "bbox": [
+        84,
+        34,
+        130,
+        342
+      ],
+      "center_dx_fraction": -0.0033333333333333335,
+      "center_dy_fraction": 0.0125,
+      "height_fraction": 0.855,
+      "tags": [
+        "occluding_object_in_mask"
+      ],
+      "observation": "Một vật chứa màu trắng ở tiền cảnh che phần trái của chai; chưa xác định chắc vật đó là loại chai rượu nào.",
+      "mask_observation": "Mask giữ cả mảng trắng của vật che; vùng silhouette trái không còn thuần một chai.",
+      "recommended_action": "Ưu tiên thay/chụp lại ảnh không bị che; sửa mask không phục hồi được phần thân bị khuất.",
+      "priority": "P1",
+      "confidence": "visual_native_300x400",
+      "lecturer_acceptance": "not_established"
+    },
+    {
+      "image_id": "wine_0197",
+      "source": "my_images/wine_0197.jpg",
+      "source_sha256": "8a08e8e4d10312f73c493993a7afe2537910317b6a0000a3dc80ef62fae1b4b6",
+      "raw_mask_path": "outputs/birefnet_full_01/batch_004/wine_0197/mask.png",
+      "raw_mask_sha256": "dc9b70102997acf7ffa8f0aaf9dc0d51215bbbffab27591679ee7f93bf569171",
+      "final_mask_array_sha256": "a3546e91eee4addd9f6d73e894aa90f389fc42b69473b3aaa3422fb08439fabb",
+      "geometry_flags": [],
+      "bbox": [
+        74,
+        48,
+        154,
+        306
+      ],
+      "center_dx_fraction": 0.0033333333333333335,
+      "center_dy_fraction": 0.0025,
+      "height_fraction": 0.765,
+      "tags": [
+        "other_bottles_background"
+      ],
+      "observation": "Nền quầy có nhiều chai khác.",
+      "mask_observation": "Mask chủ yếu giữ chai chính; một phần sát đáy cần thận trọng với mặt bàn/phản xạ.",
+      "recommended_action": "Rà theo cách hiểu một chai trong toàn ảnh; ưu tiên nền sạch ở phiên bản mới.",
+      "priority": "P2",
+      "confidence": "visual_native_300x400",
+      "lecturer_acceptance": "not_established"
+    },
+    {
+      "image_id": "wine_0199",
+      "source": "my_images/wine_0199.jpg",
+      "source_sha256": "6647a5ff91ad2986e645cbc5da66571ad0894f987cebcf2b553fb9e0c2fa33a4",
+      "raw_mask_path": "outputs/birefnet_full_01/batch_004/wine_0199/mask.png",
+      "raw_mask_sha256": "7f40551b3d40d7a5f79785837df2c08084dc44195ca47ddc54a1c13477cdcc55",
+      "final_mask_array_sha256": "d9f64ac3d10aead593acd9d0378cb1f4677af4b45b7908df1654501cc26e65fe",
+      "geometry_flags": [],
+      "bbox": [
+        97,
+        37,
+        107,
+        325
+      ],
+      "center_dx_fraction": 0.0016666666666666668,
+      "center_dy_fraction": -0.00125,
+      "height_fraction": 0.8125,
+      "tags": [
+        "screen_cleared"
+      ],
+      "observation": "Vật quanh cổ là thẻ giấy/nhãn, không phải bàn tay.",
+      "mask_observation": "Chưa thấy gộp một vật ngoài chai lớn vào silhouette ở mức ảnh đang có.",
+      "recommended_action": "Không đưa vào nhóm lỗi tay/nhiều chai đã xác nhận. Đây không phải chứng nhận đạt mọi điều kiện của đề.",
+      "priority": "P3",
+      "confidence": "visual_native_300x400",
+      "lecturer_acceptance": "not_established"
+    },
+    {
+      "image_id": "wine_0208",
+      "source": "my_images/wine_0208.jpg",
+      "source_sha256": "2e6f3da7a0252ab693f6fbfdb984fdc8e51fac497c22683f8bfb37d551729375",
+      "raw_mask_path": "outputs/birefnet_full_01/batch_004/wine_0208/mask.png",
+      "raw_mask_sha256": "6b4fd586e6a4ae41b23461492d52c47c649270ffd4041964cb4b36437d14f249",
+      "final_mask_array_sha256": "c052e89bcde8dbbebd1888bf87a52e01b6cab8705edbf1960be8eb5e7dcd0750",
+      "geometry_flags": [],
+      "bbox": [
+        106,
+        31,
+        87,
+        345
+      ],
+      "center_dx_fraction": -0.0016666666666666668,
+      "center_dy_fraction": 0.00875,
+      "height_fraction": 0.8625,
+      "tags": [
+        "uncertain_background"
+      ],
+      "observation": "Nền tối có các đốm vàng/đồ vật mờ; chưa thấy rõ cổ-thân chai khác.",
+      "mask_observation": "Mask chủ yếu giữ chai chính.",
+      "recommended_action": "Để trạng thái chưa chắc; không chuyển thành vi phạm nhiều chai đã xác nhận.",
+      "priority": "P2",
+      "confidence": "visual_native_300x400",
+      "lecturer_acceptance": "not_established"
+    },
+    {
+      "image_id": "wine_0241",
+      "source": "my_images/wine_0241.jpg",
+      "source_sha256": "18748b36eec57dc7a0528753a554b1c1afa9499a0b8430d5de432aed81af553f",
+      "raw_mask_path": "outputs/birefnet_pilot_01/wine_0241/mask.png",
+      "raw_mask_sha256": "cf51f34e252b51776077504741c58ac60f9f78e426241882566e91b9bd7de592",
+      "final_mask_array_sha256": "6583bc1c3b9e475c306be2a5d750b22e8db8343c1258099850d61ff96c1ca89d",
+      "geometry_flags": [],
+      "bbox": [
+        82,
+        31,
+        136,
+        317
+      ],
+      "center_dx_fraction": 0.0,
+      "center_dy_fraction": -0.02625,
+      "height_fraction": 0.7925,
+      "tags": [
+        "screen_cleared"
+      ],
+      "observation": "Mảng màu hổ phách bên phải phù hợp mặt bên của cùng chai; chưa có đường cổ/đáy riêng để khẳng định hai chai.",
+      "mask_observation": "Chưa thấy gộp một vật ngoài chai lớn vào silhouette ở mức ảnh đang có.",
+      "recommended_action": "Không đưa vào nhóm lỗi tay/nhiều chai đã xác nhận. Đây không phải chứng nhận đạt mọi điều kiện của đề.",
+      "priority": "P3",
+      "confidence": "visual_native_300x400",
+      "lecturer_acceptance": "not_established"
+    },
+    {
+      "image_id": "wine_0243",
+      "source": "my_images/wine_0243.jpg",
+      "source_sha256": "6a7494beb5e2b50b5f031cac80372f91f60d1fd34db086e4b8fbcac41ebc720f",
+      "raw_mask_path": "outputs/birefnet_full_01/batch_005/wine_0243/mask.png",
+      "raw_mask_sha256": "0a9ecaf34a0cda1f80c955de68e181c3dfb05e580cd535464cdf8f4e69a30762",
+      "final_mask_array_sha256": "f815dedd0875269dedd0d167037f81909d6706cb1c606f66bd171bfc9c9cb907",
+      "geometry_flags": [],
+      "bbox": [
+        100,
+        32,
+        100,
+        340
+      ],
+      "center_dx_fraction": 0.0,
+      "center_dy_fraction": 0.005,
+      "height_fraction": 0.85,
+      "tags": [
+        "screen_cleared"
+      ],
+      "observation": "Nền tường màu be; chưa thấy tay/chai khác.",
+      "mask_observation": "Chưa thấy gộp một vật ngoài chai lớn vào silhouette ở mức ảnh đang có.",
+      "recommended_action": "Không đưa vào nhóm lỗi tay/nhiều chai đã xác nhận. Đây không phải chứng nhận đạt mọi điều kiện của đề.",
+      "priority": "P3",
+      "confidence": "visual_native_300x400",
+      "lecturer_acceptance": "not_established"
+    },
+    {
+      "image_id": "wine_0244",
+      "source": "my_images/wine_0244.jpg",
+      "source_sha256": "1144dd8e1dc0f488030f88d13bc9621b07c788644d5c3c2e27a3a70b1d7851a6",
+      "raw_mask_path": "outputs/birefnet_full_01/batch_005/wine_0244/mask.png",
+      "raw_mask_sha256": "689f24633c7f86a73d239ac489f6ab85c2e7f7b22c2e201c5924c3dd02d5ad04",
+      "final_mask_array_sha256": "4857bd4d6535288e85d554b9156f48f019896a6166c245e04927a44aba07b7d8",
+      "geometry_flags": [],
+      "bbox": [
+        92,
+        36,
+        116,
+        321
+      ],
+      "center_dx_fraction": 0.0,
+      "center_dy_fraction": -0.00875,
+      "height_fraction": 0.8025,
+      "tags": [
+        "uncertain_background"
+      ],
+      "observation": "Mảng màu cam bên phải có thể là vật nền hoặc phản xạ; chưa đủ chắc để gọi là chai thứ hai.",
+      "mask_observation": "Mask chủ yếu giữ chai chính.",
+      "recommended_action": "Để trạng thái chưa chắc; không chuyển thành vi phạm nhiều chai đã xác nhận.",
+      "priority": "P2",
+      "confidence": "visual_native_300x400",
+      "lecturer_acceptance": "not_established"
+    },
+    {
+      "image_id": "wine_0253",
+      "source": "my_images/wine_0253.jpg",
+      "source_sha256": "55d413051a9ab3d9e938f100855ea100d642c71cb0e8bc668c8a068a631d06ba",
+      "raw_mask_path": "outputs/birefnet_full_01/batch_005/wine_0253/mask.png",
+      "raw_mask_sha256": "78f65f87a333c5fd825b66daa06ab3a45ae1e92c8fc637a3327caf521ef9c055",
+      "final_mask_array_sha256": "432df8c010a8d170b214de527776d8b0e6b5f69be58e7c0af932b18b7751c5b0",
+      "geometry_flags": [],
+      "bbox": [
+        97,
+        35,
+        104,
+        314
+      ],
+      "center_dx_fraction": -0.0033333333333333335,
+      "center_dy_fraction": -0.02,
+      "height_fraction": 0.785,
+      "tags": [
+        "adjacent_glass"
+      ],
+      "observation": "Có ly đồ uống bên trái, không phải chai thứ hai.",
+      "mask_observation": "Mask chủ yếu giữ chai nhưng mép trái gần ly có phần gồ/biên cần rà nếu chỉnh sâu.",
+      "recommended_action": "Ghi nhận vật bên cạnh; chọn ảnh không có ly nếu cần chuẩn hóa kho sạch hơn.",
+      "priority": "P2",
+      "confidence": "visual_native_300x400",
+      "lecturer_acceptance": "not_established"
+    },
+    {
+      "image_id": "wine_0256",
+      "source": "my_images/wine_0256.jpg",
+      "source_sha256": "358472fbbb0594621f6141c784132a10d3dea373d767d72b511c696578ef16c3",
+      "raw_mask_path": "outputs/birefnet_full_01/batch_005/wine_0256/mask.png",
+      "raw_mask_sha256": "3c1fa0c4d81e9fea99aa3158e30ba2eb9a58b73a7c5be2c9598b2227b0bb13fc",
+      "final_mask_array_sha256": "e161d4e0c6bf3472fd8b25277d85e470ad1d0f1bf49caff1b5f03a70d0b9821d",
+      "geometry_flags": [],
+      "bbox": [
+        90,
+        47,
+        122,
+        304
+      ],
+      "center_dx_fraction": 0.0033333333333333335,
+      "center_dy_fraction": -0.0025,
+      "height_fraction": 0.76,
+      "tags": [
+        "screen_cleared"
+      ],
+      "observation": "Nền tối có khói/ánh sáng, chưa thấy tay/chai khác.",
+      "mask_observation": "Chưa thấy gộp một vật ngoài chai lớn vào silhouette ở mức ảnh đang có.",
+      "recommended_action": "Không đưa vào nhóm lỗi tay/nhiều chai đã xác nhận. Đây không phải chứng nhận đạt mọi điều kiện của đề.",
+      "priority": "P3",
+      "confidence": "visual_native_300x400",
+      "lecturer_acceptance": "not_established"
+    },
+    {
+      "image_id": "wine_0283",
+      "source": "my_images/wine_0283.jpg",
+      "source_sha256": "dd09acde095dd228cf639ab34f3145411b58419af56bd1b64c3d68c41d446a9d",
+      "raw_mask_path": "outputs/birefnet_full_01/batch_005/wine_0283/mask.png",
+      "raw_mask_sha256": "3fc78e94c5d6db1eec724f575826fd1f334b707222a757e7d7008c20c3932ab0",
+      "final_mask_array_sha256": "fdf6abebe81fcea0c06e7b5652c4562a334808a96718363ce686df0a68083e83",
+      "geometry_flags": [],
+      "bbox": [
+        67,
+        33,
+        165,
+        341
+      ],
+      "center_dx_fraction": -0.0016666666666666668,
+      "center_dy_fraction": 0.00875,
+      "height_fraction": 0.8525,
+      "tags": [
+        "screen_cleared"
+      ],
+      "observation": "Ảnh tối, chưa thấy rõ tay hay một chai thứ hai tách biệt.",
+      "mask_observation": "Chưa thấy gộp một vật ngoài chai lớn vào silhouette ở mức ảnh đang có.",
+      "recommended_action": "Không đưa vào nhóm lỗi tay/nhiều chai đã xác nhận. Đây không phải chứng nhận đạt mọi điều kiện của đề.",
+      "priority": "P3",
+      "confidence": "visual_native_300x400",
+      "lecturer_acceptance": "not_established"
+    },
+    {
+      "image_id": "wine_0306",
+      "source": "my_images/wine_0306.jpg",
+      "source_sha256": "5a086fa0e4703523562eb0a1bbc6787ef6fd65fffff7166da4295db4e05fb4c4",
+      "raw_mask_path": "outputs/birefnet_full_01/batch_006/wine_0306/mask.png",
+      "raw_mask_sha256": "9dc3c6ab4401812ae2e72508201213cc7f47ff4ea9d762075e343e4ffc625dd3",
+      "final_mask_array_sha256": "2ab358f2fb50b1df58f9d0587e555855b0d38daa68f278a2bb146ec825565c93",
+      "geometry_flags": [],
+      "bbox": [
+        109,
+        34,
+        84,
+        342
+      ],
+      "center_dx_fraction": 0.0033333333333333335,
+      "center_dy_fraction": 0.0125,
+      "height_fraction": 0.855,
+      "tags": [
+        "screen_cleared"
+      ],
+      "observation": "Nền cây/lá; chưa thấy tay/chai khác rõ.",
+      "mask_observation": "Chưa thấy gộp một vật ngoài chai lớn vào silhouette ở mức ảnh đang có.",
+      "recommended_action": "Không đưa vào nhóm lỗi tay/nhiều chai đã xác nhận. Đây không phải chứng nhận đạt mọi điều kiện của đề.",
+      "priority": "P3",
+      "confidence": "visual_native_300x400",
+      "lecturer_acceptance": "not_established"
+    },
+    {
+      "image_id": "wine_0326",
+      "source": "my_images/wine_0326.jpg",
+      "source_sha256": "c4bb88a8e9b8a62eeb85d4841c5d47f060d8ff5b8540c28df98c46d65918acc1",
+      "raw_mask_path": "outputs/birefnet_full_01/batch_006/wine_0326/mask.png",
+      "raw_mask_sha256": "bd8590ac635071ad78d60242093a3ed0a144d6c646faf6ff1bb543a94eae7dc8",
+      "final_mask_array_sha256": "9eacbd380ed995ef013d05923e67c2020b32f302209220ad89640739d6bbf705",
+      "geometry_flags": [],
+      "bbox": [
+        75,
+        33,
+        150,
+        322
+      ],
+      "center_dx_fraction": 0.0,
+      "center_dy_fraction": -0.015,
+      "height_fraction": 0.805,
+      "tags": [
+        "other_bottles_background"
+      ],
+      "observation": "Thấy các chai khác mờ ở nền phía trên/trái-phải.",
+      "mask_observation": "Mask chủ yếu giữ chai chính.",
+      "recommended_action": "Rà theo yêu cầu một chai trong toàn ảnh; không coi blur là đã loại chai khỏi dữ liệu nguồn.",
+      "priority": "P2",
+      "confidence": "visual_native_300x400",
+      "lecturer_acceptance": "not_established"
+    },
+    {
+      "image_id": "wine_0339",
+      "source": "my_images/wine_0339.jpg",
+      "source_sha256": "3c135d58e62e8c3fa0236a4984e14bdd094c5dd7eaeb94434194e5a773e9f3b8",
+      "raw_mask_path": "outputs/birefnet_full_01/batch_006/wine_0339/mask.png",
+      "raw_mask_sha256": "0a27e1a1166895dfdaa42340552ffcda587cd67c94a47a95bf3e6a646c990017",
+      "final_mask_array_sha256": "d7224ce17f92f739e34b3c47b78bad95682bb582c93c291d1f1b868e10aaa408",
+      "geometry_flags": [
+        "bbox_center_offset_gt_10pct"
+      ],
+      "bbox": [
+        138,
+        15,
+        104,
+        368
+      ],
+      "center_dx_fraction": 0.13333333333333333,
+      "center_dy_fraction": -0.0025,
+      "height_fraction": 0.92,
+      "tags": [
+        "geometry_offset"
+      ],
+      "observation": "Chai Johnnie Walker Red Label đủ hình nhưng lệch phải 13,33% chiều rộng khung.",
+      "mask_observation": "Mask nhận một chai chính.",
+      "recommended_action": "Căn lại vị trí trên khung trong phiên bản mới.",
+      "priority": "P2",
+      "confidence": "visual_native_300x400",
+      "lecturer_acceptance": "not_established"
+    },
+    {
+      "image_id": "wine_0374(1)",
+      "source": "my_images/wine_0374(1).jpg",
+      "source_sha256": "038f53b720f1ae15a0bd4599f49648fa06a74e938b25c3dff1bf1ccd4ad57549",
+      "raw_mask_path": "outputs/birefnet_pilot_01/wine_0374(1)/mask.png",
+      "raw_mask_sha256": "7823c0476aceb361e88925767cf7b135c22afe019d9f617cd532b0b17e5ca41d",
+      "final_mask_array_sha256": "c8aa88d120125b4eea776b86bd1ef2daed7c9deab784aaf0e8475027cea9f28b",
+      "geometry_flags": [],
+      "bbox": [
+        97,
+        33,
+        106,
+        343
+      ],
+      "center_dx_fraction": 0.0,
+      "center_dy_fraction": 0.01125,
+      "height_fraction": 0.8575,
+      "tags": [
+        "screen_cleared"
+      ],
+      "observation": "Chỉ thấy một chai Glen Elgin, không phải hàng nhiều chai như nghi ngờ ở montage.",
+      "mask_observation": "Chưa thấy gộp một vật ngoài chai lớn vào silhouette ở mức ảnh đang có.",
+      "recommended_action": "Không đưa vào nhóm lỗi tay/nhiều chai đã xác nhận. Đây không phải chứng nhận đạt mọi điều kiện của đề.",
+      "priority": "P3",
+      "confidence": "visual_native_300x400",
+      "lecturer_acceptance": "not_established"
+    },
+    {
+      "image_id": "wine_0381",
+      "source": "my_images/wine_0381.jpg",
+      "source_sha256": "4b6dfd105505ff990b0f27e90ef5bd297093b61977c73f210c1900cb7829fd37",
+      "raw_mask_path": "outputs/birefnet_full_01/batch_007/wine_0381/mask.png",
+      "raw_mask_sha256": "369c88498a4bad6d339cb2ef488947839a8fc6b1d533bcaccbab769fc6419f81",
+      "final_mask_array_sha256": "2dbe9be8afc5dbbc5f336c48eb476854feef9cc87fd0724ef1ba70fe19fc6581",
+      "geometry_flags": [],
+      "bbox": [
+        110,
+        25,
+        79,
+        351
+      ],
+      "center_dx_fraction": -0.0016666666666666668,
+      "center_dy_fraction": 0.00125,
+      "height_fraction": 0.8775,
+      "tags": [
+        "incomplete_source"
+      ],
+      "observation": "Không thấy đường đáy hoàn chỉnh: thân chai đi thẳng tới mép dưới phần ảnh chụp, sau đó là vùng đệm trắng.",
+      "mask_observation": "Mask bị cắt theo vùng ảnh nguồn nhưng bbox vẫn nằm trong khung 300×400, vì có đệm trắng. Do đó có thể không bị cờ hình học biên toàn khung.",
+      "recommended_action": "Ưu tiên ảnh nguồn đầy đủ hơn/chụp lại; thêm lề hoặc sửa mask không phục hồi được phần chai thiếu.",
+      "priority": "P1",
+      "confidence": "visual_native_300x400",
+      "lecturer_acceptance": "not_established"
+    },
+    {
+      "image_id": "wine_0419",
+      "source": "my_images/wine_0419.jpg",
+      "source_sha256": "d9ce7343e2e1b1791e54d23bc5c4087dad07456160f2820a52d6ce1bbfc068a9",
+      "raw_mask_path": "outputs/birefnet_full_01/batch_008/wine_0419/mask.png",
+      "raw_mask_sha256": "ac5cc4c57f53bb18ea41dd68b3a238b2a1ffcfa07aa606e1513195a671e71e89",
+      "final_mask_array_sha256": "b6144d752412922db0577fc3403379b1b2326d51d34f4a254078bd7702c81a5b",
+      "geometry_flags": [],
+      "bbox": [
+        107,
+        25,
+        85,
+        347
+      ],
+      "center_dx_fraction": -0.0016666666666666668,
+      "center_dy_fraction": -0.00375,
+      "height_fraction": 0.8675,
+      "tags": [
+        "hand_contact"
+      ],
+      "observation": "Tay giữ cổ chai, có phần da ở dưới đáy.",
+      "mask_observation": "Mask bỏ phần tay ngoài cổ nhưng có chỗ lõm ở cổ tương ứng vùng ngón tay che.",
+      "recommended_action": "Ưu tiên ảnh chụp lại/thay không tay che; không dùng fill lỗ để tưởng là đã khôi phục cổ chai.",
+      "priority": "P1",
+      "confidence": "visual_native_300x400",
+      "lecturer_acceptance": "not_established"
+    },
+    {
+      "image_id": "wine_0426",
+      "source": "my_images/wine_0426.jpg",
+      "source_sha256": "14d8e9681d712606f4b5ed96b31265874f744f23ff2e3106184b21ff1a4d482f",
+      "raw_mask_path": "outputs/birefnet_full_01/batch_008/wine_0426/mask.png",
+      "raw_mask_sha256": "f210671e40a59af12b5d1b9cbab0d877492c212492a8e13d55a88212ef01c8a3",
+      "final_mask_array_sha256": "cc6751874b0d170de20c0a6c0499c88d2c2fccaecc86fa5d26c7dbf159428e4c",
+      "geometry_flags": [],
+      "bbox": [
+        71,
+        27,
+        159,
+        348
+      ],
+      "center_dx_fraction": 0.0016666666666666668,
+      "center_dy_fraction": 0.0025,
+      "height_fraction": 0.87,
+      "tags": [
+        "screen_cleared"
+      ],
+      "observation": "Nền kính/gương phản chiếu và nhiều mặt sáng; chưa đủ bằng chứng là nhiều chai vật lý riêng biệt.",
+      "mask_observation": "Chưa thấy gộp một vật ngoài chai lớn vào silhouette ở mức ảnh đang có.",
+      "recommended_action": "Không đưa vào nhóm lỗi tay/nhiều chai đã xác nhận. Đây không phải chứng nhận đạt mọi điều kiện của đề.",
+      "priority": "P3",
+      "confidence": "visual_native_300x400",
+      "lecturer_acceptance": "not_established"
+    },
+    {
+      "image_id": "wine_0468",
+      "source": "my_images/wine_0468.jpg",
+      "source_sha256": "5515511c76c43421e3c0d4819811337fe8d2c7c9b44bf2eb2d76d591b771a54f",
+      "raw_mask_path": "outputs/birefnet_full_01/batch_008/wine_0468/mask.png",
+      "raw_mask_sha256": "8112ef421c75bcf861e13ed2868bb01fe506b16a7614e5de06462fbd7ce86c5f",
+      "final_mask_array_sha256": "69e94edbe590378e4c72c04d43ac08aedd77e37f001148a0b11bea5647f96632",
+      "geometry_flags": [],
+      "bbox": [
+        95,
+        26,
+        107,
+        350
+      ],
+      "center_dx_fraction": -0.005,
+      "center_dy_fraction": 0.0025,
+      "height_fraction": 0.875,
+      "tags": [
+        "incomplete_source"
+      ],
+      "observation": "Ảnh chỉ thể hiện tới phần dưới thân; đáy chai bị cắt ở mép dưới ảnh chụp bên trong khung trắng.",
+      "mask_observation": "Mask bị cắt theo vùng ảnh nguồn nhưng bbox vẫn nằm trong khung 300×400, vì có đệm trắng. Do đó có thể không bị cờ hình học biên toàn khung.",
+      "recommended_action": "Ưu tiên ảnh nguồn đầy đủ hơn/chụp lại; thêm lề hoặc sửa mask không phục hồi được phần chai thiếu.",
+      "priority": "P1",
+      "confidence": "visual_native_300x400",
+      "lecturer_acceptance": "not_established"
+    },
+    {
+      "image_id": "wine_0476",
+      "source": "my_images/wine_0476.jpg",
+      "source_sha256": "93c7596c8fa10200e0f6d7c92d11ff8597335517512c39ac955797b2580fe828",
+      "raw_mask_path": "outputs/birefnet_full_01/batch_008/wine_0476/mask.png",
+      "raw_mask_sha256": "ecc26826095991e70386bb7527e54465027e15e6660f967a60b2f187f1ff29be",
+      "final_mask_array_sha256": "f5b76b075c22afdf09819712005fcb539de05d76a2407864c718963430db20a9",
+      "geometry_flags": [],
+      "bbox": [
+        102,
+        35,
+        95,
+        333
+      ],
+      "center_dx_fraction": -0.0016666666666666668,
+      "center_dy_fraction": 0.00375,
+      "height_fraction": 0.8325,
+      "tags": [
+        "screen_cleared"
+      ],
+      "observation": "Chưa thấy bàn tay hoặc chai thứ hai rõ; vật sáng trên thân thuộc nhãn/phản xạ.",
+      "mask_observation": "Chưa thấy gộp một vật ngoài chai lớn vào silhouette ở mức ảnh đang có.",
+      "recommended_action": "Không đưa vào nhóm lỗi tay/nhiều chai đã xác nhận. Đây không phải chứng nhận đạt mọi điều kiện của đề.",
+      "priority": "P3",
+      "confidence": "visual_native_300x400",
+      "lecturer_acceptance": "not_established"
+    },
+    {
+      "image_id": "wine_0514",
+      "source": "my_images/wine_0514.jpg",
+      "source_sha256": "6acbb923a1ea53df8e2f86d2ea8a58efe7f47b63ca4c22ff5b7221c28e9d3156",
+      "raw_mask_path": "outputs/birefnet_full_01/batch_009/wine_0514/mask.png",
+      "raw_mask_sha256": "ccfa361c445e90a39d1c5474321e95193be3d88470fbab1c7a88056b693ab3ba",
+      "final_mask_array_sha256": "4e6fd88089ff45e63ef15ba15c06b2cb135c0c863f18502131b5d57e8c803bb5",
+      "geometry_flags": [],
+      "bbox": [
+        91,
+        24,
+        118,
+        352
+      ],
+      "center_dx_fraction": 0.0,
+      "center_dy_fraction": 0.0,
+      "height_fraction": 0.88,
+      "tags": [
+        "incomplete_source"
+      ],
+      "observation": "Đầu nắp và phần dưới/đáy không được thể hiện đầy đủ trong ảnh chụp gốc đang đặt trên khung trắng.",
+      "mask_observation": "Mask bị cắt theo vùng ảnh nguồn nhưng bbox vẫn nằm trong khung 300×400, vì có đệm trắng. Do đó có thể không bị cờ hình học biên toàn khung.",
+      "recommended_action": "Ưu tiên ảnh nguồn đầy đủ hơn/chụp lại; thêm lề hoặc sửa mask không phục hồi được phần chai thiếu.",
+      "priority": "P1",
+      "confidence": "visual_native_300x400",
+      "lecturer_acceptance": "not_established"
+    },
+    {
+      "image_id": "wine_0515",
+      "source": "my_images/wine_0515.jpg",
+      "source_sha256": "ad672af173d7b8c035ab131d3a031e4bf3d1a153ab9a9f75f5540786fffa6154",
+      "raw_mask_path": "outputs/birefnet_full_01/batch_009/wine_0515/mask.png",
+      "raw_mask_sha256": "798acc2cdf0b9188ade2c096fd710d9845f402a377500f1729ebb7d8a4fe10bf",
+      "final_mask_array_sha256": "037119040686d05ffe6cd198a2834f6a8609e07e7a360b732603d76c49aa8355",
+      "geometry_flags": [],
+      "bbox": [
+        95,
+        24,
+        111,
+        352
+      ],
+      "center_dx_fraction": 0.0016666666666666668,
+      "center_dy_fraction": 0.0,
+      "height_fraction": 0.88,
+      "tags": [
+        "other_bottles_background",
+        "incomplete_source"
+      ],
+      "observation": "Có chai khác phía sau bên phải; phần đầu nắp của chai chính không hiện đầy đủ ở mép trên vùng ảnh chụp.",
+      "mask_observation": "Mask giữ một chai chính nhưng biên trên phẳng theo giới hạn vùng ảnh nguồn.",
+      "recommended_action": "Ưu tiên ảnh đầy đủ chai, nền đơn giản; không chỉ thêm viền trắng để coi là khắc phục thiếu đầu nắp.",
+      "priority": "P1",
+      "confidence": "visual_native_300x400",
+      "lecturer_acceptance": "not_established"
+    },
+    {
+      "image_id": "wine_0532",
+      "source": "my_images/wine_0532.jpg",
+      "source_sha256": "c3dd43db36b95d0d6850fe1907cb536d6c2e5f74a6da8e1d33d00e16b1613ec4",
+      "raw_mask_path": "outputs/birefnet_full_01/batch_009/wine_0532/mask.png",
+      "raw_mask_sha256": "8ecdca0cf63a15ac0a739588bf242c82237a08688310bcc98c3dcfe8aaec68db",
+      "final_mask_array_sha256": "6387b755d3a248baaf9fc7613fe9c4c6359d41caf41f0162d7a0717013073846",
+      "geometry_flags": [],
+      "bbox": [
+        103,
+        25,
+        91,
+        332
+      ],
+      "center_dx_fraction": -0.005,
+      "center_dy_fraction": -0.0225,
+      "height_fraction": 0.83,
+      "tags": [
+        "incomplete_source"
+      ],
+      "observation": "Phần đầu nắp/cổ trên bị cắt tại mép trên vùng ảnh chụp; thêm nền trắng không phục hồi được phần thiếu.",
+      "mask_observation": "Mask bị cắt theo vùng ảnh nguồn nhưng bbox vẫn nằm trong khung 300×400, vì có đệm trắng. Do đó có thể không bị cờ hình học biên toàn khung.",
+      "recommended_action": "Ưu tiên ảnh nguồn đầy đủ hơn/chụp lại; thêm lề hoặc sửa mask không phục hồi được phần chai thiếu.",
+      "priority": "P1",
+      "confidence": "visual_native_300x400",
+      "lecturer_acceptance": "not_established"
+    },
+    {
+      "image_id": "wine_0533",
+      "source": "my_images/wine_0533.jpg",
+      "source_sha256": "b5b0e91a24cffb1f027f332c29d0aa78d2fb7129577d370331de9a1d25f1a867",
+      "raw_mask_path": "outputs/birefnet_full_01/batch_009/wine_0533/mask.png",
+      "raw_mask_sha256": "76f140f96de576f4f3515784c3b4377447243e656f748fa8786281cf14c3d944",
+      "final_mask_array_sha256": "67fcb44d410195f29a3a7a6852cd5824d8f9bd25be01ece262cc141c42722616",
+      "geometry_flags": [],
+      "bbox": [
+        56,
+        36,
+        180,
+        276
+      ],
+      "center_dx_fraction": -0.013333333333333334,
+      "center_dy_fraction": -0.065,
+      "height_fraction": 0.69,
+      "tags": [
+        "hand_contact"
+      ],
+      "observation": "Tay cầm/đỡ thân trái của chai dẹt tròn; đây là một ảnh trong danh sách dự định demo.",
+      "mask_observation": "Mask phần lớn loại tay ngoài thân; đường vai trái bị ảnh hưởng vùng tiếp xúc/che khuất.",
+      "recommended_action": "Có thể giữ như ca dữ liệu thực tế và công bố giới hạn; nếu muốn demo đáp ứng nghiêm yêu cầu ảnh sạch, dùng ảnh khác hoặc chụp lại cùng chai rồi dựng phiên bản kho mới.",
+      "priority": "P1",
+      "confidence": "visual_native_300x400",
+      "lecturer_acceptance": "not_established"
+    },
+    {
+      "image_id": "wine_0547",
+      "source": "my_images/wine_0547.jpg",
+      "source_sha256": "faf781f6a2950f1c3549ec2c1705906ab905011fa8b6f90ea82f1a6b22286f94",
+      "raw_mask_path": "outputs/birefnet_full_01/batch_010/wine_0547/mask.png",
+      "raw_mask_sha256": "28ffcd872f7e565443cae3013ca68d662b0fb17feec27b5f3dad60cbfc495810",
+      "final_mask_array_sha256": "2b0d7fb4b3a658853857a15de614ac5c46909b190d9f965542d9d111db0e5c97",
+      "geometry_flags": [],
+      "bbox": [
+        104,
+        26,
+        102,
+        346
+      ],
+      "center_dx_fraction": 0.016666666666666666,
+      "center_dy_fraction": -0.0025,
+      "height_fraction": 0.865,
+      "tags": [
+        "screen_cleared"
+      ],
+      "observation": "Nền đồ vật tối và kính sáng; chưa thấy rõ cổ/thân một chai thứ hai. Không gán nhãn nhiều chai chỉ từ nền rối.",
+      "mask_observation": "Chưa thấy gộp một vật ngoài chai lớn vào silhouette ở mức ảnh đang có.",
+      "recommended_action": "Không đưa vào nhóm lỗi tay/nhiều chai đã xác nhận. Đây không phải chứng nhận đạt mọi điều kiện của đề.",
+      "priority": "P3",
+      "confidence": "visual_native_300x400",
+      "lecturer_acceptance": "not_established"
+    },
+    {
+      "image_id": "wine_0555",
+      "source": "my_images/wine_0555.jpg",
+      "source_sha256": "3e3ecc52ba15f89592cdb23909312c24215473ec1a285d6fdad7f9bb73d444c2",
+      "raw_mask_path": "outputs/birefnet_full_01/batch_010/wine_0555/mask.png",
+      "raw_mask_sha256": "2ae60a5901e0abf3f600feb98157fb51db591861121b38601bfc4f62f06fbb40",
+      "final_mask_array_sha256": "20f8aab114bcdcff742c92b4c3ef451cbc0915986838874d03fa4186d8785520",
+      "geometry_flags": [],
+      "bbox": [
+        108,
+        41,
+        86,
+        334
+      ],
+      "center_dx_fraction": 0.0033333333333333335,
+      "center_dy_fraction": 0.02,
+      "height_fraction": 0.835,
+      "tags": [
+        "incomplete_source"
+      ],
+      "observation": "Phần thân dưới tiếp tục tới mép dưới ảnh chụp, không thấy đáy chai đầy đủ.",
+      "mask_observation": "Mask bị cắt theo vùng ảnh nguồn nhưng bbox vẫn nằm trong khung 300×400, vì có đệm trắng. Do đó có thể không bị cờ hình học biên toàn khung.",
+      "recommended_action": "Ưu tiên ảnh nguồn đầy đủ hơn/chụp lại; thêm lề hoặc sửa mask không phục hồi được phần chai thiếu.",
+      "priority": "P1",
+      "confidence": "visual_native_300x400",
+      "lecturer_acceptance": "not_established"
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "evaluation_id": "7b7905cad8f0307bf5ecbae3841440f5a3fd88dc494cffb8e6c54d7fc45eee4d",
+  "quality": {
+    "BASE": {
+      "per_query": {
+        "add_031": 0.6,
+        "add_043": 0.4,
+        "wine_0064": 0.8,
+        "wine_0099": 0.8,
+        "demo_white": 1.0,
+        "demo_green_rect": 0.2,
+        "demo_champagne": 1.0,
+        "add_026": 1.0
+      },
+      "missing_positions": 0,
+      "mean_p_at5": 0.7250000000000001
+    },
+    "R70": {
+      "per_query": {
+        "add_031": 1.0,
+        "add_043": 0.4,
+        "wine_0064": 1.0,
+        "wine_0099": 1.0,
+        "demo_white": 1.0,
+        "demo_green_rect": 0.6,
+        "demo_champagne": 1.0,
+        "add_026": 1.0
+      },
+      "missing_positions": 0,
+      "mean_p_at5": 0.875
+    },
+    "H55": {
+      "per_query": {
+        "add_031": 0.6,
+        "add_043": 0.4,
+        "wine_0064": 1.0,
+        "wine_0099": 0.6,
+        "demo_white": 0.8,
+        "demo_green_rect": 0.6,
+        "demo_champagne": 1.0,
+        "add_026": 1.0
+      },
+      "missing_positions": 0,
+      "mean_p_at5": 0.75
+    },
+    "C55": {
+      "per_query": {
+        "add_031": 0.6,
+        "add_043": 0.6,
+        "wine_0064": 1.0,
+        "wine_0099": 0.8,
+        "demo_white": 0.8,
+        "demo_green_rect": 0.4,
+        "demo_champagne": 1.0,
+        "add_026": 1.0
+      },
+      "missing_positions": 0,
+      "mean_p_at5": 0.775
+    },
+    "C70": {
+      "per_query": {
+        "add_031": 0.6,
+        "add_043": 0.8,
+        "wine_0064": 1.0,
+        "wine_0099": 1.0,
+        "demo_white": 0.8,
+        "demo_green_rect": 1.0,
+        "demo_champagne": 1.0,
+        "add_026": 1.0
+      },
+      "missing_positions": 0,
+      "mean_p_at5": 0.8999999999999999
+    },
+    "C80": {
+      "per_query": {
+        "add_031": 0.4,
+        "add_043": 1.0,
+        "wine_0064": 1.0,
+        "wine_0099": 1.0,
+        "demo_white": 0.8,
+        "demo_green_rect": 1.0,
+        "demo_champagne": 1.0,
+        "add_026": 1.0
+      },
+      "missing_positions": 0,
+      "mean_p_at5": 0.8999999999999999
+    }
+  },
+  "label_sources": {
+    "outputs/pwh_joint_v2_evaluation/protocol.json": "385d40bc94d483a09c2efd2c7be6d7752166a53f926041e6b264df5acb018500",
+    "pwh-joint-labels.json": "071563ec682f178e2be8bded3121a218c4ecae2a78795a08aa1ce2d778cd06b4",
+    "pwh-labels.json": "488e45c76a9df33b8eea7afcf27c88b7c130c1e2839bfeeccdfbf69ea7177077",
+    "outputs/pwh_shape_v1_evaluation/protocol.json": "95b4cab16e5cb49653843ef73ee9201b95ccdfe9d85ecd073072a0e2778c39d4",
+    "pwh-shape-labels.json": "d9df38396ff2845912512ea8086081a2e32a982fb761bd10467e1b25c19147fb"
+  },
+  "protocol_sha256": "df8129710b05dd112e49d84d93fdbb64266fd6a44edd8a12616ad3298bee16e7",
+  "new_labels_sha256": "98891df271817bfd35e3a1deb2406eeaef3ff30ed90108ea09ce488640fdedf5",
+  "split": "development",
+  "limitation": "Finite body-color/weight exploration using eight viewed development queries; incomplete labels until rating. No independent test."
+}

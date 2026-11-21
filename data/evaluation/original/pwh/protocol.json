@@ -1,0 +1,438 @@
+{
+  "index_id": "c9ea1fd7072b356062efa6afe8cd38de72f89c197074c9b4c64de143316d9036",
+  "rankings": {
+    "add_031": {
+      "C": [
+        "wine_0531",
+        "add_026",
+        "wine_0533",
+        "wine_0445",
+        "add_014"
+      ],
+      "PWH": [
+        "wine_0531",
+        "add_026",
+        "wine_0445",
+        "wine_0533",
+        "add_037"
+      ]
+    },
+    "add_043": {
+      "C": [
+        "wine_0167",
+        "wine_0442",
+        "wine_0258",
+        "wine_0282",
+        "add_028"
+      ],
+      "PWH": [
+        "wine_0282",
+        "wine_0167",
+        "wine_0357",
+        "wine_0055",
+        "wine_0442"
+      ]
+    },
+    "wine_0064": {
+      "C": [
+        "add_093",
+        "wine_0024",
+        "wine_0418",
+        "wine_0519",
+        "add_092"
+      ],
+      "PWH": [
+        "add_093",
+        "add_023",
+        "add_092",
+        "wine_0305",
+        "wine_0266"
+      ]
+    },
+    "wine_0099": {
+      "C": [
+        "add_021",
+        "wine_0250",
+        "add_015",
+        "wine_0302",
+        "wine_0385"
+      ],
+      "PWH": [
+        "wine_0338",
+        "wine_0262",
+        "add_039",
+        "add_015",
+        "wine_0385"
+      ]
+    }
+  },
+  "pairs": [
+    {
+      "pair_id": "pair_001",
+      "query": "add_031",
+      "candidate": "add_014",
+      "occurrences": [
+        {
+          "method": "C",
+          "rank": 5
+        }
+      ]
+    },
+    {
+      "pair_id": "pair_002",
+      "query": "add_031",
+      "candidate": "add_026",
+      "occurrences": [
+        {
+          "method": "C",
+          "rank": 2
+        },
+        {
+          "method": "PWH",
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "pair_id": "pair_003",
+      "query": "add_031",
+      "candidate": "add_037",
+      "occurrences": [
+        {
+          "method": "PWH",
+          "rank": 5
+        }
+      ]
+    },
+    {
+      "pair_id": "pair_004",
+      "query": "add_031",
+      "candidate": "wine_0445",
+      "occurrences": [
+        {
+          "method": "C",
+          "rank": 4
+        },
+        {
+          "method": "PWH",
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "pair_id": "pair_005",
+      "query": "add_031",
+      "candidate": "wine_0531",
+      "occurrences": [
+        {
+          "method": "C",
+          "rank": 1
+        },
+        {
+          "method": "PWH",
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "pair_id": "pair_006",
+      "query": "add_031",
+      "candidate": "wine_0533",
+      "occurrences": [
+        {
+          "method": "C",
+          "rank": 3
+        },
+        {
+          "method": "PWH",
+          "rank": 4
+        }
+      ]
+    },
+    {
+      "pair_id": "pair_007",
+      "query": "add_043",
+      "candidate": "add_028",
+      "occurrences": [
+        {
+          "method": "C",
+          "rank": 5
+        }
+      ]
+    },
+    {
+      "pair_id": "pair_008",
+      "query": "add_043",
+      "candidate": "wine_0055",
+      "occurrences": [
+        {
+          "method": "PWH",
+          "rank": 4
+        }
+      ]
+    },
+    {
+      "pair_id": "pair_009",
+      "query": "add_043",
+      "candidate": "wine_0167",
+      "occurrences": [
+        {
+          "method": "C",
+          "rank": 1
+        },
+        {
+          "method": "PWH",
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "pair_id": "pair_010",
+      "query": "add_043",
+      "candidate": "wine_0258",
+      "occurrences": [
+        {
+          "method": "C",
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "pair_id": "pair_011",
+      "query": "add_043",
+      "candidate": "wine_0282",
+      "occurrences": [
+        {
+          "method": "C",
+          "rank": 4
+        },
+        {
+          "method": "PWH",
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "pair_id": "pair_012",
+      "query": "add_043",
+      "candidate": "wine_0357",
+      "occurrences": [
+        {
+          "method": "PWH",
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "pair_id": "pair_013",
+      "query": "add_043",
+      "candidate": "wine_0442",
+      "occurrences": [
+        {
+          "method": "C",
+          "rank": 2
+        },
+        {
+          "method": "PWH",
+          "rank": 5
+        }
+      ]
+    },
+    {
+      "pair_id": "pair_014",
+      "query": "wine_0064",
+      "candidate": "add_023",
+      "occurrences": [
+        {
+          "method": "PWH",
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "pair_id": "pair_015",
+      "query": "wine_0064",
+      "candidate": "add_092",
+      "occurrences": [
+        {
+          "method": "C",
+          "rank": 5
+        },
+        {
+          "method": "PWH",
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "pair_id": "pair_016",
+      "query": "wine_0064",
+      "candidate": "add_093",
+      "occurrences": [
+        {
+          "method": "C",
+          "rank": 1
+        },
+        {
+          "method": "PWH",
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "pair_id": "pair_017",
+      "query": "wine_0064",
+      "candidate": "wine_0024",
+      "occurrences": [
+        {
+          "method": "C",
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "pair_id": "pair_018",
+      "query": "wine_0064",
+      "candidate": "wine_0266",
+      "occurrences": [
+        {
+          "method": "PWH",
+          "rank": 5
+        }
+      ]
+    },
+    {
+      "pair_id": "pair_019",
+      "query": "wine_0064",
+      "candidate": "wine_0305",
+      "occurrences": [
+        {
+          "method": "PWH",
+          "rank": 4
+        }
+      ]
+    },
+    {
+      "pair_id": "pair_020",
+      "query": "wine_0064",
+      "candidate": "wine_0418",
+      "occurrences": [
+        {
+          "method": "C",
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "pair_id": "pair_021",
+      "query": "wine_0064",
+      "candidate": "wine_0519",
+      "occurrences": [
+        {
+          "method": "C",
+          "rank": 4
+        }
+      ]
+    },
+    {
+      "pair_id": "pair_022",
+      "query": "wine_0099",
+      "candidate": "add_015",
+      "occurrences": [
+        {
+          "method": "C",
+          "rank": 3
+        },
+        {
+          "method": "PWH",
+          "rank": 4
+        }
+      ]
+    },
+    {
+      "pair_id": "pair_023",
+      "query": "wine_0099",
+      "candidate": "add_021",
+      "occurrences": [
+        {
+          "method": "C",
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "pair_id": "pair_024",
+      "query": "wine_0099",
+      "candidate": "add_039",
+      "occurrences": [
+        {
+          "method": "PWH",
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "pair_id": "pair_025",
+      "query": "wine_0099",
+      "candidate": "wine_0250",
+      "occurrences": [
+        {
+          "method": "C",
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "pair_id": "pair_026",
+      "query": "wine_0099",
+      "candidate": "wine_0262",
+      "occurrences": [
+        {
+          "method": "PWH",
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "pair_id": "pair_027",
+      "query": "wine_0099",
+      "candidate": "wine_0302",
+      "occurrences": [
+        {
+          "method": "C",
+          "rank": 4
+        }
+      ]
+    },
+    {
+      "pair_id": "pair_028",
+      "query": "wine_0099",
+      "candidate": "wine_0338",
+      "occurrences": [
+        {
+          "method": "PWH",
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "pair_id": "pair_029",
+      "query": "wine_0099",
+      "candidate": "wine_0385",
+      "occurrences": [
+        {
+          "method": "C",
+          "rank": 5
+        },
+        {
+          "method": "PWH",
+          "rank": 5
+        }
+      ]
+    }
+  ],
+  "split": "development",
+  "rule": "relevant iff color>=0.5 AND shape>=0.5; P@5 averaged equally over queries",
+  "limitation": "New rankings require human labels; development queries are not independent test",
+  "evaluation_id": "5d66591482b3356f0b23b4cfc46495ea977660d8f7e61e9a565b34002a38fb19"
+}
