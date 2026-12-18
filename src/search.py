@@ -132,7 +132,7 @@ def render_top5(folder, rgb, top5, repository):
     pictures = [('QUERY', Image.fromarray(rgb))]
     for rank, item in enumerate(top5, 1):
         with Image.open(repository.asset(item['image_id'])) as opened:
-            pictures.append((f"{rank}. {item['image_id']}\nD={item['distance']:.6f}", opened.convert('RGB')))
+            pictures.append((f"{rank}. {item['image_id']}\nS={1.0 / (1.0 + item['distance']):.4f}  D={item['distance']:.4f}", opened.convert('RGB')))
     for index, (label, picture) in enumerate(pictures):
         thumb = ImageOps.contain(picture, (190, 385))
         canvas.paste(thumb, (index * 200 + (200 - thumb.width) // 2, 60))
@@ -251,7 +251,10 @@ class SearchEngine:
         for distance_value, key, index in actual:
             if not np.isclose(parts[index].sum(), distance_value, atol=1e-12, rtol=0):
                 raise AssertionError('Descriptor contributions do not sum to D')
-            top5.append(dict(image_id=key, distance=distance_value, contributions=dict(zip(features.KEYS,
+            # Độ tương đồng S = 1 / (1 + D): D càng nhỏ thì S càng gần 1.
+            # Top-5 xếp D tăng dần, tức là S giảm dần như đề yêu cầu.
+            top5.append(dict(image_id=key, distance=distance_value, similarity=1.0 / (1.0 + distance_value),
+                contributions=dict(zip(features.KEYS,
                 parts[index].tolist()))))
         return dict(top5=top5, excluded=excluded, distance_calls=calls, search_seconds=seconds,
             brute_force_verified=True, candidate_stage=copy.deepcopy(tree.last) if cascade else None)

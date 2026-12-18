@@ -59,7 +59,7 @@ class App:
         self.method_box.pack(side='left', padx=5)
         self.button = ttk.Button(bar, text='3. Tìm Top-5', command=self.start)
         self.button.pack(side='left', padx=5)
-        self.status = tk.StringVar(value='Chọn ảnh; mask phải cùng kích thước ảnh sau EXIF. D nhỏ hơn là gần hơn; không phải phần trăm.')
+        self.status = tk.StringVar(value='Chọn ảnh; mask phải cùng kích thước ảnh sau EXIF. Kết quả xếp theo độ tương đồng S = 1/(1+D) giảm dần (D là khoảng cách C70).')
         ttk.Label(root, textvariable=self.status, wraplength=1150).pack(fill='x', padx=12)
         tabs = ttk.Notebook(root)
         tabs.pack(fill='both', expand=True, padx=12, pady=10)
