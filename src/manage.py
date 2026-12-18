@@ -160,7 +160,7 @@ def package(output):
                 continue
             if path.is_file() and '__pycache__' not in path.parts and (path.suffix != '.pyc'):
                 files.append(path)
-    files.extend((ROOT / name for name in ('README.md', 'requirements.txt', 'CHAY_DEMO.cmd', '.gitignore')))
+    files.extend((ROOT / name for name in ('README.md', 'requirements.txt', 'requirements-birefnet.txt', 'CHAY_DEMO.cmd', '.gitignore')))
     out.parent.mkdir(parents=True, exist_ok=True)
     try:
         with zipfile.ZipFile(out, 'x', compression=zipfile.ZIP_DEFLATED, compresslevel=5) as archive:

@@ -1,0 +1,5 @@
+# Tùy chọn: chỉ cần khi muốn tạo mask bằng mô hình BiRefNet (--segmentation birefnet).
+# Luồng mặc định dùng bộ tách nền nhóm tự viết, không cần các gói này.
+-r requirements.txt
+rembg[cpu]==2.0.85
+onnxruntime==1.31.0

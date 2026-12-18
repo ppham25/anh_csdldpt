@@ -72,7 +72,7 @@ Trong giao diện, chọn ảnh rồi tìm Top-5. Mask là tùy chọn. Nếu b�
 
 ### Tải model BiRefNet (tùy chọn)
 
-Model ONNX có dung lượng khoảng 928 MB nên không được đưa lên GitHub cùng mã nguồn. Chỉ cần tải model nếu muốn ứng dụng tự phân đoạn ảnh truy vấn khi bạn không chọn mask. Từ thư mục gốc dự án, chạy PowerShell:
+Cần cài thêm gói tùy chọn: `.\.venv\Scripts\python.exe -m pip install -r requirements-birefnet.txt`. Model ONNX có dung lượng khoảng 928 MB nên không được đưa lên GitHub cùng mã nguồn. Chỉ cần tải model nếu muốn ứng dụng tự phân đoạn ảnh truy vấn khi bạn không chọn mask. Từ thư mục gốc dự án, chạy PowerShell:
 
 ```powershell
 Invoke-WebRequest `
