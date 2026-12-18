@@ -31,6 +31,9 @@ class FakeCollection:
     def count_documents(self, query):
         return sum((all((d.get(k) == v for k, v in query.items())) for d in self.documents.values()))
 
+    def find(self, query):
+        return [copy.deepcopy(d) for d in self.documents.values() if all((d.get(k) == v for k, v in query.items()))]
+
     def insert_one(self, document):
         if document['_id'] in self.documents:
             raise ValueError('duplicate ID')
@@ -61,6 +64,22 @@ class DatabaseTests(unittest.TestCase):
                 self.assertEqual(len(db.pwh_body_features.documents), 500)
                 self.assertEqual(identity(db.pwh_body_indexes.documents[repository.sid]['snapshot']),
                     repository.sid)
+        finally:
+            repository.close()
+
+    def test_search_reads_features_from_per_image_documents(self):
+        db = self.make_database()
+        repository = Repository()
+        try:
+            with patch.object(Repository, 'db', new_callable=unittest.mock.PropertyMock, return_value=db):
+                repository.initialize_database()
+                key = repository.sid + ':' + repository.snapshot['ids'][0]
+                db.pwh_body_features.documents[key]['record']['features']['glcm'][0] = 123.0
+                loaded = Repository(mongodb=True)
+                self.assertEqual(loaded.snapshot['records'][0]['features']['glcm'][0], 123.0)
+                del db.pwh_body_features.documents[key]
+                with self.assertRaisesRegex(ValueError, 'feature documents differ'):
+                    Repository(mongodb=True)
         finally:
             repository.close()
 
