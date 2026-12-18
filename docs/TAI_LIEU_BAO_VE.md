@@ -105,3 +105,55 @@ Liên kết: `images._id` = `pwh_body_features.image_id`. Collection `pwh_body_f
 - **"VP-tree là gì, sao không dùng cây k-d?"** VP-tree giống cây k-d ở chỗ mỗi nút chia đôi dữ liệu, nhưng chia theo khoảng cách tới một điểm mốc chứ không theo trục. Vector có 727 chiều và khoảng cách trộn L1 với L2, nên không chia theo trục được. Với 500 ảnh thì quét toàn bộ vẫn nhanh hơn (báo cáo 4c.6 đã ghi). Cây được giữ để thể hiện cấu trúc chỉ mục và sẽ có lợi khi kho lớn hơn.
 - **"Bộ dữ liệu có nền rối, có tay cầm?"** Thừa nhận giới hạn. Đặc trưng chỉ tính trên vùng mask, nên nền không đi vào vector. Hướng cải thiện là chụp lại với nền trơn và tỉ lệ khung đồng đều.
 - **"Trọng số 0,7/0,25/0,05 ở đâu ra?"** Chọn qua đối chứng trên 8 truy vấn phát triển (báo cáo 4c.5). Đây là giới hạn: tập đánh giá còn nhỏ.
+
+## 7. Ôn vấn đáp theo 3 người hỏi
+
+Theo kinh nghiệm của các nhóm đã bảo vệ: có 3 người hỏi, mỗi người phụ trách một mảng, thứ tự ngẫu nhiên. Mỗi sinh viên bị hỏi khoảng 5 câu, trả lời hết 5 câu được khoảng 8 điểm, và rất nhiều người vướng ngay câu đầu. Câu đầu thường là câu cơ bản, nên ai trong nhóm cũng phải trả lời trôi chảy mục 7.1 đến 7.3.
+
+### 7.1. Người hỏi về dataset (thường dễ nhất)
+
+| Câu hỏi | Trả lời ngắn |
+|---|---|
+| Bộ dữ liệu có bao nhiêu ảnh, định dạng, kích thước? | 500 ảnh JPEG, hệ màu RGB, 300 × 400 (rộng × cao), tỉ lệ khung 3/4. Không có hai file trùng nội dung (500 mã SHA-256 khác nhau). |
+| Ảnh lấy ở đâu? | Nhóm tự chụp và sưu tầm. Mỗi ảnh chọn một chai chính, chụp ngang tầm thân chai, chính diện, thấy nắp, cổ, thân, đáy. |
+| Chuẩn hóa ảnh thế nào? | Xoay theo EXIF, chuyển RGB, co đồng tỉ lệ (không kéo méo) và đặt giữa khung trắng 300 × 400. Code: `image_processing.canvas_transform`, `apply_canvas`. |
+| Các chai giống nhau ở đâu? | Cùng cấu trúc nắp, cổ, vai, thân, đáy; trục chai gần thẳng đứng; có nhãn trên thân. |
+| Khác nhau ở đâu? | Dáng (thon hay bè: ví dụ w/h của wine_0567 ≈ 0,25, của wine_0563 ≈ 0,59), màu thân/nắp/nhãn, vị trí nhãn theo chiều cao, kết cấu (chữ, hoa văn). |
+| Chai chiếm khung có đều không? | Chưa đều hoàn toàn: chiều cao hộp bao chai / 400 có trung vị 85,25%, nhỏ nhất 50,75%, 50% ảnh nằm trong khoảng 83,25–86,50%. |
+| Sao có ảnh có tay, có nền rối? | Thừa nhận giới hạn (báo cáo Câu 1 mục 1.4 đã ghi). Đặc trưng chỉ tính trên mask chai nên nền không vào vector. Hướng cải thiện là chụp lại nền trơn. |
+| Tên file sao có add_, wine_, "(1)"? | Hai đợt thu thập; tên file được giữ làm mã ảnh để đối chiếu ảnh, mask và đặc trưng. "(1)" là một phần của mã. |
+| Mask là gì, lấy đâu ra? | Ảnh nhị phân 0/255 cùng cỡ ảnh, 255 là pixel chai. Mask kho tạo bằng mô hình tách nền có sẵn, nhóm rà bằng mắt và lấp lỗ bằng code của nhóm (24 mask được sửa). |
+
+### 7.2. Người hỏi về CSDL
+
+| Câu hỏi | Trả lời ngắn |
+|---|---|
+| Dùng hệ quản trị gì, vì sao? | MongoDB. Mỗi ảnh có 6 vector độ dài khác nhau (727 số), lưu tự nhiên thành mảng trong một document. Nếu dùng bảng SQL thì phải có 727 cột hoặc tách nhiều bảng. MongoDB cũng lưu được bytes ảnh (BSON Binary). |
+| Có những collection nào? | `images` (ảnh gốc), `pwh_body_features` (6 vector của từng ảnh), `pwh_body_indexes` (tham số chuẩn hóa, cây VP-tree). Xem mục 4. |
+| Ảnh và đặc trưng liên kết thế nào? | Bằng mã ảnh: `images._id` = `pwh_body_features.image_id`. Mỗi document đặc trưng còn có `snapshot_id` cho biết thuộc phiên bản nào. |
+| Một document đặc trưng gồm gì? | `_id`, `snapshot_id`, `image_id`, `record` (mã băm ảnh, mã băm mask, `features` gồm 6 mảng: global_color 128, regions 384, shape 9, glcm 4, joint 192, body_conditional 10), `config`. |
+| Có đánh chỉ mục không? | Có hai loại. MongoDB có chỉ mục duy nhất (snapshot_id, image_id) để tra đặc trưng theo mã ảnh. Còn để tìm ảnh gần nhất theo nội dung thì nhóm tự cài VP-tree, vì MongoDB không hỗ trợ tìm láng giềng với khoảng cách tự định nghĩa. |
+| Khi truy vấn, CSDL được dùng thế nào? | Đọc 500 document từ `pwh_body_features` lấy vector, đọc scaler và cây từ `pwh_body_indexes`, rồi trích đặc trưng ảnh mới, tính D tới các ảnh và lấy 5 ảnh nhỏ nhất. Code: `database.Repository`. |
+| Thêm một ảnh mới vào kho thì sao? | Trích 6 vector, fit lại tham số chuẩn hóa trên kho mới và dựng lại cây, rồi ghi thành một phiên bản (snapshot) mới (`CHAY_DEMO.cmd build`, `init-db`). Phiên bản cũ vẫn giữ nguyên. |
+| Snapshot là gì? | Một phiên bản dữ liệu chạy: vector, tham số chuẩn hóa, cây. Mã snapshot là SHA-256 của nội dung, nên biết chắc đang dùng đúng dữ liệu nào. |
+| Liên hệ bài giảng? | Đây là siêu dữ liệu dựa trên nội dung (bài 6): đặc trưng ảnh lưu cùng ảnh. Mô hình document gần với mô hình hướng đối tượng (bài 5): mỗi ảnh là một đối tượng có tập thuộc tính. |
+
+### 7.3. Người hỏi về code (khó nhất, phải mở code ra chỉ)
+
+Chuẩn bị mở sẵn `src/tu_cai_dat.py`, `src/features.py`, `src/search.py`.
+
+| Câu hỏi | Chỉ vào đâu và nói gì |
+|---|---|
+| Code đổi RGB sang HSV ở đâu? | `tu_cai_dat.rgb_sang_hsv`: V = max, S = 255·(max−min)/max, H theo kênh lớn nhất rồi chia 2 để vào [0,180). |
+| Histogram tính thế nào? | `tu_cai_dat.chi_so_o_mau`: bH = ⌊H·8/180⌋, bS = ⌊S·4/256⌋, bV = ⌊V·4/256⌋, j = (bH·4+bS)·4+bV. `histogram_hsv` đếm, `region_histogram` chia cho N. |
+| Ba dải chia thế nào? | `compute_color_shape_features`: mốc [y₀, y₀+⌊h/3⌋, y₀+⌊2h/3⌋, y₀+h] theo hộp bao chai. |
+| Moment Hu tính thế nào? | `tu_cai_dat.moment_hu`: m_pq → trọng tâm → μ_pq → η_pq = μ_pq/m00^(1+(p+q)/2) → 7 công thức. Sau đó lấy log có dấu trong `features`. |
+| GLCM tính thế nào? | `glcm_direction`: đếm cặp mức xám kề nhau trong mask cho từng hướng, đối xứng hóa, chia tổng. `compute_glcm`: 4 chỉ số, lấy trung bình 4 hướng. |
+| PWH là gì? | `pwh_joint_rgb`: 64 màu đại diện; mỗi pixel chia phiếu cho cả 64 màu, tỉ lệ nghịch với khoảng cách (slide 14). |
+| Khoảng cách tính ở đâu? | `tu_cai_dat.khoang_cach_l1/l2`; tổng hợp D trong `search.distance`; tách đóng góp từng bộ trong `features.contributions`. |
+| Sao phải chuẩn hóa? | Các bộ có đơn vị và độ lớn khác nhau. Shape và GLCM dùng z-score; mọi bộ chia cho trung vị khoảng cách trong kho (`features.fit`) để cùng thang trước khi nhân trọng số. |
+| VP-tree chạy thế nào? | `VPTree._build`: chọn điểm mốc, chia theo trung vị khoảng cách. `VPTree.query`: đi nhánh gần trước, chỉ sang nhánh kia nếu bất đẳng thức tam giác cho phép. Sau đó `brute` quét toàn bộ để đối chiếu. |
+| Chạy chương trình thế nào? | `CHAY_DEMO.cmd init-db` → `CHAY_DEMO.cmd` mở giao diện → chọn ảnh → (mask tùy chọn) → Tìm Top-5. Luồng hàm xem mục 5. |
+| Có dùng thư viện không? | Xem mục 1 và câu đầu của mục 6. Có thể mở `tools/so_sanh_tu_cai_dat.py` để chứng minh kết quả tự viết trùng OpenCV. |
+
+**Mẹo:** phân công mỗi người nắm chắc một file, nhưng ai cũng phải nói được luồng ở mục 5 và công thức D ở mục 3, vì câu đầu thường hỏi những phần đó.
