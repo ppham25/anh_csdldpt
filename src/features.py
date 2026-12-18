@@ -1,7 +1,14 @@
-"""Six C70 descriptors and corpus-only normalization.
+"""Trích 6 bộ đặc trưng và chuẩn hóa (phương án C70).
 
-HSV128 + HSV384 + Shape9 + GLCM4 are retained. Joint RGB192 and
-conditional body color10 supplement them; raw vectors have 727 dimensions.
+Bộ đặc trưng (đúng như báo cáo):
+  HSV128 (global_color)  histogram HSV toàn vùng chai      L1, trọng số 0,10
+  HSV384 (regions)       histogram HSV theo 3 dải           L1, trọng số 0,10
+  Shape9 (shape)         rộng/cao, extent, 7 Hu-log         L2, trọng số 0,25
+  GLCM4  (glcm)          contrast, homogeneity, energy, corr L2, trọng số 0,05
+  PWH192 (joint)         histogram RGB có trọng số, 3 dải   L1, trọng số 0,20
+  C10    (body_conditional) màu thân chai                   L1, trọng số 0,30
+Tổng 727 số. Mọi phép tính cơ bản (HSV, histogram, moment, khoảng cách)
+nằm trong tu_cai_dat.py, không dùng OpenCV.
 """
 import numpy as np
 from image_processing import validate
@@ -13,7 +20,10 @@ WEIGHTS = (0.1, 0.1, 0.25, 0.05, 0.2, 0.3)
 CONFIG = {'channels': [0, 1, 2], 'hist_size': [8, 4, 4], 'ranges': [0, 180, 0, 256, 0, 256]}
 
 def region_histogram(hsv, region_mask, region_name, start, end):
-    """Histogram HSV kết hợp, chuẩn hóa theo số pixel foreground của từng vùng."""
+    """[HSV128 / HSV384] Histogram HSV 8 x 4 x 4 = 128 ô của một vùng (bài 11, slide 8).
+    Vào: ảnh HSV (400x300x3), mask vùng. Ra: dict có 'vector' 128 số, tổng = 1.
+    c_j = số pixel thuộc ô j, p_j = c_j / N (N = số pixel chai trong vùng).
+    """
     n_pixels = int(np.count_nonzero(region_mask))
     if n_pixels == 0:
         raise ValueError(f'Vùng {region_name} [{start}, {end}) không có pixel vật thể')
@@ -44,7 +54,9 @@ GLCM_CONFIG = {'gray_levels': 16, 'offsets': [[1, 0], [1, 1], [0, 1], [-1, 1]], 
     'pair_policy': 'both pixels inside mask; no wrap; reject direction without pairs'}
 
 def glcm_direction(quantized, foreground, dx, dy):
-    """Symmetric, normalized GLCM for one offset without edge wrapping."""
+    """[GLCM4] Ma trận đồng xuất hiện 16x16 cho một độ lệch (dx, dy).
+    Chỉ đếm cặp mà cả hai pixel thuộc mask; đối xứng hóa P = (C + C^T) / (2n).
+    """
     height, width = quantized.shape
     if abs(dx) >= width or abs(dy) >= height:
         raise ValueError(f'GLCM offset ({dx}, {dy}) has no valid masked pixel pairs')
@@ -63,6 +75,10 @@ def glcm_direction(quantized, foreground, dx, dy):
     return (symmetric.astype(np.float64) / float(2 * pair_count), pair_count)
 
 def compute_glcm(rgb, mask):
+    """[GLCM4] Đặc trưng kết cấu: xám 16 mức, 4 hướng (1,0) (1,1) (0,1) (-1,1).
+    Mỗi hướng tính contrast, homogeneity, energy, correlation rồi lấy trung bình.
+    Ra: vector 4 số [contrast, homogeneity, energy, correlation].
+    """
     if rgb.dtype != np.uint8 or rgb.ndim != 3 or rgb.shape[2] != 3 or (mask.dtype != np.uint8) or (mask.shape != rgb.shape[:2]) or (not np.isin(mask,
         [0, 255]).all()):
         raise ValueError('GLCM requires RGB uint8 and matching binary 0/255 mask')
@@ -93,7 +109,11 @@ def compute_glcm(rgb, mask):
     return {'vector': vector.tolist(), 'vector_length': 4, 'pair_counts': pair_counts, 'config': GLCM_CONFIG}
 
 def compute_color_shape_features(rgb, mask):
-    """Pure existing color/shape arithmetic, independent of optional GLCM."""
+    """[HSV128, HSV384, Shape9] Tính 3 bộ đặc trưng từ ảnh và mask.
+    - HSV128: histogram toàn vùng chai.
+    - HSV384: chia hộp bao thành 3 dải trên/giữa/dưới, mỗi dải 128 ô (ý chia vùng, slide 15).
+    - Shape9: [rộng/cao, extent = N/(w*h), 7 moment Hu sau log có dấu] (slide 19, 25).
+    """
     height, width = mask.shape
     n = int(np.count_nonzero(mask))
     ys, xs = np.nonzero(mask)
@@ -134,7 +154,11 @@ def compute_color_shape_features(rgb, mask):
 JOINT_CONFIG = {'bins_per_channel': 4, 'epsilon': 0.00392156862745098}
 
 def pwh_joint_rgb(rgb, mask, chunk_size=1024):
-    """Soft votes to RGB triples. All 64 centers receive votes; no corpus fitting."""
+    """[PWH192] Histogram có trọng số theo slide 14 bài 11.
+    64 màu đại diện = lưới 4x4x4 tâm RGB. Mỗi pixel bỏ phiếu cho cả 64 màu với
+    trọng số tỉ lệ nghịch khoảng cách u_i = 1 / (||p - c_i|| / sqrt(3) + 1/255),
+    chuẩn hóa tổng phiếu = 1. Làm cho 3 dải -> 3 x 64 = 192 số.
+    """
     if rgb.dtype != np.uint8 or rgb.ndim != 3 or rgb.shape[2] != 3 or (mask.shape != rgb.shape[:2]) or (not np.isin(mask,
         [0, 255]).all()):
         raise ValueError('Joint PWH requires RGB uint8 and aligned binary mask')
@@ -168,6 +192,10 @@ def pwh_joint_rgb(rgb, mask, chunk_size=1024):
 BODY_CONFIG = {'conditional_hue_bins': 6, 'neutral_value_bins': 4, 'conditional_confidence_tau': 0.05}
 
 def conditional_profile(pixels):
+    """[C10] Màu thân chai: 6 ô Hue (pixel có màu) + 4 ô độ sáng V (pixel ít màu).
+    Phiếu có màu của pixel a = S/255 * V/255 chia vào hai ô Hue kề nhau (Hue là vòng tròn).
+    Ra: vector 10 số, tổng = 1.
+    """
     if pixels.dtype != np.uint8 or pixels.ndim != 2 or pixels.shape[1] != 3 or (not len(pixels)) or np.any(pixels[:,
         0] >= 180):
         raise ValueError('Expected nonempty uint8 OpenCV HSV pixel rows')
@@ -194,7 +222,10 @@ def conditional_profile(pixels):
     return result
 
 def extract(rgb, mask):
-    """Extract raw descriptors using only the selected foreground pixels."""
+    """Trích cả 6 bộ đặc trưng (727 số) cho một ảnh RGB 400x300 và mask 0/255.
+    Thứ tự: global_color(128), regions(384), shape(9), glcm(4), joint(192), body_conditional(10).
+    C10 chỉ lấy phần chai từ 25% chiều cao hộp bao trở xuống (bỏ cổ/nắp).
+    """
     validate(mask)
     if rgb.dtype != np.uint8 or rgb.shape != mask.shape + (3,):
         raise ValueError('Expected aligned RGB uint8 and binary mask')
@@ -222,6 +253,8 @@ def validate_raw(raw):
                 raise ValueError('Invalid histogram mass: ' + key)
 
 def transform(raw, scalers):
+    """Chuẩn hóa vector thô bằng tham số đã fit trên 500 ảnh kho: z = (F - mean) / std / s_b.
+    """
     validate_raw(raw)
     result = {}
     for key in KEYS:
@@ -236,7 +269,11 @@ def transform(raw, scalers):
     return result
 
 def fit(raw):
-    """Fit z-scores and strictly positive pair-distance medians on corpus only."""
+    """Fit tham số chuẩn hóa trên kho (chỉ dùng 500 ảnh kho):
+    - Shape9, GLCM4: z-score từng chiều (mean, std).
+    - Mọi bộ: s_b = trung vị khoảng cách dương giữa mọi cặp ảnh (L1 cho màu, L2 cho shape/GLCM),
+      để khoảng cách các bộ có cùng thang trước khi cộng trọng số.
+    """
     validate_raw(raw)
     scalers = {}
     for key in KEYS:
@@ -256,13 +293,17 @@ def fit(raw):
     return scalers
 
 def pack(blocks):
-    """Preserve the original arithmetic order, including floating-point ties."""
+    """Gộp 3 bộ màu theo dải (HSV384, PWH192, C10) thành một khối 'pwh' đã nhân trọng số,
+    để VP-tree chỉ cần 4 khối: hsv, pwh, shape, glcm (kết quả D giống hệt cộng 6 bộ).
+    """
     total = WEIGHTS[1] + WEIGHTS[4] + WEIGHTS[5]
     return dict(hsv=blocks['global_color'], pwh=np.concatenate([blocks['regions'] * (WEIGHTS[1] / total),
         blocks['joint'] * (WEIGHTS[4] / total), blocks['body_conditional'] * (WEIGHTS[5] / total)],
         axis=-1), shape=blocks['shape'], glcm=blocks['glcm'])
 
 def contributions(corpus, query):
+    """Đóng góp của từng bộ vào D: trọng số * khoảng cách (L1 hoặc L2). Tổng 6 cột = D.
+    """
     values = []
     for key, weight in zip(KEYS, WEIGHTS):
         d = tcd.khoang_cach_l2(corpus[key], query[key]) if key in ('shape', 'glcm') \

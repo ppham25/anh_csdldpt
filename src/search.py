@@ -1,4 +1,9 @@
-"""Exact C70 VP-tree retrieval and optional color-100 candidate reranking."""
+"""Tìm Top-5 ảnh giống nhất theo khoảng cách C70 bằng VP-tree (tự cài đặt).
+
+Mỗi truy vấn: trích đặc trưng -> chuẩn hóa -> tìm 5 láng giềng trên cây ->
+quét toàn bộ để đối chiếu -> xuất kết quả xếp theo D tăng dần (S giảm dần).
+C100-C70 (tùy chọn): lọc 100 ảnh gần nhất về màu rồi xếp lại bằng C70.
+"""
 import copy
 from collections import OrderedDict
 from pathlib import Path
@@ -13,14 +18,25 @@ BLOCKS = ('hsv', 'pwh', 'shape', 'glcm')
 WEIGHTS = (0.1, 0.6, 0.25, 0.05)
 
 def components(q, x):
-    """Khoảng cách từng khối: L1 cho histogram màu, L2 cho hình dạng và GLCM."""
+    """Khoảng cách từng khối: L1 cho histogram màu, L2 cho hình dạng và GLCM.
+    """
     return [float(tcd.khoang_cach_l1(q[k], x[k])) if k in ('hsv', 'pwh') else float(tcd.khoang_cach_l2(q[k], x[k])) for k in BLOCKS]
 
 def distance(q, x, weights=WEIGHTS):
+    """Khoảng cách tổng hợp C70: D = tổng (trọng số khối * khoảng cách khối). D nhỏ = giống hơn.
+    """
     return float(sum((w * d for w, d in zip(weights, components(q, x)))))
 
 class VPTree:
-    """Deterministic median partition; inclusive pruning retains ties and duplicates."""
+    """Cây điểm mốc (vantage-point tree) để tìm k láng giềng gần nhất.
+
+    Dựng cây: chọn một điểm mốc p, tính D từ p tới các điểm còn lại, lấy trung vị r.
+      Điểm có D < r vào nhánh trái (trong), còn lại vào nhánh phải (ngoài). Đệ quy.
+      Giống cây k-d (bài 7) ở chỗ mỗi nút chia đôi tập dữ liệu, nhưng chia theo
+      khoảng cách tới điểm mốc thay vì theo một trục tọa độ.
+    Tìm kiếm: đi xuống nhánh chứa truy vấn trước; chỉ duyệt nhánh còn lại khi
+      bất đẳng thức tam giác cho thấy nhánh đó có thể chứa điểm gần hơn kết quả thứ k.
+    """
 
     def __init__(self, blocks, ids, weights=WEIGHTS, root=None):
         self.blocks, self.ids = (blocks, ids)
