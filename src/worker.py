@@ -19,6 +19,7 @@ def request_arguments(command):
     parser.add_argument('--mask-choice', choices=['keep', 'fill'])
     parser.add_argument('--cascade', action='store_true')
     parser.add_argument('--mongodb', action='store_true')
+    parser.add_argument('--segmentation', choices=['tu_viet', 'birefnet'], default='birefnet')
     return vars(parser.parse_args(command))
 
 class Client:

@@ -1,4 +1,9 @@
-"""Exact C70 VP-tree retrieval and optional color-100 candidate reranking."""
+"""Tìm Top-5 ảnh giống nhất theo khoảng cách C70 bằng VP-tree (tự cài đặt).
+
+Mỗi truy vấn: trích đặc trưng -> chuẩn hóa -> tìm 5 láng giềng trên cây ->
+quét toàn bộ để đối chiếu -> xuất kết quả xếp theo D tăng dần (S giảm dần).
+C100-C70 (tùy chọn): lọc 100 ảnh gần nhất về màu rồi xếp lại bằng C70.
+"""
 import copy
 from collections import OrderedDict
 from pathlib import Path
@@ -7,18 +12,31 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageOps
 import features
 import image_processing as imaging
+import tu_cai_dat as tcd
 from database import Repository, read_json, write_json, identity, file_hash
 BLOCKS = ('hsv', 'pwh', 'shape', 'glcm')
 WEIGHTS = (0.1, 0.6, 0.25, 0.05)
 
 def components(q, x):
-    return [float(np.abs(q[k] - x[k]).sum()) if k in ('hsv', 'pwh') else float(np.linalg.norm(q[k] - x[k])) for k in BLOCKS]
+    """Khoảng cách từng khối: L1 cho histogram màu, L2 cho hình dạng và GLCM.
+    """
+    return [float(tcd.khoang_cach_l1(q[k], x[k])) if k in ('hsv', 'pwh') else float(tcd.khoang_cach_l2(q[k], x[k])) for k in BLOCKS]
 
 def distance(q, x, weights=WEIGHTS):
+    """Khoảng cách tổng hợp C70: D = tổng (trọng số khối * khoảng cách khối). D nhỏ = giống hơn.
+    """
     return float(sum((w * d for w, d in zip(weights, components(q, x)))))
 
 class VPTree:
-    """Deterministic median partition; inclusive pruning retains ties and duplicates."""
+    """Cây điểm mốc (vantage-point tree) để tìm k láng giềng gần nhất.
+
+    Dựng cây: chọn một điểm mốc p, tính D từ p tới các điểm còn lại, lấy trung vị r.
+      Điểm có D < r vào nhánh trái (trong), còn lại vào nhánh phải (ngoài). Đệ quy.
+      Giống cây k-d (bài 7) ở chỗ mỗi nút chia đôi tập dữ liệu, nhưng chia theo
+      khoảng cách tới điểm mốc thay vì theo một trục tọa độ.
+    Tìm kiếm: đi xuống nhánh chứa truy vấn trước; chỉ duyệt nhánh còn lại khi
+      bất đẳng thức tam giác cho thấy nhánh đó có thể chứa điểm gần hơn kết quả thứ k.
+    """
 
     def __init__(self, blocks, ids, weights=WEIGHTS, root=None):
         self.blocks, self.ids = (blocks, ids)
@@ -130,7 +148,7 @@ def render_top5(folder, rgb, top5, repository):
     pictures = [('QUERY', Image.fromarray(rgb))]
     for rank, item in enumerate(top5, 1):
         with Image.open(repository.asset(item['image_id'])) as opened:
-            pictures.append((f"{rank}. {item['image_id']}\nD={item['distance']:.6f}", opened.convert('RGB')))
+            pictures.append((f"{rank}. {item['image_id']}\nS={1.0 / (1.0 + item['distance']):.4f}  D={item['distance']:.4f}", opened.convert('RGB')))
     for index, (label, picture) in enumerate(pictures):
         thumb = ImageOps.contain(picture, (190, 385))
         canvas.paste(thumb, (index * 200 + (200 - thumb.width) // 2, 60))
@@ -249,17 +267,23 @@ class SearchEngine:
         for distance_value, key, index in actual:
             if not np.isclose(parts[index].sum(), distance_value, atol=1e-12, rtol=0):
                 raise AssertionError('Descriptor contributions do not sum to D')
-            top5.append(dict(image_id=key, distance=distance_value, contributions=dict(zip(features.KEYS,
+            # Độ tương đồng S = 1 / (1 + D): D càng nhỏ thì S càng gần 1.
+            # Top-5 xếp D tăng dần, tức là S giảm dần như đề yêu cầu.
+            top5.append(dict(image_id=key, distance=distance_value, similarity=1.0 / (1.0 + distance_value),
+                contributions=dict(zip(features.KEYS,
                 parts[index].tolist()))))
         return dict(top5=top5, excluded=excluded, distance_calls=calls, search_seconds=seconds,
             brute_force_verified=True, candidate_stage=copy.deepcopy(tree.last) if cascade else None)
 
-    def search(self, image=None, mask=None, output=None, prepared=None, mask_choice=None, cascade=False):
+    def search(self, image=None, mask=None, output=None, prepared=None, mask_choice=None, cascade=False,
+               segmentation='birefnet'):
         started = perf_counter()
         repository, _ = self.load()
         timings = dict(snapshot_load_seconds=perf_counter() - started)
         out = Path(output).resolve()
         method = 'C100-C70' if cascade else 'C70'
+        if segmentation not in ('tu_viet', 'birefnet'):
+            raise ValueError('segmentation must be tu_viet or birefnet')
         if prepared:
             if Path(prepared).resolve() != out:
                 raise ValueError('Prepared/output directories differ')
@@ -286,7 +310,11 @@ class SearchEngine:
                 raise ValueError('Use a new output directory for each query')
             rgb, raw_mask, provenance = imaging.read_query(image, mask)
             t = perf_counter()
-            if raw_mask is None:
+            if raw_mask is None and segmentation == 'tu_viet':
+                # Tách nền bằng thuật toán nhóm tự viết (màu nền + Otsu + liên thông)
+                raw_mask = imaging.tach_nen_tu_viet(rgb)
+                provenance['segmentation'] = dict(method='tu_viet_otsu')
+            elif raw_mask is None:
                 raw_mask = self.automatic_mask(rgb, timings)
                 provenance['segmentation'] = self.session[2]
             timings['mask_and_model_seconds'] = perf_counter() - t

@@ -7,6 +7,7 @@ from PIL import Image
 from database import ROOT, Repository, array_hash, file_hash, identity, read_json, write_json
 import features
 import image_processing as imaging
+import tu_cai_dat as tcd
 from search import BLOCKS, SearchEngine, VPTree
 
 def corpus_raw(repository, compare=True):
@@ -63,9 +64,8 @@ def verify(output, mongodb=False, full=False):
             actual, _ = tree.query(point, excluded=excluded)
             distances = np.zeros(len(tree.ids), dtype=np.float64)
             for block, weight in zip(BLOCKS, tree.weights):
-                delta = tree.blocks[block] - point[block]
-                distances += weight * (np.abs(delta).sum(1) if block in ('hsv', 'pwh') else np.linalg.norm(delta,
-                    axis=1))
+                distances += weight * (tcd.khoang_cach_l1(tree.blocks[block], point[block]) if block in ('hsv', 'pwh')
+                    else tcd.khoang_cach_l2(tree.blocks[block], point[block]))
             expected = sorted((i for i, key in enumerate(tree.ids) if key not in excluded),
                 key=lambda i: (distances[i], tree.ids[i]))[:5]
             if [v[2] for v in actual] != expected or not np.allclose([v[0] for v in actual],
@@ -156,7 +156,7 @@ def package(output):
         for path in (ROOT / folder).rglob('*'):
             if folder == 'docs' and (not (path.name in {'BAO_CAO_CAU_1_2_NHOM_11.docx',
                 'BAO_CAO_CAU_3_4_NHOM_11_NOP.docx', 'BAO_CAO_CAU_3_4_NHOM_11_NOP.pdf',
-                'HUONG_DAN_NOP_BAI.md', 'DE_BAI_CAU_3_4.md'} or 'tai_lieu_goc' in path.relative_to(ROOT / 'docs').parts)):
+                'HUONG_DAN_NOP_BAI.md', 'DE_BAI_CAU_3_4.md', 'TAI_LIEU_BAO_VE.md'} or 'tai_lieu_goc' in path.relative_to(ROOT / 'docs').parts)):
                 continue
             if path.is_file() and '__pycache__' not in path.parts and (path.suffix != '.pyc'):
                 files.append(path)

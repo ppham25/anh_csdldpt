@@ -63,7 +63,16 @@ class Repository:
                 stored = self.db.pwh_body_indexes.find_one({'_id': self.sid})
                 if stored is None or identity(stored['snapshot']) != self.sid:
                     raise ValueError('MongoDB runtime missing/different; run init-db explicitly')
-                self.snapshot = stored['snapshot']
+                snapshot = stored['snapshot']
+                # Vector đặc trưng dùng để tìm kiếm được đọc từ collection
+                # pwh_body_features: mỗi ảnh một document (image_id -> 6 vector).
+                # Document chỉ mục chỉ cung cấp scaler, vector đóng gói và cây.
+                rows = {f['image_id']: f['record'] for f in
+                    self.db.pwh_body_features.find({'snapshot_id': self.sid})}
+                if set(rows) != set(snapshot['ids']):
+                    raise ValueError('MongoDB feature documents differ from snapshot IDs')
+                snapshot['records'] = [rows[image_id] for image_id in snapshot['ids']]
+                self.snapshot = snapshot
             except Exception:
                 self.close()
                 raise
