@@ -259,12 +259,15 @@ class SearchEngine:
         return dict(top5=top5, excluded=excluded, distance_calls=calls, search_seconds=seconds,
             brute_force_verified=True, candidate_stage=copy.deepcopy(tree.last) if cascade else None)
 
-    def search(self, image=None, mask=None, output=None, prepared=None, mask_choice=None, cascade=False):
+    def search(self, image=None, mask=None, output=None, prepared=None, mask_choice=None, cascade=False,
+               segmentation='birefnet'):
         started = perf_counter()
         repository, _ = self.load()
         timings = dict(snapshot_load_seconds=perf_counter() - started)
         out = Path(output).resolve()
         method = 'C100-C70' if cascade else 'C70'
+        if segmentation not in ('tu_viet', 'birefnet'):
+            raise ValueError('segmentation must be tu_viet or birefnet')
         if prepared:
             if Path(prepared).resolve() != out:
                 raise ValueError('Prepared/output directories differ')
@@ -291,7 +294,11 @@ class SearchEngine:
                 raise ValueError('Use a new output directory for each query')
             rgb, raw_mask, provenance = imaging.read_query(image, mask)
             t = perf_counter()
-            if raw_mask is None:
+            if raw_mask is None and segmentation == 'tu_viet':
+                # Tách nền bằng thuật toán nhóm tự viết (màu nền + Otsu + liên thông)
+                raw_mask = imaging.tach_nen_tu_viet(rgb)
+                provenance['segmentation'] = dict(method='tu_viet_otsu')
+            elif raw_mask is None:
                 raw_mask = self.automatic_mask(rgb, timings)
                 provenance['segmentation'] = self.session[2]
             timings['mask_and_model_seconds'] = perf_counter() - t

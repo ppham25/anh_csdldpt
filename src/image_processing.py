@@ -157,3 +157,78 @@ def apply_policy(mask, policy, protected_holes=()):
             raise ValueError('Reviewed protected seed no longer belongs to an enclosed hole')
         filled[labels == labels[y, x]] = 0
     return filled
+
+# ---------------------------------------------------------------------------
+# Tách chai khỏi nền do nhóm tự cài đặt (dùng cho ảnh truy vấn nền tương đối trơn)
+# Ý tưởng theo bài 11: tách vật thể và nền dựa trên sự khác biệt màu.
+# ---------------------------------------------------------------------------
+def nguong_otsu(gia_tri, so_muc=256):
+    """Chọn ngưỡng t chia các giá trị (số nguyên 0..so_muc-1) thành 2 lớp
+    sao cho phương sai giữa hai lớp w0 * w1 * (mu0 - mu1)^2 lớn nhất."""
+    hist = np.zeros(so_muc, dtype=np.float64)
+    for g in gia_tri.ravel():
+        hist[g] += 1
+    tong = hist.sum()
+    muc = np.arange(so_muc, dtype=np.float64)
+    tong_gia_tri = float(np.sum(muc * hist))
+    w0 = 0.0
+    s0 = 0.0
+    tot_nhat, nguong = -1.0, 0
+    for t in range(so_muc - 1):
+        w0 += hist[t]
+        s0 += t * hist[t]
+        w1 = tong - w0
+        if w0 == 0 or w1 == 0:
+            continue
+        mu0 = s0 / w0
+        mu1 = (tong_gia_tri - s0) / w1
+        phuong_sai = w0 * w1 * (mu0 - mu1) ** 2
+        if phuong_sai > tot_nhat:
+            tot_nhat, nguong = phuong_sai, t
+    return nguong
+
+
+def gian_no(anh, r):
+    """Giãn nở (dilation): pixel = 1 nếu trong ô vuông (2r+1) quanh nó có pixel 1."""
+    cao, rong = anh.shape
+    dem = np.pad(anh, r)
+    kq = np.zeros_like(anh)
+    for dy in range(2 * r + 1):
+        for dx in range(2 * r + 1):
+            kq |= dem[dy:dy + cao, dx:dx + rong]
+    return kq
+
+
+def co_lai(anh, r):
+    """Co (erosion): pixel = 1 chỉ khi cả ô vuông (2r+1) quanh nó đều là 1."""
+    return 1 - gian_no(1 - anh, r)
+
+
+def tach_nen_tu_viet(rgb, vien=3, r_dong=4):
+    """Tạo mask nhị phân 0/255 cho chai từ ảnh RGB 400 x 300.
+
+    1. Màu nền = trung vị từng kênh R, G, B của các pixel sát viền ảnh.
+    2. Với mỗi pixel, tính khoảng cách Euclid tới màu nền.
+    3. Ngưỡng Otsu (tự viết) trên khoảng cách: xa nền hơn ngưỡng là vật thể.
+    4. Phép đóng (giãn nở rồi co lại) để nối các mảnh chai bị đứt.
+    5. Giữ thành phần liên thông lớn nhất (chai), bỏ các đốm nhỏ.
+    6. Lấp các lỗ kín bên trong (fill_enclosed).
+    """
+    anh = rgb.astype(np.float64)
+    vien_anh = np.concatenate([anh[:vien].reshape(-1, 3), anh[-vien:].reshape(-1, 3),
+        anh[:, :vien].reshape(-1, 3), anh[:, -vien:].reshape(-1, 3)])
+    mau_nen = np.array([tcd.trung_vi(vien_anh[:, k].tolist()) for k in range(3)])
+    khoang_cach = np.sqrt(np.sum((anh - mau_nen) ** 2, axis=2))
+    muc = np.minimum(255, (khoang_cach * 255 / 441.7).astype(np.int64))   # 441.7 = max khoảng cách RGB
+    t = nguong_otsu(muc)
+    vat_the = (muc > t).astype(np.uint8)
+    if not vat_the.any():
+        raise ValueError('Không tách được vật thể khỏi nền; hãy cung cấp mask')
+    vat_the = co_lai(gian_no(vat_the, r_dong), r_dong)
+    nhan = tcd.gan_nhan_lien_thong(vat_the)
+    dem = np.bincount(nhan.ravel())
+    dem[0] = 0
+    mask = np.where(nhan == int(np.argmax(dem)), 255, 0).astype(np.uint8)
+    if mask.all():
+        raise ValueError('Mask phủ kín ảnh; nền quá phức tạp, hãy cung cấp mask')
+    return fill_enclosed(mask)
