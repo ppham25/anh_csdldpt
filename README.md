@@ -7,6 +7,7 @@ Dự án quản trị 500 ảnh chai rượu và sáu bộ đặc trưng trong M
 - [Báo cáo Câu 3–4](docs/BAO_CAO_CAU_3_4_NHOM_11_NOP.docx), [bản PDF](docs/BAO_CAO_CAU_3_4_NHOM_11_NOP.pdf).
 - [Báo cáo Câu 1–2](docs/BAO_CAO_CAU_1_2_NHOM_11.docx).
 - [Đề Câu 3–4](docs/DE_BAI_CAU_3_4.md), [hướng dẫn nộp và demo](docs/HUONG_DAN_NOP_BAI.md).
+- [Tài liệu bảo vệ](docs/TAI_LIEU_BAO_VE.md): code nào, ở đâu, định nghĩa đặc trưng, code chạy thế nào.
 - Có thể tự tạo ZIP nộp bài bằng lệnh `CHAY_DEMO.cmd package --output dist/Nhom_11_CSDLDPT_NOP.zip`. Thư mục `dist/` bị loại khỏi Git; ZIP là file tạo cục bộ.
 
 ## Cấu trúc
@@ -15,7 +16,8 @@ Dự án quản trị 500 ảnh chai rượu và sáu bộ đặc trưng trong M
 src/
   app.py               Giao diện và lệnh chạy
   worker.py            Tiến trình nền dùng lại trong một phiên
-  image_processing.py  Chuẩn hóa ảnh, BiRefNet, mask và lỗ kín
+  tu_cai_dat.py        Thuật toán nhóm tự viết: RGB→HSV, histogram, moment Hu, hộp bao, loang BFS, L1/L2
+  image_processing.py  Chuẩn hóa ảnh, tách nền tự viết (mặc định) hoặc BiRefNet, mask và lỗ kín
   features.py          Sáu bộ đặc trưng, scaler và đóng góp khoảng cách
   search.py            C70, VP-tree, đối chứng C100-C70 và xuất Top-5
   database.py          Manifest, checksum và khởi tạo/kiểm tra MongoDB
@@ -36,6 +38,7 @@ docs/                  Báo cáo và tài liệu gốc
 tests/                 Kiểm thử và kết quả tham chiếu
 tools/
   verify_submission.py Thu lại minh chứng và đo thời gian trên máy chạy
+  so_sanh_tu_cai_dat.py So hàm tự viết với OpenCV trên 500 ảnh (chỉ để kiểm chứng)
 CHAY_DEMO.cmd          Điểm chạy Windows
 requirements.txt       Các phiên bản thư viện đã dùng
 ```
@@ -65,7 +68,7 @@ Khởi động MongoDB, hoặc container MongoDB có cổng `27017` được án
 
 Trên máy phát triển, `CHAY_DEMO.cmd` ưu tiên `.venv-rembg`; trên máy khác dùng `.venv`. Không sao chép môi trường ảo từ máy cũ.
 
-Trong giao diện, chọn ảnh rồi tìm Top-5. Mask là tùy chọn. Nếu bỏ trống mask, ứng dụng dùng `data/models/birefnet-general.onnx` trên CPU; ảnh mới có thể mất hàng chục giây hoặc lâu hơn tùy máy. Model không được lưu trong Git và ứng dụng không tự tải model. Muốn tự tạo mask, tải model theo mục bên dưới. Nếu không có model, vẫn có thể tìm kiếm khi cung cấp mask PNG hợp lệ.
+Trong giao diện, chọn ảnh rồi tìm Top-5. Mask là tùy chọn. Nếu bỏ trống mask, mặc định ứng dụng tự tách nền bằng thuật toán nhóm tự viết (màu nền viền ảnh, ngưỡng Otsu, phép đóng, vùng liên thông lớn nhất), hợp với ảnh nền trơn. Chọn "Tách nền: BiRefNet" (hoặc `--segmentation birefnet`) để dùng `data/models/birefnet-general.onnx` trên CPU; ảnh mới có thể mất hàng chục giây hoặc lâu hơn tùy máy. Model không được lưu trong Git và ứng dụng không tự tải model. Muốn tự tạo mask, tải model theo mục bên dưới. Nếu không có model, vẫn có thể tìm kiếm khi cung cấp mask PNG hợp lệ.
 
 ### Tải model BiRefNet (tùy chọn)
 

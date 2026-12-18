@@ -156,7 +156,7 @@ def package(output):
         for path in (ROOT / folder).rglob('*'):
             if folder == 'docs' and (not (path.name in {'BAO_CAO_CAU_1_2_NHOM_11.docx',
                 'BAO_CAO_CAU_3_4_NHOM_11_NOP.docx', 'BAO_CAO_CAU_3_4_NHOM_11_NOP.pdf',
-                'HUONG_DAN_NOP_BAI.md', 'DE_BAI_CAU_3_4.md'} or 'tai_lieu_goc' in path.relative_to(ROOT / 'docs').parts)):
+                'HUONG_DAN_NOP_BAI.md', 'DE_BAI_CAU_3_4.md', 'TAI_LIEU_BAO_VE.md'} or 'tai_lieu_goc' in path.relative_to(ROOT / 'docs').parts)):
                 continue
             if path.is_file() and '__pycache__' not in path.parts and (path.suffix != '.pyc'):
                 files.append(path)
