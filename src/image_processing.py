@@ -3,9 +3,9 @@ import hashlib
 import os
 from pathlib import Path
 from importlib.metadata import version
-import cv2
 import numpy as np
 from PIL import Image, ImageOps
+import tu_cai_dat as tcd
 ROOT = Path(__file__).resolve().parents[1]
 
 def array_hash(array):
@@ -109,7 +109,7 @@ def canvas_transform(size, preserve_standard=False):
     return {'input_size': [w, h], 'output_size': [300, 400], 'resized_size': [new_w, new_h],
         'offset_xy': [(300 - new_w) // 2, (400 - new_h) // 2], 'scale': scale, 'identity': identity,
         'content_fraction': 0.88, 'rounding': 'max(1, int(dimension * scale))', 'placement': 'center, floor offset',
-        'rgb_interpolation': 'none' if identity else 'cv2.INTER_AREA', 'mask_interpolation': 'none' if identity else 'cv2.INTER_NEAREST',
+        'rgb_interpolation': 'none' if identity else 'PIL.BOX', 'mask_interpolation': 'none' if identity else 'PIL.NEAREST',
         'rgb_background': [255, 255, 255], 'mask_background': 0}
 
 def apply_canvas(array, transform, mask=False):
@@ -119,7 +119,8 @@ def apply_canvas(array, transform, mask=False):
         return array.copy()
     w, h = transform['resized_size']
     x, y = transform['offset_xy']
-    resized = cv2.resize(array, (w, h), interpolation=cv2.INTER_NEAREST if mask else cv2.INTER_AREA)
+    # Co ảnh (bước tiền xử lý): mask dùng láng giềng gần nhất để giữ 0/255
+    resized = np.array(Image.fromarray(array).resize((w, h), Image.NEAREST if mask else Image.BOX))
     canvas = np.full((400, 300) if mask else (400, 300, 3), 0 if mask else 255, dtype=np.uint8)
     canvas[y:y + h, x:x + w] = resized
     return canvas
@@ -129,13 +130,16 @@ def validate(mask):
         raise ValueError('Expected nonempty uint8 binary mask')
 
 def fill_enclosed(mask):
-    """Fill background disconnected from padded exterior, 4-connectivity."""
+    """Lấp lỗ kín: nền không nối được ra viền ảnh thì là lỗ bên trong chai.
+
+    Thêm 1 pixel nền quanh ảnh, loang (BFS, liên thông 4) từ góc (0, 0) để
+    tìm nền ngoài. Pixel nền nào không được loang tới thì gán thành 255.
+    """
     validate(mask)
     padded = np.pad(mask, 1).astype(np.uint8)
-    exterior = padded.copy()
-    cv2.floodFill(exterior, None, (0, 0), 255, flags=4)
-    filled = (padded | cv2.bitwise_not(exterior))[1:-1, 1:-1]
-    if not np.all(filled[mask != 0] == 255) or cv2.boundingRect(filled) != cv2.boundingRect(mask):
+    nen_ngoai = tcd.loang(padded, 0, 0)
+    filled = np.where(nen_ngoai, padded, np.uint8(255)).astype(np.uint8)[1:-1, 1:-1]
+    if not np.all(filled[mask != 0] == 255) or tcd.hop_bao(filled) != tcd.hop_bao(mask):
         raise AssertionError('Hole filling changed foreground/bbox')
     return filled
 
@@ -147,7 +151,7 @@ def apply_policy(mask, policy, protected_holes=()):
         return mask.copy()
     filled = fill_enclosed(mask)
     holes = (filled != mask).astype(np.uint8)
-    _, labels = cv2.connectedComponents(holes, connectivity=4)
+    labels = tcd.gan_nhan_lien_thong(holes)
     for x, y in protected_holes:
         if not (0 <= y < mask.shape[0] and 0 <= x < mask.shape[1]) or labels[y, x] == 0:
             raise ValueError('Reviewed protected seed no longer belongs to an enclosed hole')

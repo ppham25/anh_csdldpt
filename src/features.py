@@ -3,9 +3,9 @@
 HSV128 + HSV384 + Shape9 + GLCM4 are retained. Joint RGB192 and
 conditional body color10 supplement them; raw vectors have 727 dimensions.
 """
-import cv2
 import numpy as np
 from image_processing import validate
+import tu_cai_dat as tcd
 ATOL = 1e-06
 KEYS = ('global_color', 'regions', 'shape', 'glcm', 'joint', 'body_conditional')
 DIMENSIONS = (128, 384, 9, 4, 192, 10)
@@ -17,8 +17,8 @@ def region_histogram(hsv, region_mask, region_name, start, end):
     n_pixels = int(np.count_nonzero(region_mask))
     if n_pixels == 0:
         raise ValueError(f'Vùng {region_name} [{start}, {end}) không có pixel vật thể')
-    counts = cv2.calcHist([hsv], channels=CONFIG['channels'], mask=region_mask, histSize=CONFIG['hist_size'],
-        ranges=CONFIG['ranges'])
+    # Tự đếm histogram 8 x 4 x 4 ô màu (tu_cai_dat.histogram_hsv)
+    counts = tcd.histogram_hsv(hsv, region_mask).astype(np.float64).reshape(8, 4, 4)
     if counts.shape != (8, 4, 4):
         raise ValueError(f'Histogram vùng {region_name} sai kích thước: {counts.shape}')
     if not np.isfinite(counts).all() or np.any(counts < 0):
@@ -101,7 +101,7 @@ def compute_color_shape_features(rgb, mask):
     w, h = (x_max - x_min + 1, y_max - y_min + 1)
     if h < 3:
         raise ValueError('Mask bbox height is less than three pixels')
-    hsv = cv2.cvtColor(rgb, cv2.COLOR_RGB2HSV)
+    hsv = tcd.rgb_sang_hsv(rgb)
     global_hist = region_histogram(hsv, mask, 'global', 0, height)
     edges = [y_min, y_min + h // 3, y_min + 2 * h // 3, y_min + h]
     regions = []
@@ -115,10 +115,9 @@ def compute_color_shape_features(rgb, mask):
     if color_vector.shape != (384,) or not np.isfinite(color_vector).all() or np.any(color_vector < 0) or (not np.isclose(color_vector.sum(),
         3, atol=1e-06, rtol=0)):
         raise ValueError('Invalid 384-dimensional region histogram')
-    moments = cv2.moments((mask > 0).astype(np.uint8), binaryImage=True)
-    if moments['m00'] != n:
+    m00, hu_raw = tcd.moment_hu(mask)
+    if m00 != n:
         raise ValueError('Moment m00 differs from N')
-    hu_raw = cv2.HuMoments(moments).flatten()
     if hu_raw.shape != (7,) or not np.isfinite(hu_raw).all():
         raise ValueError('Invalid raw Hu moments')
     hu_log = np.zeros(7, dtype=np.float64)
@@ -130,7 +129,7 @@ def compute_color_shape_features(rgb, mask):
     return {'width': width, 'height': height, 'N': n, 'bbox': {'x_min': x_min, 'y_min': y_min,
         'x_max': x_max, 'y_max': y_max, 'w': w, 'h': h}, 'hsv_global': global_hist, 'hsv_regions': {'region_edges': edges,
         'regions': regions, 'vector': color_vector.tolist(), 'vector_length': 384, 'vector_sum': float(color_vector.sum())},
-        'shape': {'aspect_ratio': w / h, 'extent': n / (w * h), 'm00': moments['m00'], 'hu_raw': hu_raw.tolist(),
+        'shape': {'aspect_ratio': w / h, 'extent': n / (w * h), 'm00': m00, 'hu_raw': hu_raw.tolist(),
         'hu_log': hu_log.tolist(), 'vector': shape.tolist(), 'vector_length': 9}}
 JOINT_CONFIG = {'bins_per_channel': 4, 'epsilon': 0.00392156862745098}
 
@@ -201,9 +200,9 @@ def extract(rgb, mask):
         raise ValueError('Expected aligned RGB uint8 and binary mask')
     base = compute_color_shape_features(rgb, mask)
     body = mask.copy()
-    _, y, _, height = cv2.boundingRect(mask)
+    _, y, _, height = tcd.hop_bao(mask)
     body[:y + int(height * 0.25)] = 0
-    hsv = cv2.cvtColor(rgb, cv2.COLOR_RGB2HSV)
+    hsv = tcd.rgb_sang_hsv(rgb)
     raw = dict(global_color=np.asarray(base['hsv_global']['vector']), regions=np.asarray(base['hsv_regions']['vector']),
         shape=np.asarray(base['shape']['vector']), glcm=np.asarray(compute_glcm(rgb, mask)['vector']),
         joint=pwh_joint_rgb(rgb, mask), body_conditional=conditional_profile(hsv[body != 0]))
@@ -250,10 +249,10 @@ def fit(raw):
         normalized = (value - mean) / std
         positive = []
         for i in range(len(value) - 1):
-            delta = normalized[i + 1:] - normalized[i]
-            d = np.linalg.norm(delta, axis=1) if key in ('shape', 'glcm') else np.abs(delta).sum(1)
+            d = tcd.khoang_cach_l2(normalized[i + 1:], normalized[i]) if key in ('shape', 'glcm') \
+                else tcd.khoang_cach_l1(normalized[i + 1:], normalized[i])
             positive.extend(d[d > 0].tolist())
-        scalers[key] = dict(mean=mean.tolist(), std=std.tolist(), scale=float(np.median(positive)) if positive else 1.0)
+        scalers[key] = dict(mean=mean.tolist(), std=std.tolist(), scale=float(tcd.trung_vi(positive)) if positive else 1.0)
     return scalers
 
 def pack(blocks):
@@ -266,7 +265,7 @@ def pack(blocks):
 def contributions(corpus, query):
     values = []
     for key, weight in zip(KEYS, WEIGHTS):
-        delta = corpus[key] - query[key]
-        d = np.linalg.norm(delta, axis=1) if key in ('shape', 'glcm') else np.abs(delta).sum(1)
+        d = tcd.khoang_cach_l2(corpus[key], query[key]) if key in ('shape', 'glcm') \
+            else tcd.khoang_cach_l1(corpus[key], query[key])
         values.append(d * weight)
     return np.asarray(values).T

@@ -7,6 +7,7 @@ from PIL import Image
 from database import ROOT, Repository, array_hash, file_hash, identity, read_json, write_json
 import features
 import image_processing as imaging
+import tu_cai_dat as tcd
 from search import BLOCKS, SearchEngine, VPTree
 
 def corpus_raw(repository, compare=True):
@@ -63,9 +64,8 @@ def verify(output, mongodb=False, full=False):
             actual, _ = tree.query(point, excluded=excluded)
             distances = np.zeros(len(tree.ids), dtype=np.float64)
             for block, weight in zip(BLOCKS, tree.weights):
-                delta = tree.blocks[block] - point[block]
-                distances += weight * (np.abs(delta).sum(1) if block in ('hsv', 'pwh') else np.linalg.norm(delta,
-                    axis=1))
+                distances += weight * (tcd.khoang_cach_l1(tree.blocks[block], point[block]) if block in ('hsv', 'pwh')
+                    else tcd.khoang_cach_l2(tree.blocks[block], point[block]))
             expected = sorted((i for i, key in enumerate(tree.ids) if key not in excluded),
                 key=lambda i: (distances[i], tree.ids[i]))[:5]
             if [v[2] for v in actual] != expected or not np.allclose([v[0] for v in actual],

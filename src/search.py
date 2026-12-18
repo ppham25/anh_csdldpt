@@ -7,12 +7,14 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageOps
 import features
 import image_processing as imaging
+import tu_cai_dat as tcd
 from database import Repository, read_json, write_json, identity, file_hash
 BLOCKS = ('hsv', 'pwh', 'shape', 'glcm')
 WEIGHTS = (0.1, 0.6, 0.25, 0.05)
 
 def components(q, x):
-    return [float(np.abs(q[k] - x[k]).sum()) if k in ('hsv', 'pwh') else float(np.linalg.norm(q[k] - x[k])) for k in BLOCKS]
+    """Khoảng cách từng khối: L1 cho histogram màu, L2 cho hình dạng và GLCM."""
+    return [float(tcd.khoang_cach_l1(q[k], x[k])) if k in ('hsv', 'pwh') else float(tcd.khoang_cach_l2(q[k], x[k])) for k in BLOCKS]
 
 def distance(q, x, weights=WEIGHTS):
     return float(sum((w * d for w, d in zip(weights, components(q, x)))))
