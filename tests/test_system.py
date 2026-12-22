@@ -1,4 +1,3 @@
-"""Numerical and integration regressions against frozen pre-refactor evidence."""
 import copy
 import json
 import os

@@ -1,9 +1,5 @@
-"""Tìm Top-5 ảnh giống nhất theo khoảng cách C70 bằng VP-tree (tự cài đặt).
-
-Mỗi truy vấn: trích đặc trưng -> chuẩn hóa -> tìm 5 láng giềng trên cây ->
-quét toàn bộ để đối chiếu -> xuất kết quả xếp theo D tăng dần (S giảm dần).
-C100-C70 (tùy chọn): lọc 100 ảnh gần nhất về màu rồi xếp lại bằng C70.
-"""
+# Tìm 5 ảnh giống nhất bằng VP-tree
+# C70: cách tính D với 6 bộ đặc trưng. C100-C70: lọc 100 ảnh gần về màu trước rồi mới tính C70
 import copy
 from collections import OrderedDict
 from pathlib import Path
@@ -18,25 +14,15 @@ BLOCKS = ('hsv', 'pwh', 'shape', 'glcm')
 WEIGHTS = (0.1, 0.6, 0.25, 0.05)
 
 def components(q, x):
-    """Khoảng cách từng khối: L1 cho histogram màu, L2 cho hình dạng và GLCM.
-    """
+    # màu dùng L1, hình dạng và GLCM dùng L2
     return [float(tcd.khoang_cach_l1(q[k], x[k])) if k in ('hsv', 'pwh') else float(tcd.khoang_cach_l2(q[k], x[k])) for k in BLOCKS]
 
+# D = tổng trọng số * khoảng cách từng khối, D nhỏ là giống
 def distance(q, x, weights=WEIGHTS):
-    """Khoảng cách tổng hợp C70: D = tổng (trọng số khối * khoảng cách khối). D nhỏ = giống hơn.
-    """
     return float(sum((w * d for w, d in zip(weights, components(q, x)))))
 
+# VP-tree nhóm tự viết: chia ảnh theo khoảng cách tới ảnh mốc
 class VPTree:
-    """Cây điểm mốc (vantage-point tree) để tìm k láng giềng gần nhất.
-
-    Dựng cây: chọn một điểm mốc p, tính D từ p tới các điểm còn lại, lấy trung vị r.
-      Điểm có D < r vào nhánh trái (trong), còn lại vào nhánh phải (ngoài). Đệ quy.
-      Giống cây k-d (bài 7) ở chỗ mỗi nút chia đôi tập dữ liệu, nhưng chia theo
-      khoảng cách tới điểm mốc thay vì theo một trục tọa độ.
-    Tìm kiếm: đi xuống nhánh chứa truy vấn trước; chỉ duyệt nhánh còn lại khi
-      bất đẳng thức tam giác cho thấy nhánh đó có thể chứa điểm gần hơn kết quả thứ k.
-    """
 
     def __init__(self, blocks, ids, weights=WEIGHTS, root=None):
         self.blocks, self.ids = (blocks, ids)
@@ -50,6 +36,8 @@ class VPTree:
     def point(self, i):
         return {k: self.blocks[k][i] for k in BLOCKS}
 
+    # Dựng cây: lấy 1 ảnh làm mốc, chia các ảnh còn lại theo trung vị khoảng cách tới mốc
+    # gần hơn sang trái, xa hơn sang phải
     def _build(self, indices):
         if not indices:
             return None
@@ -60,6 +48,8 @@ class VPTree:
         radius = rest[split][0] if rest else 0.0
         return dict(p=p, r=radius, left=self._build([v[2] for v in rest[:split]]), right=self._build([v[2] for v in rest[split:]]))
 
+    # Tìm k ảnh gần nhất: đi nhánh chứa ảnh truy vấn trước, nhánh kia chỉ xét khi còn khả năng
+    # có ảnh gần hơn (bất đẳng thức tam giác)
     def query(self, q, k=5, excluded=()):
         excluded, best, calls = (set(excluded), [], 0)
 
@@ -93,6 +83,7 @@ class VPTree:
         visit(self.root)
         return (best, calls)
 
+    # Quét hết 500 ảnh, dùng để đối chiếu với cây
     def brute(self, q, k=5, excluded=()):
         blocked = set(excluded)
         result = sorted(((distance(q, self.point(i), self.weights), key, i) for i, key in enumerate(self.ids) if key not in blocked))
@@ -156,7 +147,6 @@ def render_top5(folder, rgb, top5, repository):
     canvas.save(folder / 'top5.jpg', quality=95)
 
 class SearchEngine:
-    """One GUI session, two bounded LRU caches, no cached ranking results."""
 
     def __init__(self, mongodb=False, runtime=None, capacity=8):
         if capacity < 1:
@@ -246,6 +236,7 @@ class SearchEngine:
         self.put(self.feature_cache, key, raw)
         return raw
 
+    # Xếp hạng: chuẩn hóa vector ảnh mới, tìm trên cây, so lại với quét hết, lấy top 5
     def rank(self, raw, source_sha256, cascade=False):
         repository, tree = (self.repository, self.tree)
         query = features.transform(raw, repository.snapshot['scalers'])
@@ -267,14 +258,14 @@ class SearchEngine:
         for distance_value, key, index in actual:
             if not np.isclose(parts[index].sum(), distance_value, atol=1e-12, rtol=0):
                 raise AssertionError('Descriptor contributions do not sum to D')
-            # Độ tương đồng S = 1 / (1 + D): D càng nhỏ thì S càng gần 1.
-            # Top-5 xếp D tăng dần, tức là S giảm dần như đề yêu cầu.
+            # độ tương đồng S = 1/(1+D)
             top5.append(dict(image_id=key, distance=distance_value, similarity=1.0 / (1.0 + distance_value),
                 contributions=dict(zip(features.KEYS,
                 parts[index].tolist()))))
         return dict(top5=top5, excluded=excluded, distance_calls=calls, search_seconds=seconds,
             brute_force_verified=True, candidate_stage=copy.deepcopy(tree.last) if cascade else None)
 
+    # Luồng truy vấn: đọc ảnh -> tách nền -> trích đặc trưng -> xếp hạng -> lưu kết quả
     def search(self, image=None, mask=None, output=None, prepared=None, mask_choice=None, cascade=False,
                segmentation='birefnet'):
         started = perf_counter()
@@ -311,7 +302,6 @@ class SearchEngine:
             rgb, raw_mask, provenance = imaging.read_query(image, mask)
             t = perf_counter()
             if raw_mask is None and segmentation == 'tu_viet':
-                # Tách nền bằng thuật toán nhóm tự viết (màu nền + Otsu + liên thông)
                 raw_mask = imaging.tach_nen_tu_viet(rgb)
                 provenance['segmentation'] = dict(method='tu_viet_otsu')
             elif raw_mask is None:

@@ -1,8 +1,4 @@
-"""Collect read-only MongoDB, retrieval, GUI and timing evidence for the report.
-
-Run from the repository root with its Python environment. No quality labels are
-created here. Existing development labels are reused by manage.evaluate.
-"""
+"""Đo thời gian và lưu minh chứng cho báo cáo."""
 from pathlib import Path
 import copy
 import ctypes
@@ -166,7 +162,6 @@ def masked_measurements():
 
 
 def automatic_gui():
-    """Exercise the actual persistent GUI worker without supplying a mask."""
     from app import App, create_root
     root = create_root()
     root.withdraw()
@@ -204,7 +199,7 @@ def automatic_gui():
                 active_seconds=result['processing_until_result_export_seconds'],
                 timings=result['timings'], cache=result['acceleration']))
             if index == 1:
-                # Capture only our own window; never the user's desktop.
+                # chỉ chụp cửa sổ chương trình
                 root.geometry('1320x900+40+40')
                 root.deiconify()
                 root.update()

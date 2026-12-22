@@ -1,4 +1,4 @@
-"""Desktop application and command-line entry point for the wine CBIR project."""
+"""Tìm kiếm ảnh chai rượu - nhóm 11 (giao diện và các lệnh chạy)."""
 import json
 import os
 import shutil
@@ -14,7 +14,7 @@ from worker import Client, request_arguments
 ROOT = Path(__file__).resolve().parents[1]
 
 def create_root():
-    """Find the matching Tcl/Tk files from the installed Python distribution."""
+    # máy nào không tìm thấy Tcl/Tk thì chép từ thư mục cài Python
     try:
         return tk.Tk()
     except tk.TclError as error:

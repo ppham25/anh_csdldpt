@@ -1,10 +1,4 @@
-"""Kiểm chứng: hàm tự cài đặt cho kết quả giống hệt OpenCV trên 500 ảnh kho.
-
-Chỉ dùng để kiểm tra, hệ thống chạy không cần OpenCV. Cài tạm bằng
-    pip install opencv-python
-rồi chạy từ thư mục gốc dự án:
-    python tools/so_sanh_tu_cai_dat.py
-"""
+# So hàm tự viết với OpenCV trên 500 ảnh (chỉ để kiểm tra, cần pip install opencv-python)
 import csv
 import sys
 from pathlib import Path
@@ -14,7 +8,7 @@ import cv2
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
-import tu_cai_dat as tcd  # noqa: E402
+import tu_cai_dat as tcd
 
 loi = 0
 rows = list(csv.DictReader((ROOT / 'data/manifest.csv').read_text(encoding='utf-8-sig').splitlines()))

@@ -1,4 +1,5 @@
-"""Portable assets, immutable snapshots and explicit MongoDB initialization."""
+# Đọc dữ liệu và lưu vào MongoDB
+# 3 collection: images (ảnh gốc), pwh_body_features (đặc trưng), pwh_body_indexes (chuẩn hóa + VP-tree)
 import csv
 import hashlib
 import json
@@ -19,7 +20,7 @@ def write_json(path, value):
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + '\n', encoding='utf-8')
 
 def identity(value):
-    """Canonical content identity used by the original MongoDB snapshot."""
+    # mã snapshot = SHA-256 của nội dung
     return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(',', ':'), allow_nan=False).encode()).hexdigest()
 
 def file_hash(path):
@@ -64,9 +65,7 @@ class Repository:
                 if stored is None or identity(stored['snapshot']) != self.sid:
                     raise ValueError('MongoDB runtime missing/different; run init-db explicitly')
                 snapshot = stored['snapshot']
-                # Vector đặc trưng dùng để tìm kiếm được đọc từ collection
-                # pwh_body_features: mỗi ảnh một document (image_id -> 6 vector).
-                # Document chỉ mục chỉ cung cấp scaler, vector đóng gói và cây.
+                # đọc 6 vector của từng ảnh từ pwh_body_features
                 rows = {f['image_id']: f['record'] for f in
                     self.db.pwh_body_features.find({'snapshot_id': self.sid})}
                 if set(rows) != set(snapshot['ids']):
@@ -86,7 +85,6 @@ class Repository:
         return self.client[DATABASE]
 
     def check_database(self):
-        """Every warm MongoDB query must still reach the configured database."""
         if self.mongodb:
             row = self.db.pwh_body_indexes.find_one({'_id': self.sid}, {'snapshot.model_id': 1})
             if row is None or row['snapshot']['model_id'] != self.snapshot['model_id']:
@@ -108,7 +106,7 @@ class Repository:
         return path
 
     def verify_database(self):
-        """Read back only this snapshot; other snapshots in the DB may coexist."""
+        # đọc lại từ DB để kiểm tra đã lưu đúng
         d = self.snapshot
         stored = self.db.pwh_body_indexes.find_one({'_id': self.sid})
         if stored is None or identity(stored['snapshot']) != self.sid:
@@ -126,7 +124,7 @@ class Repository:
         return {'images': len(d['ids']), 'features': count, 'snapshot_id': self.sid, 'writes': 0}
 
     def initialize_database(self):
-        """Insert missing documents only. Existing conflicting documents are refused."""
+        # Lưu DB (lệnh init-db): chỉ thêm document còn thiếu, không ghi đè
         from bson import Binary, BSON
         db, d = (self.db, self.snapshot)
         index = {'_id': self.sid, 'snapshot': d}
@@ -142,8 +140,10 @@ class Repository:
             else:
                 with Image.open(path) as opened:
                     width, height = opened.size
+                # ảnh gốc
                 documents.append((db.images, {'_id': r['id'], 'image': {'bytes': Binary(path.read_bytes()),
                     'filename': path.name, 'mime': 'image/jpeg', 'width': width, 'height': height, 'sha256': r['sha']}}))
+            # đặc trưng của ảnh, nối với images qua image_id
             feature = {'_id': self.sid + ':' + r['id'], 'snapshot_id': self.sid, 'image_id': r['id'],
                 'record': r, 'config': d['config']}
             documents.append((db.pwh_body_features, feature))
