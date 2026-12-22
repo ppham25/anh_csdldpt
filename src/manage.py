@@ -1,4 +1,4 @@
-"""Reproducible verification, corpus rebuild, evaluation and submission packaging."""
+# Các lệnh check, build, evaluate, package
 import copy
 from pathlib import Path
 import zipfile
@@ -10,6 +10,7 @@ import image_processing as imaging
 import tu_cai_dat as tcd
 from search import BLOCKS, SearchEngine, VPTree
 
+# Trích đặc trưng cho cả 500 ảnh kho
 def corpus_raw(repository, compare=True):
     records = []
     for index, record in enumerate(repository.snapshot['records'], 1):
@@ -79,8 +80,8 @@ def verify(output, mongodb=False, full=False):
     finally:
         engine.close()
 
+# Lệnh build: trích lại 500 ảnh, tính chuẩn hóa, dựng cây, ghi ra thư mục mới
 def rebuild(output):
-    """Re-extract all 500 assets and write a new snapshot to a new directory."""
     out = Path(output).resolve()
     if out.exists():
         raise ValueError('Rebuild output must be a new directory')
@@ -109,8 +110,8 @@ def rebuild(output):
     finally:
         repository.close()
 
+# Tính P@5 theo nhãn chấm tay, cặp nào chưa chấm thì để trống
 def evaluate(output):
-    """Recompute P@5; unknown pairs remain unknown and are never treated as negatives."""
     evidence = read_json(ROOT / 'data/evaluation/judgments.json')
     cases = read_json(ROOT / 'tests/fixtures/query_cases.json')['cases']
     judgments = {(r['query'], r['candidate']): r for r in evidence['judgments']}
@@ -147,7 +148,6 @@ def evaluate(output):
         engine.close()
 
 def package(output):
-    """Whitelist the deliverable; local environments, archives and query runs are excluded."""
     out = Path(output).resolve()
     if out.exists():
         raise ValueError('Package output already exists')

@@ -1,4 +1,3 @@
-"""Numerical and integration regressions against frozen pre-refactor evidence."""
 import copy
 import json
 import os
@@ -40,6 +39,10 @@ class FakeCollection:
         self.documents[document['_id']] = copy.deepcopy(document)
         self.writes += 1
 
+    def update_one(self, query, update):
+        self.documents[query['_id']].update(copy.deepcopy(update['$set']))
+        self.writes += 1
+
     def create_index(self, *args, **kwargs):
         return 'snapshot_id_1_image_id_1'
 
@@ -64,6 +67,32 @@ class DatabaseTests(unittest.TestCase):
                 self.assertEqual(len(db.pwh_body_features.documents), 500)
                 self.assertEqual(identity(db.pwh_body_indexes.documents[repository.sid]['snapshot']),
                     repository.sid)
+        finally:
+            repository.close()
+
+    def test_old_database_gets_masks_and_images_open_from_database(self):
+        db = self.make_database()
+        repository = Repository()
+        try:
+            with patch.object(Repository, 'db', new_callable=unittest.mock.PropertyMock, return_value=db):
+                repository.initialize_database()
+                for document in db.images.documents.values():
+                    del document['mask']
+                with self.assertRaisesRegex(ValueError, 'mask missing'):
+                    repository.verify_database()
+                self.assertEqual(repository.initialize_database()['writes'], 500)
+                self.assertEqual(repository.initialize_database()['writes'], 0)
+                key = repository.snapshot['ids'][0]
+                loaded = Repository(mongodb=True)
+                with patch.object(Repository, 'asset', side_effect=AssertionError('read from disk')):
+                    with loaded.open_image(key) as opened:
+                        self.assertEqual(opened.size, (300, 400))
+                db.images.documents[key]['image']['bytes'] = b'changed'
+                with self.assertRaisesRegex(ValueError, 'image differs'):
+                    loaded.open_image(key)
+                del db.images.documents[key]
+                with self.assertRaisesRegex(ValueError, 'image missing'):
+                    loaded.open_image(key)
         finally:
             repository.close()
 
@@ -161,6 +190,19 @@ class MaskTests(unittest.TestCase):
         self.assertTrue(np.isin(mask, [0, 255]).all())
         t = imaging.canvas_transform((300, 400), preserve_standard=True)
         self.assertTrue(t['identity'])
+
+    def test_segmentation_ignores_white_canvas_around_coloured_photo(self):
+        photo = np.full((600, 800, 3), (70, 110, 160), dtype=np.uint8)
+        bottle = np.zeros((600, 800), dtype=np.uint8)
+        photo[60:540, 330:470] = (120, 20, 30)
+        bottle[60:540, 330:470] = 255
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'photo.png'
+            Image.fromarray(photo).save(path)
+            rgb, _, provenance = imaging.read_query(path)
+        expected = imaging.apply_canvas(bottle, provenance['canvas'], mask=True) > 0
+        found = imaging.tach_nen_tu_viet(rgb, provenance['canvas']) > 0
+        self.assertGreater((expected & found).sum() / (expected | found).sum(), 0.95)
 
     def test_mask_size_and_soft_values_are_not_silently_repaired(self):
         with tempfile.TemporaryDirectory() as directory:

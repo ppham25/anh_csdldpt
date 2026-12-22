@@ -40,13 +40,13 @@ Mọi đặc trưng chỉ tính trên pixel thuộc mask chai (M(x,y) = 1).
 - **Định nghĩa:** chia chiều cao hộp bao thành 3 dải [y₀, y₀+⌊h/3⌋, y₀+⌊2h/3⌋, y₀+h]. Mỗi dải có một histogram 128 ô, chuẩn hóa theo số pixel của dải đó.
 - **Code:** `features.compute_color_shape_features`.
 - **Dạng:** 384 số = 3 × 128, mỗi khối có tổng = 1.
-- **So sánh:** L1. Theo slide 15: chia vùng để giữ vị trí màu.
+- **So sánh:** L1. Theo slide 16: chia vùng để giữ vị trí màu.
 
 ### Shape9 — hình dạng
 - **Định nghĩa:** [w/h, extent = N/(w·h), ℓ₁..ℓ₇] với ℓᵢ = −sign(hᵢ)·log₁₀|hᵢ|, hᵢ là 7 moment Hu.
 - **Code:** `features.compute_color_shape_features` gọi `tu_cai_dat.hop_bao` và `tu_cai_dat.moment_hu`.
 - **Dạng:** 9 số thực.
-- **So sánh:** z-score từng chiều, rồi L2. Theo slide 19 (hình chữ nhật bao) và slide 25 (moment).
+- **So sánh:** z-score từng chiều, rồi L2. Theo slide 20 (hình chữ nhật bao) và slide 25 (moment).
 
 ### GLCM4 — kết cấu
 - **Định nghĩa:** xám g = 0,299R + 0,587G + 0,114B, lượng tử 16 mức. Bốn độ lệch (1,0), (1,1), (0,1), (−1,1). P = (C + Cᵀ)/(2n). Contrast = ΣΣ(i−j)²P, Homogeneity = ΣΣP/(1+(i−j)²), Energy = √ΣΣP², Correlation = ΣΣ(i−μx)(j−μy)P/(σxσy). Lấy trung bình 4 hướng.
@@ -55,7 +55,7 @@ Mọi đặc trưng chỉ tính trên pixel thuộc mask chai (M(x,y) = 1).
 - **So sánh:** z-score rồi L2.
 
 ### PWH192 — histogram RGB có trọng số theo 3 dải
-- **Định nghĩa (slide 14):** 64 màu đại diện là tâm lưới 4×4×4 trong RGB. Mỗi pixel p bỏ phiếu cho cả 64 màu, uᵢ = 1/(‖p−cᵢ‖/√3 + 1/255), rồi chuẩn hóa để tổng phiếu = 1. Làm cho từng dải trong 3 dải.
+- **Định nghĩa (slide 15):** 64 màu đại diện là tâm lưới 4×4×4 trong RGB. Mỗi pixel p bỏ phiếu cho cả 64 màu, uᵢ = 1/(‖p−cᵢ‖/√3 + 1/255), rồi chuẩn hóa để tổng phiếu = 1. Làm cho từng dải trong 3 dải.
 - **Code:** `features.pwh_joint_rgb`.
 - **Dạng:** 192 số = 3 × 64.
 - **So sánh:** L1.
@@ -76,7 +76,7 @@ Mọi đặc trưng chỉ tính trên pixel thuộc mask chai (M(x,y) = 1).
 
 | Collection | Mỗi document | Vai trò |
 |---|---|---|
-| `images` | `_id` = mã ảnh; bytes ảnh, tên file, kích thước, SHA-256 | Lưu ảnh gốc |
+| `images` | `_id` = mã ảnh; bytes ảnh, tên file, kích thước, SHA-256; bytes mask cuối (PNG) | Lưu ảnh gốc và mask; ảnh Top-5 đọc từ đây |
 | `pwh_body_features` | `_id` = snapshot:mã ảnh; `image_id`, `record.features` = 6 vector | **Đặc trưng của từng ảnh**: khi tìm kiếm, vector được đọc từ đây |
 | `pwh_body_indexes` | `_id` = mã snapshot; scaler, vector đóng gói, cây VP-tree | Tham số chuẩn hóa và chỉ mục |
 
@@ -101,7 +101,7 @@ Liên kết: `images._id` = `pwh_body_features.image_id`. Collection `pwh_body_f
 
 - **"Em có dùng thư viện không?"** Phần đặc trưng, khoảng cách, chỉ mục và tách nền mặc định đều tự viết, nằm trong `tu_cai_dat.py`, `features.py`, `search.py`. Nhóm có công cụ chứng minh kết quả trùng với OpenCV trên 500 ảnh.
 - **"Mask của 500 ảnh kho lấy ở đâu?"** Nói thật: mask kho được chuẩn bị bằng mô hình tách nền có sẵn (BiRefNet), nhóm rà lại bằng mắt và lấp lỗ bằng code của nhóm. Với ảnh truy vấn, mặc định dùng bộ tách nền nhóm tự viết. Bộ này tốt với ảnh nền trơn, còn với nền rối thì nên cung cấp mask.
-- **"Sao báo cáo Câu 2 có 4 bộ mà hệ thống có 6?"** Khi thử nghiệm, 4 bộ ban đầu nhầm màu ở vài ca vì nhãn sáng lấn át màu thân. Nhóm thêm PWH (đúng kỹ thuật histogram có trọng số ở slide 14) và C10 (tách màu thân khỏi màu nhãn). Báo cáo Câu 3–4 đã trình bày đủ 6 bộ và số liệu so sánh (mục 4c.4).
+- **"Sao báo cáo Câu 2 có 4 bộ mà hệ thống có 6?"** Khi thử nghiệm, 4 bộ ban đầu nhầm màu ở vài ca vì nhãn sáng lấn át màu thân. Nhóm thêm PWH (đúng kỹ thuật histogram có trọng số ở slide 15) và C10 (tách màu thân khỏi màu nhãn). Báo cáo Câu 3–4 đã trình bày đủ 6 bộ và số liệu so sánh (mục 4c.4).
 - **"VP-tree là gì, sao không dùng cây k-d?"** VP-tree giống cây k-d ở chỗ mỗi nút chia đôi dữ liệu, nhưng chia theo khoảng cách tới một điểm mốc chứ không theo trục. Vector có 727 chiều và khoảng cách trộn L1 với L2, nên không chia theo trục được. Với 500 ảnh thì quét toàn bộ vẫn nhanh hơn (báo cáo 4c.6 đã ghi). Cây được giữ để thể hiện cấu trúc chỉ mục và sẽ có lợi khi kho lớn hơn.
 - **"Bộ dữ liệu có nền rối, có tay cầm?"** Thừa nhận giới hạn. Đặc trưng chỉ tính trên vùng mask, nên nền không đi vào vector. Hướng cải thiện là chụp lại với nền trơn và tỉ lệ khung đồng đều.
 - **"Trọng số 0,7/0,25/0,05 ở đâu ra?"** Chọn qua đối chứng trên 8 truy vấn phát triển (báo cáo 4c.5). Đây là giới hạn: tập đánh giá còn nhỏ.
@@ -149,7 +149,7 @@ Chuẩn bị mở sẵn `src/tu_cai_dat.py`, `src/features.py`, `src/search.py`.
 | Ba dải chia thế nào? | `compute_color_shape_features`: mốc [y₀, y₀+⌊h/3⌋, y₀+⌊2h/3⌋, y₀+h] theo hộp bao chai. |
 | Moment Hu tính thế nào? | `tu_cai_dat.moment_hu`: m_pq → trọng tâm → μ_pq → η_pq = μ_pq/m00^(1+(p+q)/2) → 7 công thức. Sau đó lấy log có dấu trong `features`. |
 | GLCM tính thế nào? | `glcm_direction`: đếm cặp mức xám kề nhau trong mask cho từng hướng, đối xứng hóa, chia tổng. `compute_glcm`: 4 chỉ số, lấy trung bình 4 hướng. |
-| PWH là gì? | `pwh_joint_rgb`: 64 màu đại diện; mỗi pixel chia phiếu cho cả 64 màu, tỉ lệ nghịch với khoảng cách (slide 14). |
+| PWH là gì? | `pwh_joint_rgb`: 64 màu đại diện; mỗi pixel chia phiếu cho cả 64 màu, tỉ lệ nghịch với khoảng cách (slide 15). |
 | Khoảng cách tính ở đâu? | `tu_cai_dat.khoang_cach_l1/l2`; tổng hợp D trong `search.distance`; tách đóng góp từng bộ trong `features.contributions`. |
 | Sao phải chuẩn hóa? | Các bộ có đơn vị và độ lớn khác nhau. Shape và GLCM dùng z-score; mọi bộ chia cho trung vị khoảng cách trong kho (`features.fit`) để cùng thang trước khi nhân trọng số. |
 | VP-tree chạy thế nào? | `VPTree._build`: chọn điểm mốc, chia theo trung vị khoảng cách. `VPTree.query`: đi nhánh gần trước, chỉ sang nhánh kia nếu bất đẳng thức tam giác cho phép. Sau đó `brute` quét toàn bộ để đối chiếu. |

@@ -64,11 +64,11 @@ Khởi động MongoDB, hoặc container MongoDB có cổng `27017` được án
 .\CHAY_DEMO.cmd
 ```
 
-`init-db` thêm document còn thiếu, từ chối nội dung xung đột và không ghi đè dữ liệu đã có. Không cần file SQL: ba collection là `wine_cbir_trial.images`, `pwh_body_features`, `pwh_body_indexes`; ảnh và snapshot kèm dự án đủ để khôi phục chúng. Các lệnh kiểm tra và truy vấn không ghi MongoDB.
+`init-db` thêm document còn thiếu (và trường mask nếu CSDL cũ chưa có), từ chối nội dung xung đột và không ghi đè dữ liệu đã có. Không cần file SQL: ba collection là `wine_cbir_trial.images`, `pwh_body_features`, `pwh_body_indexes`; ảnh, mask và snapshot kèm dự án đủ để khôi phục chúng. Khi bật MongoDB, ảnh Top-5 được đọc từ collection `images`. Các lệnh kiểm tra và truy vấn không ghi MongoDB.
 
 Trên máy phát triển, `CHAY_DEMO.cmd` ưu tiên `.venv-rembg`; trên máy khác dùng `.venv`. Không sao chép môi trường ảo từ máy cũ.
 
-Trong giao diện, chọn ảnh rồi tìm Top-5. Mask là tùy chọn. Nếu bỏ trống mask, mặc định ứng dụng tự tách nền bằng thuật toán nhóm tự viết (màu nền viền ảnh, ngưỡng Otsu, phép đóng, vùng liên thông lớn nhất), hợp với ảnh nền trơn. Chọn "Tách nền: BiRefNet" (hoặc `--segmentation birefnet`) để dùng `data/models/birefnet-general.onnx` trên CPU; ảnh mới có thể mất hàng chục giây hoặc lâu hơn tùy máy. Model không được lưu trong Git và ứng dụng không tự tải model. Muốn tự tạo mask, tải model theo mục bên dưới. Nếu không có model, vẫn có thể tìm kiếm khi cung cấp mask PNG hợp lệ.
+Trong giao diện, chọn ảnh rồi tìm Top-5. Mask là tùy chọn. Nếu bỏ trống mask, mặc định ứng dụng tự tách nền bằng thuật toán nhóm tự viết (màu nền viền ảnh, ngưỡng Otsu, phép đóng, vùng liên thông lớn nhất), hợp với ảnh nền trơn (trắng hoặc có màu). Chọn "Tách nền: BiRefNet" (hoặc `--segmentation birefnet`) để dùng `data/models/birefnet-general.onnx` trên CPU; ảnh mới có thể mất hàng chục giây hoặc lâu hơn tùy máy. Model không được lưu trong Git và ứng dụng không tự tải model. Muốn tự tạo mask, tải model theo mục bên dưới. Nếu không có model, vẫn có thể tìm kiếm khi cung cấp mask PNG hợp lệ.
 
 ### Tải model BiRefNet (tùy chọn)
 

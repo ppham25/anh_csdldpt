@@ -1,4 +1,4 @@
-"""Persistent GUI worker; JSON lines carry requests, stderr carries diagnostics."""
+"""Tiến trình chạy nền cho giao diện, để lúc tìm ảnh cửa sổ không bị đơ."""
 import argparse
 import contextlib
 import json
