@@ -133,12 +133,13 @@ def preview(folder, rgb, mask, review=False):
         overlay[foreground] = np.rint(0.6 * rgb[foreground] + 0.4 * np.array([0, 255, 0])).astype(np.uint8)
         Image.fromarray(overlay).save(folder / 'query_overlay.png')
 
+# Ghép ảnh truy vấn và 5 ảnh kết quả
 def render_top5(folder, rgb, top5, repository):
     canvas = Image.new('RGB', (1200, 455), 'white')
     draw = ImageDraw.Draw(canvas)
     pictures = [('QUERY', Image.fromarray(rgb))]
     for rank, item in enumerate(top5, 1):
-        with Image.open(repository.asset(item['image_id'])) as opened:
+        with repository.open_image(item['image_id']) as opened:
             pictures.append((f"{rank}. {item['image_id']}\nS={1.0 / (1.0 + item['distance']):.4f}  D={item['distance']:.4f}", opened.convert('RGB')))
     for index, (label, picture) in enumerate(pictures):
         thumb = ImageOps.contain(picture, (190, 385))

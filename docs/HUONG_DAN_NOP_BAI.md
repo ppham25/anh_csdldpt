@@ -26,7 +26,7 @@ Cài Python 3.13 có Tcl/Tk, tạo `.venv`, cài `requirements.txt` và khởi �
 .\CHAY_DEMO.cmd
 ```
 
-Không cần file `.sql`. `init-db` dựng lại ba collection từ ảnh và snapshot kèm theo, chỉ thêm document thiếu và từ chối xung đột. Các lệnh kiểm tra và truy vấn không ghi MongoDB. Nếu kết nối khác mặc định, đặt `MONGODB_URI` trước khi chạy.
+Không cần file `.sql`. `init-db` dựng lại ba collection từ ảnh, mask và snapshot kèm theo, chỉ thêm phần còn thiếu và từ chối xung đột. Các lệnh kiểm tra và truy vấn không ghi MongoDB. Nếu kết nối khác mặc định, đặt `MONGODB_URI` trước khi chạy.
 
 ## Trình tự demo
 

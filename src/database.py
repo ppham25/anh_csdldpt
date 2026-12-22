@@ -1,12 +1,14 @@
 # Đọc dữ liệu và lưu vào MongoDB
-# 3 collection: images (ảnh gốc), pwh_body_features (đặc trưng), pwh_body_indexes (chuẩn hóa + VP-tree)
+# 3 collection: images (ảnh gốc + mask), pwh_body_features (đặc trưng), pwh_body_indexes (chuẩn hóa + VP-tree)
 import csv
 import hashlib
+import io
 import json
 import os
 from pathlib import Path
 import numpy as np
 from PIL import Image
+import image_processing as imaging
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
 DATABASE = 'wine_cbir_trial'
@@ -105,6 +107,38 @@ class Repository:
                 self._asset_stamps[path] = stamp
         return path
 
+    # Mở ảnh kho để hiển thị: bật MongoDB thì lấy từ collection images, không thì đọc file
+    def open_image(self, image_id):
+        if not self.mongodb:
+            return Image.open(self.asset(image_id))
+        document = self.db.images.find_one({'_id': image_id})
+        if document is None:
+            raise ValueError('MongoDB image missing: ' + image_id)
+        data = bytes(document['image']['bytes'])
+        if hashlib.sha256(data).hexdigest() != self.rows[image_id]['source_sha256']:
+            raise ValueError('MongoDB image differs: ' + image_id)
+        return Image.open(io.BytesIO(data))
+
+    # Mask cuối (đã lấp lỗ), đúng mask đã dùng để trích đặc trưng
+    def mask_document(self, record):
+        with Image.open(self.asset(record['id'], 'mask')) as opened:
+            mask = np.array(opened)
+        if array_hash(mask) != record['mask_array_sha256']:
+            with Image.open(self.asset(record['id'])) as opened:
+                rgb = np.array(opened)
+            mask, _ = imaging.resolve_mask(mask, rgb, self.snapshot['known_masks'])
+            if mask is None or array_hash(mask) != record['mask_array_sha256']:
+                raise ValueError('Reviewed final mask differs: ' + record['id'])
+        buffer = io.BytesIO()
+        Image.fromarray(mask).save(buffer, format='PNG')
+        return {'bytes': buffer.getvalue(), 'mime': 'image/png', 'array_sha256': record['mask_array_sha256']}
+
+    def check_mask(self, image, record):
+        if 'mask' not in image:
+            return False
+        with Image.open(io.BytesIO(bytes(image['mask']['bytes']))) as opened:
+            return array_hash(np.array(opened)) == record['mask_array_sha256']
+
     def verify_database(self):
         # đọc lại từ DB để kiểm tra đã lưu đúng
         d = self.snapshot
@@ -121,28 +155,37 @@ class Repository:
             image = self.db.images.find_one({'_id': r['id']})
             if image is None or hashlib.sha256(bytes(image['image']['bytes'])).hexdigest() != r['sha']:
                 raise ValueError('MongoDB image differs: ' + r['id'])
+            if not self.check_mask(image, r):
+                raise ValueError('MongoDB mask missing/different, run init-db: ' + r['id'])
         return {'images': len(d['ids']), 'features': count, 'snapshot_id': self.sid, 'writes': 0}
 
     def initialize_database(self):
-        # Lưu DB (lệnh init-db): chỉ thêm document còn thiếu, không ghi đè
+        # Lưu DB (lệnh init-db): chỉ thêm phần còn thiếu, không ghi đè
         from bson import Binary, BSON
         db, d = (self.db, self.snapshot)
         index = {'_id': self.sid, 'snapshot': d}
         if len(BSON.encode(index)) >= 16 * 1024 * 1024:
             raise ValueError('Runtime exceeds MongoDB document size limit')
         documents = []
+        new_masks = []
         for r in d['records']:
             path = self.asset(r['id'])
             image = db.images.find_one({'_id': r['id']})
             if image is not None:
                 if hashlib.sha256(bytes(image['image']['bytes'])).hexdigest() != r['sha']:
                     raise ValueError('Existing MongoDB image conflicts: ' + r['id'])
+                # DB cũ chưa có mask thì chỉ thêm trường mask
+                if 'mask' not in image:
+                    new_masks.append((r['id'], self.mask_document(r)))
+                elif not self.check_mask(image, r):
+                    raise ValueError('Existing MongoDB mask conflicts: ' + r['id'])
             else:
                 with Image.open(path) as opened:
                     width, height = opened.size
-                # ảnh gốc
+                # ảnh gốc và mask
                 documents.append((db.images, {'_id': r['id'], 'image': {'bytes': Binary(path.read_bytes()),
-                    'filename': path.name, 'mime': 'image/jpeg', 'width': width, 'height': height, 'sha256': r['sha']}}))
+                    'filename': path.name, 'mime': 'image/jpeg', 'width': width, 'height': height, 'sha256': r['sha']},
+                    'mask': self.mask_document(r)}))
             # đặc trưng của ảnh, nối với images qua image_id
             feature = {'_id': self.sid + ':' + r['id'], 'snapshot_id': self.sid, 'image_id': r['id'],
                 'record': r, 'config': d['config']}
@@ -157,9 +200,11 @@ class Repository:
                 raise ValueError('Immutable document conflict: ' + document['_id'])
         for collection, document in missing:
             collection.insert_one(document)
+        for image_id, mask in new_masks:
+            db.images.update_one({'_id': image_id}, {'$set': {'mask': mask}})
         db.pwh_body_features.create_index([('snapshot_id', 1), ('image_id', 1)], unique=True)
         result = self.verify_database()
-        result['writes'] = len(missing)
+        result['writes'] = len(missing) + len(new_masks)
         return result
 
     def close(self):

@@ -76,7 +76,7 @@ Mọi đặc trưng chỉ tính trên pixel thuộc mask chai (M(x,y) = 1).
 
 | Collection | Mỗi document | Vai trò |
 |---|---|---|
-| `images` | `_id` = mã ảnh; bytes ảnh, tên file, kích thước, SHA-256 | Lưu ảnh gốc |
+| `images` | `_id` = mã ảnh; bytes ảnh, tên file, kích thước, SHA-256; bytes mask cuối (PNG) | Lưu ảnh gốc và mask; ảnh Top-5 đọc từ đây |
 | `pwh_body_features` | `_id` = snapshot:mã ảnh; `image_id`, `record.features` = 6 vector | **Đặc trưng của từng ảnh**: khi tìm kiếm, vector được đọc từ đây |
 | `pwh_body_indexes` | `_id` = mã snapshot; scaler, vector đóng gói, cây VP-tree | Tham số chuẩn hóa và chỉ mục |
 

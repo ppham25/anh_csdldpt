@@ -64,7 +64,7 @@ Khởi động MongoDB, hoặc container MongoDB có cổng `27017` được án
 .\CHAY_DEMO.cmd
 ```
 
-`init-db` thêm document còn thiếu, từ chối nội dung xung đột và không ghi đè dữ liệu đã có. Không cần file SQL: ba collection là `wine_cbir_trial.images`, `pwh_body_features`, `pwh_body_indexes`; ảnh và snapshot kèm dự án đủ để khôi phục chúng. Các lệnh kiểm tra và truy vấn không ghi MongoDB.
+`init-db` thêm document còn thiếu (và trường mask nếu CSDL cũ chưa có), từ chối nội dung xung đột và không ghi đè dữ liệu đã có. Không cần file SQL: ba collection là `wine_cbir_trial.images`, `pwh_body_features`, `pwh_body_indexes`; ảnh, mask và snapshot kèm dự án đủ để khôi phục chúng. Khi bật MongoDB, ảnh Top-5 được đọc từ collection `images`. Các lệnh kiểm tra và truy vấn không ghi MongoDB.
 
 Trên máy phát triển, `CHAY_DEMO.cmd` ưu tiên `.venv-rembg`; trên máy khác dùng `.venv`. Không sao chép môi trường ảo từ máy cũ.
 

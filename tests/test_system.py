@@ -39,6 +39,10 @@ class FakeCollection:
         self.documents[document['_id']] = copy.deepcopy(document)
         self.writes += 1
 
+    def update_one(self, query, update):
+        self.documents[query['_id']].update(copy.deepcopy(update['$set']))
+        self.writes += 1
+
     def create_index(self, *args, **kwargs):
         return 'snapshot_id_1_image_id_1'
 
@@ -63,6 +67,32 @@ class DatabaseTests(unittest.TestCase):
                 self.assertEqual(len(db.pwh_body_features.documents), 500)
                 self.assertEqual(identity(db.pwh_body_indexes.documents[repository.sid]['snapshot']),
                     repository.sid)
+        finally:
+            repository.close()
+
+    def test_old_database_gets_masks_and_images_open_from_database(self):
+        db = self.make_database()
+        repository = Repository()
+        try:
+            with patch.object(Repository, 'db', new_callable=unittest.mock.PropertyMock, return_value=db):
+                repository.initialize_database()
+                for document in db.images.documents.values():
+                    del document['mask']
+                with self.assertRaisesRegex(ValueError, 'mask missing'):
+                    repository.verify_database()
+                self.assertEqual(repository.initialize_database()['writes'], 500)
+                self.assertEqual(repository.initialize_database()['writes'], 0)
+                key = repository.snapshot['ids'][0]
+                loaded = Repository(mongodb=True)
+                with patch.object(Repository, 'asset', side_effect=AssertionError('read from disk')):
+                    with loaded.open_image(key) as opened:
+                        self.assertEqual(opened.size, (300, 400))
+                db.images.documents[key]['image']['bytes'] = b'changed'
+                with self.assertRaisesRegex(ValueError, 'image differs'):
+                    loaded.open_image(key)
+                del db.images.documents[key]
+                with self.assertRaisesRegex(ValueError, 'image missing'):
+                    loaded.open_image(key)
         finally:
             repository.close()
 
