@@ -191,6 +191,19 @@ class MaskTests(unittest.TestCase):
         t = imaging.canvas_transform((300, 400), preserve_standard=True)
         self.assertTrue(t['identity'])
 
+    def test_segmentation_ignores_white_canvas_around_coloured_photo(self):
+        photo = np.full((600, 800, 3), (70, 110, 160), dtype=np.uint8)
+        bottle = np.zeros((600, 800), dtype=np.uint8)
+        photo[60:540, 330:470] = (120, 20, 30)
+        bottle[60:540, 330:470] = 255
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'photo.png'
+            Image.fromarray(photo).save(path)
+            rgb, _, provenance = imaging.read_query(path)
+        expected = imaging.apply_canvas(bottle, provenance['canvas'], mask=True) > 0
+        found = imaging.tach_nen_tu_viet(rgb, provenance['canvas']) > 0
+        self.assertGreater((expected & found).sum() / (expected | found).sum(), 0.95)
+
     def test_mask_size_and_soft_values_are_not_silently_repaired(self):
         with tempfile.TemporaryDirectory() as directory:
             p = Path(directory)

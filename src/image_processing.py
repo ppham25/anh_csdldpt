@@ -198,8 +198,13 @@ def co_lai(anh, r):
 
 
 # Tách nền: ra mask 0/255 (255 là chai)
-def tach_nen_tu_viet(rgb, vien=3, r_dong=4):
-    anh = rgb.astype(np.float64)
+def tach_nen_tu_viet(rgb, canvas=None, vien=3, r_dong=4):
+    # ảnh đã đặt vào khung trắng thì chỉ xét phần ảnh thật, không lấy màu khung làm màu nền
+    x, y, w, h = 0, 0, rgb.shape[1], rgb.shape[0]
+    if canvas is not None:
+        x, y = canvas['offset_xy']
+        w, h = canvas['resized_size']
+    anh = rgb[y:y + h, x:x + w].astype(np.float64)
     # màu nền = trung vị màu các pixel sát viền ảnh
     vien_anh = np.concatenate([anh[:vien].reshape(-1, 3), anh[-vien:].reshape(-1, 3),
         anh[:, :vien].reshape(-1, 3), anh[:, -vien:].reshape(-1, 3)])
@@ -216,7 +221,9 @@ def tach_nen_tu_viet(rgb, vien=3, r_dong=4):
     nhan = tcd.gan_nhan_lien_thong(vat_the)
     dem = np.bincount(nhan.ravel())
     dem[0] = 0
-    mask = np.where(nhan == int(np.argmax(dem)), 255, 0).astype(np.uint8)
-    if mask.all():
+    vung_chai = np.where(nhan == int(np.argmax(dem)), 255, 0).astype(np.uint8)
+    if vung_chai.all():
         raise ValueError('Mask phủ kín ảnh; nền quá phức tạp, hãy cung cấp mask')
+    mask = np.zeros(rgb.shape[:2], dtype=np.uint8)
+    mask[y:y + h, x:x + w] = vung_chai
     return fill_enclosed(mask)

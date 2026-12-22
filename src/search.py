@@ -303,7 +303,7 @@ class SearchEngine:
             rgb, raw_mask, provenance = imaging.read_query(image, mask)
             t = perf_counter()
             if raw_mask is None and segmentation == 'tu_viet':
-                raw_mask = imaging.tach_nen_tu_viet(rgb)
+                raw_mask = imaging.tach_nen_tu_viet(rgb, provenance['canvas'])
                 provenance['segmentation'] = dict(method='tu_viet_otsu')
             elif raw_mask is None:
                 raw_mask = self.automatic_mask(rgb, timings)
