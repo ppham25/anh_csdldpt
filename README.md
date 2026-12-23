@@ -129,7 +129,7 @@ Tổng 727 giá trị thô. Khoảng cách mỗi bộ được chia trung vị k
 
 C100-C70 lấy chính xác 100 ứng viên gần nhất theo nhóm màu rồi tìm Top-5 C70 trong tập đó; không bảo đảm trùng Top-5 C70 trên toàn kho. Cache chỉ giữ tối đa 8 bộ vector trong RAM; không lưu sẵn Top-5.
 
-Snapshot mặc định: `085b02391d5c0d18f3946edf424054c0e5a0e40f8020640fee808ae064516ded`. Các đường dẫn lịch sử trong `record.source` và hồ sơ gốc được giữ để bảo toàn định danh và truy vết. Ứng dụng tra file hiện tại qua `data/manifest.csv`, không cần thư mục lịch sử tồn tại.
+Snapshot mặc định: `eaca67ff48e85b29de4b5150d22f5fce147542e5ba365f91c3131bfe7ce2e384`. Các đường dẫn lịch sử trong `record.source` và hồ sơ gốc được giữ để bảo toàn định danh và truy vết. Ứng dụng tra file hiện tại qua `data/manifest.csv`, không cần thư mục lịch sử tồn tại.
 
 ## Kết quả và giới hạn
 

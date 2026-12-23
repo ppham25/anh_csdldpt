@@ -1,31 +1,11 @@
 {
-  "schema_version": 1,
   "method": "C70",
-  "status": "development selection awaiting external user check",
-  "model_id": "d06ab50c8afc4248fc966aa725d090f0e33e72e813dc0a5c23c20c87bb64d560",
-  "source_index_id": "c9ea1fd7072b356062efa6afe8cd38de72f89c197074c9b4c64de143316d9036",
-  "selection": {
-    "scores_sha256": "34ce128f2899b53a701fcbaea7282fa4e92e8bd82d9a904d8a3cee861ce2b5fd",
-    "protocol_sha256": "df8129710b05dd112e49d84d93fdbb64266fd6a44edd8a12616ad3298bee16e7",
-    "labels_sha256": "98891df271817bfd35e3a1deb2406eeaef3ff30ed90108ea09ce488640fdedf5",
-    "method": "C70",
-    "development_p_at5": 0.8999999999999999,
-    "reason": "Ties C80 on P@5; retains more shape-relevant results and avoids its extra loss on add_031.",
-    "limitation": "Eight viewed development queries, one rater; no independent test."
-  },
+  "model_id": "04a2578d43a16a815f1f4a1f759c72f05c4977207690aeeb435bdd5bb1840a1d",
   "config": {
-    "version": "body_hsv_hue_v1",
     "body_start_fraction": 0.25,
-    "hue_bins": 18,
     "neutral_value_bins": 4,
-    "hue": "OpenCV H in [0,180), linear vote to two adjacent circular centers",
-    "chromatic_weight": "S/255 * V/255; remaining mass votes to neutral V bins",
-    "normalization": "all chromatic and neutral votes together sum one",
-    "flanks": "per-row foreground span: [10%,30%) and [70%,90%); fallback whole body if empty",
     "conditional_hue_bins": 6,
-    "conditional_confidence_tau": 0.05,
-    "conditional": "coarse circular hue normalized within chromatic mass; confidence=mean(S*V)/(mean(S*V)+.05)",
-    "note": "Course-inspired project choices, not slide-prescribed constants or proven improvements"
+    "conditional_confidence_tau": 0.05
   },
   "weights": [
     0.1,
@@ -35,7 +15,6 @@
     0.2,
     0.3
   ],
-  "mask_policy": "fill_reviewed_v1",
   "known_masks": {
     "853648e0826f76cbc5f2e9c43548583a7b19744e42a7875039a3fd433a22ae4c:40d414330e9d4c86e60092f42decabf94ede12aaa87b7ed3da5494e9ffd45eee": {
       "source": "add_030",
@@ -168,8 +147,6 @@
       "protected_holes": []
     }
   },
-  "known_mask_identity": "binary mask array SHA256 plus normalized RGB array SHA256",
-  "unknown_hole_policy": "require user review; no-hole mask passes unchanged",
   "ids": [
     "add_002",
     "add_003",
@@ -746188,32 +746165,5 @@
         }
       }
     }
-  },
-  "derived_from_runtime_id": "e297b9367219968114339dad5f31cf2dc0718826e37c2fe1e2fe6b262d033901",
-  "removed_duplicates": {
-    "wine_0211": "wine_0171",
-    "wine_0210": "wine_0169",
-    "wine_0386": "wine_0318",
-    "wine_0542": "wine_0315",
-    "wine_0400": "wine_0320",
-    "wine_0127": "add_026",
-    "wine_0379(1)": "wine_0298",
-    "wine_0078": "wine_0023",
-    "wine_0104": "wine_0023"
-  },
-  "build": {
-    "pipeline_version": "submission_v1",
-    "manifest_sha256": "950113a9153e1c9fa0dc0e9ee4802c874f4add6cb699f1ea97c0060db5adbd25"
-  },
-  "added_images": [
-    "add_094",
-    "add_095",
-    "add_096",
-    "add_097",
-    "add_098",
-    "add_099",
-    "add_100",
-    "add_101",
-    "add_102"
-  ]
+  }
 }
