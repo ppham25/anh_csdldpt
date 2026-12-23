@@ -5511,6 +5511,19 @@
       "manual_postprocessing": false
     }
   },
+  "add_103": {
+    "note": "Thêm ngày 2026-12-24, sau khi nộp báo cáo, thay cho wine_0533. Ảnh do nhóm gửi, đưa về khung 300x400.",
+    "source_sha256": "31ce26b8e18d64dd3e429e80115546b583d697a9c20ae57d99ae806ed189d55c",
+    "mask_sha256": "80caacdef162268420c117243421108ec255141d1659c731891b32b9b22d0220",
+    "segmentation": {
+      "model": "birefnet-general",
+      "threshold": 128,
+      "model_sha256": "58f621f00f5d756097615970a88a791584600dcf7c45b18a0a6267535a1ebd3c",
+      "rembg_version": "2.0.85",
+      "onnxruntime_version": "1.31.0",
+      "manual_postprocessing": false
+    }
+  },
   "wine_0001": {
     "original_manifest": {
       "image_id": "wine_0001",
