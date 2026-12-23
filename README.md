@@ -4,7 +4,7 @@ Dự án quản trị 500 ảnh chai rượu và sáu bộ đặc trưng trong M
 
 ## Tài liệu và gói nộp
 
-- [Báo cáo Câu 3–4](docs/BAO_CAO_CAU_3_4_NHOM_11_NOP.docx), [bản PDF](docs/BAO_CAO_CAU_3_4_NHOM_11_NOP.pdf).
+- [Báo cáo Câu 3–4](docs/BAO_CAO_CSDLDPT_Nhom11.docx).
 - [Báo cáo Câu 1–2](docs/BAO_CAO_CAU_1_2_NHOM_11.docx).
 - [Đề Câu 3–4](docs/DE_BAI_CAU_3_4.md), [hướng dẫn nộp và demo](docs/HUONG_DAN_NOP_BAI.md).
 - [Tài liệu bảo vệ](docs/TAI_LIEU_BAO_VE.md): code nào, ở đâu, định nghĩa đặc trưng, code chạy thế nào.
@@ -32,7 +32,7 @@ data/
   mask_review.json     Bản đối chiếu quyết định rà lỗ trong runtime
   provenance.json      Danh mục và hồ sơ phân đoạn gốc (gồm cả wine_0211 đã bỏ)
   models/              Thông tin/checksum BiRefNet, mô hình đã tạo mask cho 500 ảnh kho
-  demo/                20 ảnh chép từ kho, tách nền tự viết ra mask sạch, dùng để demo
+  demo/                20 ảnh đánh số chép từ kho, tách nền tự viết ra mask sạch, và vài ảnh thêm để demo
   examples/            14 ảnh mẫu, mask và kết quả tham chiếu (kho lúc nộp)
   evaluation/          Nhãn chấm, protocol và hồ sơ các vòng phát triển
     submission/        Minh chứng MongoDB, benchmark, GUI và kiểm thử bản nộp
