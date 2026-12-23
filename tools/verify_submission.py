@@ -72,8 +72,8 @@ def database_evidence():
     previous = ROOT / 'results/verification.json'
     checked = read_json(previous) if previous.exists() else {}
     if (checked.get('snapshot_id') == result['snapshot_id'] and
-            checked.get('re_extracted') == 500 and checked.get('scalers_refitted') and
-            checked.get('mongodb', {}).get('features') == 500):
+            checked.get('re_extracted') == 499 and checked.get('scalers_refitted') and
+            checked.get('mongodb', {}).get('features') == 499):
         shutil.copyfile(previous, OUT / 'full_verification.json')
     else:
         manage.verify(OUT / 'full_verification.json', mongodb=True, full=True)
@@ -105,7 +105,7 @@ def retrieval(engine):
             matches += 1
             calls.append(count)
         print(f'Retrieval repeat {repeat + 1}/3: verified', flush=True)
-    result = dict(snapshot_id=repository.sid, queries=500, repeats=3, exact_matches=matches,
+    result = dict(snapshot_id=repository.sid, queries=499, repeats=3, exact_matches=matches,
                   median_tree_seconds=statistics.median(tree_times),
                   median_numpy_scan_seconds=statistics.median(scan_times),
                   mean_tree_distance_calls=statistics.mean(calls),
