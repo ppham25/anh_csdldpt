@@ -81,7 +81,7 @@ class App:
         root.after(150, self.poll)
 
     def choose_image(self):
-        p = filedialog.askopenfilename(filetypes=[('Ảnh', '*.jpg *.jpeg *.png *.webp *.bmp')])
+        p = filedialog.askopenfilename(initialdir=ROOT / 'data/demo', filetypes=[('Ảnh', '*.jpg *.jpeg *.png *.webp *.bmp')])
         if p:
             self.image = Path(p)
             self.mask = None
