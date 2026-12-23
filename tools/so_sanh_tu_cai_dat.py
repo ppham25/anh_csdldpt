@@ -1,4 +1,4 @@
-# So hàm tự viết với OpenCV trên 500 ảnh (chỉ để kiểm tra, cần pip install opencv-python)
+# So hàm tự viết với OpenCV trên 499 ảnh (chỉ để kiểm tra, cần pip install opencv-python)
 import csv
 import sys
 from pathlib import Path

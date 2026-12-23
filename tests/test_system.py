@@ -95,12 +95,12 @@ class DatabaseTests(unittest.TestCase):
         try:
             with patch.object(Repository, 'db', new_callable=unittest.mock.PropertyMock, return_value=db):
                 first = repository.initialize_database()
-                self.assertEqual(first['writes'], 1001)
-                self.assertEqual(first['images'], 500)
+                self.assertEqual(first['writes'], 999)
+                self.assertEqual(first['images'], 499)
                 second = repository.initialize_database()
                 self.assertEqual(second['writes'], 0)
-                self.assertEqual(len(db.images.documents), 500)
-                self.assertEqual(len(db.pwh_body_features.documents), 500)
+                self.assertEqual(len(db.images.documents), 499)
+                self.assertEqual(len(db.pwh_body_features.documents), 499)
                 self.assertEqual(identity(db.pwh_body_indexes.documents[repository.sid]['snapshot']),
                     repository.sid)
         finally:
@@ -116,7 +116,7 @@ class DatabaseTests(unittest.TestCase):
                     del document['mask']
                 with self.assertRaisesRegex(ValueError, 'mask missing'):
                     repository.verify_database()
-                self.assertEqual(repository.initialize_database()['writes'], 500)
+                self.assertEqual(repository.initialize_database()['writes'], 499)
                 self.assertEqual(repository.initialize_database()['writes'], 0)
                 key = repository.snapshot['ids'][0]
                 loaded = Repository(mongodb=True)
@@ -158,7 +158,7 @@ class DatabaseTests(unittest.TestCase):
             out = Path(directory) / 'rebuilt'
             with patch('manage.corpus_raw', return_value=raw):
                 result = manage.rebuild(out)
-            self.assertEqual(result['images'], 500)
+            self.assertEqual(result['images'], 499)
             self.assertNotEqual(result['snapshot_id'], original_id)
             engine = SearchEngine(runtime=out / 'runtime.json')
             try:

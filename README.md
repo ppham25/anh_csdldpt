@@ -1,6 +1,6 @@
 # Hệ CSDL và tìm kiếm ảnh chai rượu — Nhóm 11
 
-Dự án quản trị 500 ảnh chai rượu và sáu bộ đặc trưng trong MongoDB, nhận ảnh truy vấn và trả năm ảnh gần nhất theo nội dung. Giao diện desktop dùng Tkinter. C70 là phương án mặc định; C100-C70 là đối chứng lọc 100 ứng viên theo màu rồi xếp lại bằng C70.
+Dự án quản trị 499 ảnh chai rượu và sáu bộ đặc trưng trong MongoDB, nhận ảnh truy vấn và trả năm ảnh gần nhất theo nội dung. Giao diện desktop dùng Tkinter. C70 là phương án mặc định; C100-C70 là đối chứng lọc 100 ứng viên theo màu rồi xếp lại bằng C70.
 
 ## Tài liệu và gói nộp
 
@@ -24,23 +24,23 @@ src/
   database.py          Manifest, checksum và khởi tạo/kiểm tra MongoDB
   manage.py            Xây kho, kiểm chứng, đánh giá và đóng gói
 data/
-  images/              500 ảnh JPEG RGB 300 × 400
-  masks/               500 mask nguồn nhị phân, cùng ID với ảnh
+  images/              499 ảnh JPEG RGB 300 × 400
+  masks/               499 mask nguồn nhị phân, cùng ID với ảnh
   manifest.csv         Ánh xạ ID sang file ảnh/mask và SHA-256
   runtime.json         Vector thô, scaler, vector đóng gói, cây và cấu hình
   runtime.sha256       Mã nội dung snapshot C70
   mask_review.json     Bản đối chiếu quyết định rà lỗ trong runtime
-  provenance.json      Danh mục và hồ sơ phân đoạn gốc
-  models/              Thông tin/checksum BiRefNet, mô hình đã tạo mask cho 500 ảnh kho
+  provenance.json      Danh mục và hồ sơ phân đoạn gốc (500 ảnh, gồm cả wine_0211 đã bỏ)
+  models/              Thông tin/checksum BiRefNet, mô hình đã tạo mask cho 499 ảnh kho
   demo/                20 ảnh chép từ kho, tách nền tự viết ra mask sạch, dùng để demo
-  examples/            14 ảnh mẫu, mask và kết quả tham chiếu
+  examples/            14 ảnh mẫu, mask và kết quả tham chiếu (kho 500 ảnh)
   evaluation/          Nhãn chấm, protocol và hồ sơ các vòng phát triển
     submission/        Minh chứng MongoDB, benchmark, GUI và kiểm thử bản nộp
 docs/                  Báo cáo và tài liệu gốc
 tests/                 Kiểm thử và kết quả tham chiếu
 tools/
   verify_submission.py Thu lại minh chứng và đo thời gian trên máy chạy
-  so_sanh_tu_cai_dat.py So hàm tự viết với OpenCV trên 500 ảnh (chỉ để kiểm chứng)
+  so_sanh_tu_cai_dat.py So hàm tự viết với OpenCV trên 499 ảnh (chỉ để kiểm chứng)
 CHAY_DEMO.cmd          Điểm chạy Windows
 requirements.txt       Các phiên bản thư viện đã dùng
 ```
@@ -68,13 +68,20 @@ Khởi động MongoDB, hoặc container MongoDB có cổng `27017` được án
 
 `init-db` thêm document còn thiếu (và trường mask nếu CSDL cũ chưa có), từ chối nội dung xung đột và không ghi đè dữ liệu đã có. Không cần file SQL: ba collection là `wine_cbir_trial.images`, `pwh_body_features`, `pwh_body_indexes`; ảnh, mask và snapshot kèm dự án đủ để khôi phục chúng. Khi bật MongoDB, ảnh Top-5 được đọc từ collection `images`. Các lệnh kiểm tra và truy vấn không ghi MongoDB.
 
+Máy đã có CSDL của kho 500 ảnh: `init-db` chỉ thêm, không xóa ảnh cũ, nên `images` vẫn còn `wine_0211`. Muốn CSDL chỉ có 499 ảnh thì xóa database `wine_cbir_trial` rồi chạy lại `init-db`, dữ liệu dựng lại được hết từ dự án:
+
+```powershell
+.\.venv\Scripts\python.exe -c "from pymongo import MongoClient; MongoClient().drop_database('wine_cbir_trial')"
+.\CHAY_DEMO.cmd init-db
+```
+
 Trên máy phát triển, `CHAY_DEMO.cmd` ưu tiên `.venv-rembg`; trên máy khác dùng `.venv`. Không sao chép môi trường ảo từ máy cũ.
 
 Tab "Xem và so 2 ảnh" nhận mã hai ảnh trong kho, hiện ảnh gốc, mask, ảnh đã tách nền, vector thô, vector đã chuẩn hóa và phần góp của từng bộ vào D. Tab này chỉ đọc dữ liệu.
 
 Trong giao diện, chọn ảnh rồi tìm Top-5. Mask là tùy chọn. Nếu bỏ trống mask, ứng dụng tự tách nền bằng thuật toán nhóm tự viết (màu nền viền ảnh, ngưỡng Otsu, phép đóng, vùng liên thông lớn nhất), hợp với ảnh nền trơn (trắng hoặc có màu). Ảnh nền rối thì nên cung cấp mask.
 
-Mask của 500 ảnh kho (`data/masks`) được tạo từ trước bằng mô hình có sẵn BiRefNet, rồi nhóm rà lại; hồ sơ ở `data/provenance.json` và `data/models/model_info.json`. Ứng dụng không chạy BiRefNet.
+Mask của 499 ảnh kho (`data/masks`) được tạo từ trước bằng mô hình có sẵn BiRefNet, rồi nhóm rà lại; hồ sơ ở `data/provenance.json` và `data/models/model_info.json`. Ứng dụng không chạy BiRefNet.
 
 Mask cung cấp sẵn phải là PNG mode L, chỉ chứa 0 và 255, khớp kích thước ảnh sau khi chỉnh EXIF. Có thể bỏ chọn MongoDB để dùng snapshot cục bộ; khi đã chọn MongoDB, lỗi kết nối được báo trực tiếp.
 
@@ -84,7 +91,7 @@ Mask cung cấp sẵn phải là PNG mode L, chỉ chứa 0 và 255, khớp kíc
 # Mỗi truy vấn cần một thư mục output mới
 .\CHAY_DEMO.cmd search --mongodb --image data/examples/demo_champagne/image.png --mask data/examples/demo_champagne/mask.png --output results/truy_van_1
 
-# Trích lại toàn kho, fit lại scaler và kiểm tra 500 truy vấn cây/quét
+# Trích lại toàn kho, fit lại scaler và kiểm tra 499 truy vấn cây/quét
 .\CHAY_DEMO.cmd check --mongodb --full
 
 # Tính lại P@5 bằng nhãn đã có; không tự sinh nhãn
@@ -122,10 +129,11 @@ Tổng 727 giá trị thô. Khoảng cách mỗi bộ được chia trung vị k
 
 C100-C70 lấy chính xác 100 ứng viên gần nhất theo nhóm màu rồi tìm Top-5 C70 trong tập đó; không bảo đảm trùng Top-5 C70 trên toàn kho. Cache chỉ giữ tối đa 8 bộ vector trong RAM; không lưu sẵn Top-5.
 
-Snapshot mặc định: `c9cadbd5e84c6abfebab74f4d31abdb033b26003524abd1243125df9ce22f423`. Các đường dẫn lịch sử trong `record.source` và hồ sơ gốc được giữ để bảo toàn định danh và truy vết. Ứng dụng tra file hiện tại qua `data/manifest.csv`, không cần thư mục lịch sử tồn tại.
+Snapshot mặc định: `70ce4b99593309ce00a0d54882f6fb172fd1a3a76d2684d97c39aca9be06e2cf`. Các đường dẫn lịch sử trong `record.source` và hồ sơ gốc được giữ để bảo toàn định danh và truy vết. Ứng dụng tra file hiện tại qua `data/manifest.csv`, không cần thư mục lịch sử tồn tại.
 
 ## Kết quả và giới hạn
 
+- Các hồ sơ dưới đây làm trên kho 500 ảnh của bản đã nộp (snapshot `c9cadbd5…`). Sau đó nhóm bỏ `wine_0211` vì trùng ảnh với `wine_0171`, kho hiện có 499 ảnh; P@5 tính lại vẫn như cũ.
 - Kiểm tra MongoDB và trích lại 500 ảnh, fit lại scaler, đối chiếu 500 truy vấn: [full_verification.json](data/evaluation/submission/full_verification.json).
 - Bản đã nộp đạt 20/20 kiểm thử, khi đó còn ca chạy BiRefNet trên CPU: [tests.log](data/evaluation/submission/tests.log). Hồ sơ 210/46 ca trong `data/evaluation/performance/verification.json` thuộc bản mã lịch sử.
 - C70 có P@5 trung bình 0,90 trên tám truy vấn phát triển và 1,00 trên bốn truy vấn demo bổ sung. C100-C70 tương ứng 0,925 và 1,00. [Điểm tái tính](data/evaluation/submission/quality_scores.json).
@@ -133,7 +141,7 @@ Snapshot mặc định: `c9cadbd5e84c6abfebab74f4d31abdb033b26003524abd1243125df
 
 P@5 dựa trên một người chấm và các truy vấn đã dùng khi phát triển/demo; đây không phải tập kiểm thử chất lượng độc lập. Một kết quả đạt khi cả điểm màu và dáng từ 0,5 trở lên. Không suy rộng số liệu này thành độ chính xác chung cho mọi ảnh mới.
 
-Kho ảnh còn nền phức tạp, tay, che khuất, ảnh có chai khác trong nền và nền nhìn xuyên kính. Mask chọn chủ thể không chứng minh 500 ảnh đều đạt mọi yêu cầu bố cục; [nhận xét rà dữ liệu](data/evaluation/dataset_review.json) ghi rõ phạm vi kiểm tra. Chưa có mask chuẩn thủ công cho toàn kho để đo độ chính xác phân đoạn.
+Kho ảnh còn nền phức tạp, tay, che khuất, ảnh có chai khác trong nền và nền nhìn xuyên kính. Mask chọn chủ thể không chứng minh 499 ảnh đều đạt mọi yêu cầu bố cục; [nhận xét rà dữ liệu](data/evaluation/dataset_review.json) ghi rõ phạm vi kiểm tra. Chưa có mask chuẩn thủ công cho toàn kho để đo độ chính xác phân đoạn.
 
 ## Đề bài gốc được lưu lại
 
