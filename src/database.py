@@ -150,7 +150,7 @@ class Repository:
             raise ValueError('MongoDB feature count differs')
         for r in d['records']:
             f = self.db.pwh_body_features.find_one({'_id': self.sid + ':' + r['id']})
-            if f is None or f['record'] != r or f['config'] != d['config']:
+            if f is None or f['record'] != r:
                 raise ValueError('MongoDB feature differs: ' + r['id'])
             image = self.db.images.find_one({'_id': r['id']})
             if image is None or hashlib.sha256(bytes(image['image']['bytes'])).hexdigest() != r['sha']:
@@ -188,7 +188,7 @@ class Repository:
                     'mask': self.mask_document(r)}))
             # đặc trưng của ảnh, nối với images qua image_id
             feature = {'_id': self.sid + ':' + r['id'], 'snapshot_id': self.sid, 'image_id': r['id'],
-                'record': r, 'config': d['config']}
+                'record': r}
             documents.append((db.pwh_body_features, feature))
         documents.append((db.pwh_body_indexes, index))
         missing = []

@@ -97,8 +97,6 @@ def rebuild(output):
         d['scalers'] = scalers
         d['blocks'] = {k: v.tolist() for k, v in packed.items()}
         d['tree'] = VPTree(packed, d['ids'], d['kernel_weights']).root
-        d['derived_from_runtime_id'] = repository.sid
-        d['build'] = dict(pipeline_version='submission_v1', manifest_sha256=file_hash(ROOT / 'data/manifest.csv'))
         d['model_id'] = identity({'records': d['records'], 'scalers': scalers, 'config': d['config'],
             'weights': d['weights']})
         out.mkdir(parents=True)
