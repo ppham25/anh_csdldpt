@@ -15,6 +15,7 @@ Dự án quản trị 500 ảnh chai rượu và sáu bộ đặc trưng trong M
 ```text
 src/
   app.py               Giao diện và lệnh chạy
+  so_sanh.py           Tab "Xem và so 2 ảnh": ảnh đã tách nền, 6 vector, khoảng cách từng bộ
   worker.py            Tiến trình nền dùng lại trong một phiên
   tu_cai_dat.py        Thuật toán nhóm tự viết: RGB→HSV, histogram, moment Hu, hộp bao, loang BFS, L1/L2
   image_processing.py  Chuẩn hóa ảnh, tách nền tự viết (mặc định) hoặc BiRefNet, mask và lỗ kín
@@ -67,6 +68,8 @@ Khởi động MongoDB, hoặc container MongoDB có cổng `27017` được án
 `init-db` thêm document còn thiếu (và trường mask nếu CSDL cũ chưa có), từ chối nội dung xung đột và không ghi đè dữ liệu đã có. Không cần file SQL: ba collection là `wine_cbir_trial.images`, `pwh_body_features`, `pwh_body_indexes`; ảnh, mask và snapshot kèm dự án đủ để khôi phục chúng. Khi bật MongoDB, ảnh Top-5 được đọc từ collection `images`. Các lệnh kiểm tra và truy vấn không ghi MongoDB.
 
 Trên máy phát triển, `CHAY_DEMO.cmd` ưu tiên `.venv-rembg`; trên máy khác dùng `.venv`. Không sao chép môi trường ảo từ máy cũ.
+
+Tab "Xem và so 2 ảnh" nhận mã hai ảnh trong kho, hiện ảnh gốc, mask, ảnh đã tách nền, vector thô, vector đã chuẩn hóa và phần góp của từng bộ vào D. Tab này chỉ đọc dữ liệu.
 
 Trong giao diện, chọn ảnh rồi tìm Top-5. Mask là tùy chọn. Nếu bỏ trống mask, mặc định ứng dụng tự tách nền bằng thuật toán nhóm tự viết (màu nền viền ảnh, ngưỡng Otsu, phép đóng, vùng liên thông lớn nhất), hợp với ảnh nền trơn (trắng hoặc có màu). Chọn "Tách nền: BiRefNet" (hoặc `--segmentation birefnet`) để dùng `data/models/birefnet-general.onnx` trên CPU; ảnh mới có thể mất hàng chục giây hoặc lâu hơn tùy máy. Model không được lưu trong Git và ứng dụng không tự tải model. Muốn tự tạo mask, tải model theo mục bên dưới. Nếu không có model, vẫn có thể tìm kiếm khi cung cấp mask PNG hợp lệ.
 

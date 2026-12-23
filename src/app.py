@@ -11,6 +11,7 @@ from datetime import datetime
 from PIL import Image, ImageTk
 import sys
 from worker import Client, request_arguments
+from so_sanh import SoSanhTab
 ROOT = Path(__file__).resolve().parents[1]
 
 def create_root():
@@ -74,6 +75,7 @@ class App:
         tabs.add(detail, text='Giá trị trung gian và provenance')
         self.text = tk.Text(detail, wrap='word')
         self.text.pack(fill='both', expand=True)
+        self.so_sanh = SoSanhTab(tabs, self.mongo)
         ttk.Button(root, text='Mở kết quả JSON đã lưu', command=self.saved).pack(pady=5)
         root.protocol('WM_DELETE_WINDOW', self.close)
         root.after(150, self.poll)
@@ -219,6 +221,7 @@ class App:
 
     def close(self):
         self.closed = True
+        self.so_sanh.dong()
         self.backend.close()
         self.root.destroy()
 

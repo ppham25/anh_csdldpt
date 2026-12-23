@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / 'src'))
 import features
 import image_processing as imaging
 from database import Repository, identity, read_json
-from search import BLOCKS, SearchEngine, VPTree
+from search import BLOCKS, SearchEngine, VPTree, distance
 from worker import Client, request_arguments
 
 class FakeCollection:
@@ -45,6 +45,42 @@ class FakeCollection:
 
     def create_index(self, *args, **kwargs):
         return 'snapshot_id_1_image_id_1'
+
+class CompareTests(unittest.TestCase):
+
+    def test_two_corpus_images_match_search_distance(self):
+        try:
+            import so_sanh
+        except ImportError as error:
+            self.skipTest(str(error))
+        repository = Repository()
+        d = repository.snapshot
+        tree = VPTree({k: np.asarray(v) for k, v in d['blocks'].items()}, d['ids'], d['kernel_weights'], d['tree'])
+        for a, b in (('wine_0567', 'wine_0100'), ('wine_0271', 'wine_0333'), ('wine_0567', 'wine_0563')):
+            result = so_sanh.so_hai_anh(repository, a, b)
+            expected = distance(tree.point(d['ids'].index(a)), tree.point(d['ids'].index(b)))
+            self.assertAlmostEqual(result['D'], expected, places=12)
+        self.assertAlmostEqual(so_sanh.so_hai_anh(repository, 'wine_0567', 'wine_0567')['D'], 0, places=12)
+
+    def test_cutout_whitens_only_background(self):
+        try:
+            import so_sanh
+        except ImportError as error:
+            self.skipTest(str(error))
+        rgb, mask, cutout = so_sanh.doc_anh(Repository(), 'wine_0563')
+        self.assertTrue((cutout[mask == 0] == 255).all())
+        np.testing.assert_array_equal(cutout[mask != 0], rgb[mask != 0])
+
+    def test_every_vector_component_has_a_name(self):
+        try:
+            import so_sanh
+        except ImportError as error:
+            self.skipTest(str(error))
+        for key, size in zip(features.KEYS, features.DIMENSIONS):
+            names = [so_sanh.y_nghia(key, i) for i in range(size)]
+            self.assertEqual(len(set(names)), size)
+        # H=90, S=200, V=100 rơi vào ô 77
+        self.assertEqual(so_sanh.y_nghia('global_color', 77), 'H 180-225°, S 75-100%, V 25-50%')
 
 class DatabaseTests(unittest.TestCase):
 
