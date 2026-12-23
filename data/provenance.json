@@ -5394,6 +5394,19 @@
       "processing_seconds": 24.60934179998003
     }
   },
+  "add_094": {
+    "note": "Thêm ngày 2026-12-23, sau khi nộp báo cáo, thay cho wine_0211 (trùng ảnh với wine_0171). Ảnh do nhóm gửi, đưa về khung 300x400.",
+    "source_sha256": "e239cbb46ba5baad65778dfe7ba6332f87898087bfd093ddef1d1e6d3a213134",
+    "mask_sha256": "0dfebab34ae8967353197c31704be277edbc832750efdc7c105558c820d41ca3",
+    "segmentation": {
+      "model": "birefnet-general",
+      "threshold": 128,
+      "model_sha256": "58f621f00f5d756097615970a88a791584600dcf7c45b18a0a6267535a1ebd3c",
+      "rembg_version": "2.0.85",
+      "onnxruntime_version": "1.31.0",
+      "manual_postprocessing": false
+    }
+  },
   "wine_0001": {
     "original_manifest": {
       "image_id": "wine_0001",

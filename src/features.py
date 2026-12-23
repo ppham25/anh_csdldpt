@@ -236,7 +236,7 @@ def transform(raw, scalers):
         result[key] = (np.asarray(raw[key], dtype=np.float64) - mean) / std / scale
     return result
 
-# Tính tham số chuẩn hóa từ 499 ảnh kho: shape và glcm dùng z-score,
+# Tính tham số chuẩn hóa từ 500 ảnh kho: shape và glcm dùng z-score,
 # scale = trung vị khoảng cách giữa các cặp ảnh để 6 bộ cùng thang
 def fit(raw):
     validate_raw(raw)

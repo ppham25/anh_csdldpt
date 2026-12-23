@@ -235,7 +235,7 @@ def main():
     query.add_argument('--runtime', help='Snapshot JSON khác; mặc định data/runtime.json')
     check = commands.add_parser('check', help='Kiểm tra ảnh, mask, runtime và cây')
     check.add_argument('--mongodb', action='store_true')
-    check.add_argument('--full', action='store_true', help='Trích lại 499 ảnh và fit lại scaler')
+    check.add_argument('--full', action='store_true', help='Trích lại 500 ảnh và fit lại scaler')
     check.add_argument('--output', default=str(ROOT / 'results/verification.json'))
     commands.add_parser('init-db', help='Nhập các document còn thiếu vào MongoDB; không ghi đè')
     build = commands.add_parser('build', help='Trích toàn kho và dựng snapshot vào thư mục mới')
