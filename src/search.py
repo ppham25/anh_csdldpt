@@ -83,7 +83,7 @@ class VPTree:
         visit(self.root)
         return (best, calls)
 
-    # Quét hết 499 ảnh, dùng để đối chiếu với cây
+    # Quét hết 500 ảnh, dùng để đối chiếu với cây
     def brute(self, q, k=5, excluded=()):
         blocked = set(excluded)
         result = sorted(((distance(q, self.point(i), self.weights), key, i) for i, key in enumerate(self.ids) if key not in blocked))

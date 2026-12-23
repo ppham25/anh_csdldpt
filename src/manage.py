@@ -10,7 +10,7 @@ import image_processing as imaging
 import tu_cai_dat as tcd
 from search import BLOCKS, SearchEngine, VPTree
 
-# Trích đặc trưng cho cả 499 ảnh kho
+# Trích đặc trưng cho cả 500 ảnh kho
 def corpus_raw(repository, compare=True):
     records = []
     for index, record in enumerate(repository.snapshot['records'], 1):
@@ -80,7 +80,7 @@ def verify(output, mongodb=False, full=False):
     finally:
         engine.close()
 
-# Lệnh build: trích lại 499 ảnh, tính chuẩn hóa, dựng cây, ghi ra thư mục mới
+# Lệnh build: trích lại 500 ảnh, tính chuẩn hóa, dựng cây, ghi ra thư mục mới
 def rebuild(output):
     out = Path(output).resolve()
     if out.exists():

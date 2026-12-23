@@ -22,9 +22,9 @@ Tất cả phép tính cốt lõi đều do nhóm tự viết, **không dùng Op
 | Tách nền ảnh truy vấn (màu nền, Otsu, phép đóng, liên thông) | `tach_nen_tu_viet`, `nguong_otsu`, `gian_no`, `co_lai` | `src/image_processing.py` |
 | Lấp lỗ kín trong mask | `fill_enclosed` | `src/image_processing.py` |
 
-Thư viện chỉ dùng cho việc phụ trợ: NumPy (chứa mảng, cộng/nhân mảng), Pillow (đọc/ghi file ảnh, co ảnh), Tkinter (giao diện), PyMongo (kết nối MongoDB). BiRefNet chỉ được dùng để chuẩn bị mask cho 499 ảnh kho, ứng dụng không chạy nó.
+Thư viện chỉ dùng cho việc phụ trợ: NumPy (chứa mảng, cộng/nhân mảng), Pillow (đọc/ghi file ảnh, co ảnh), Tkinter (giao diện), PyMongo (kết nối MongoDB). BiRefNet chỉ được dùng để chuẩn bị mask cho 500 ảnh kho, ứng dụng không chạy nó.
 
-**Kiểm chứng:** `tools/so_sanh_tu_cai_dat.py` so hàm tự viết với OpenCV trên 499 ảnh: 0 khác biệt. Lệnh `CHAY_DEMO.cmd check --full` trích lại 499 ảnh bằng code mới: vector, scaler và 499 truy vấn cây đều khớp snapshot.
+**Kiểm chứng:** `tools/so_sanh_tu_cai_dat.py` so hàm tự viết với OpenCV trên 500 ảnh: 0 khác biệt. Lệnh `CHAY_DEMO.cmd check --full` trích lại 500 ảnh bằng code mới: vector, scaler và 500 truy vấn cây đều khớp snapshot.
 
 ## 2. Định nghĩa từng bộ đặc trưng
 
@@ -86,7 +86,7 @@ Liên kết: `images._id` = `pwh_body_features.image_id`. Collection `pwh_body_f
 
 **Xây CSDL** (`CHAY_DEMO.cmd init-db`):
 `app.main` → `Repository.initialize_database` → với mỗi ảnh: ghi `images`, ghi `pwh_body_features` (6 vector) → ghi `pwh_body_indexes` → đọc lại để kiểm tra.
-(Dựng lại vector từ ảnh: `CHAY_DEMO.cmd build`, tức `manage.rebuild` → `features.extract` cho 499 ảnh → `features.fit` → `VPTree`.)
+(Dựng lại vector từ ảnh: `CHAY_DEMO.cmd build`, tức `manage.rebuild` → `features.extract` cho 500 ảnh → `features.fit` → `VPTree`.)
 
 **Truy vấn** (giao diện hoặc `CHAY_DEMO.cmd search --image ... --output ...`):
 1. `image_processing.read_query`: đọc ảnh, xoay theo EXIF, đưa về khung 300×400.
@@ -99,10 +99,10 @@ Liên kết: `images._id` = `pwh_body_features.image_id`. Collection `pwh_body_f
 
 ## 6. Câu hỏi có thể gặp và gợi ý trả lời
 
-- **"Em có dùng thư viện không?"** Phần đặc trưng, khoảng cách, chỉ mục và tách nền ảnh truy vấn đều tự viết, nằm trong `tu_cai_dat.py`, `features.py`, `search.py`. Nhóm có công cụ chứng minh kết quả trùng với OpenCV trên 499 ảnh.
-- **"Mask của 499 ảnh kho lấy ở đâu?"** Nói thật: mask kho được chuẩn bị bằng mô hình tách nền có sẵn (BiRefNet), nhóm rà lại bằng mắt và lấp lỗ bằng code của nhóm. Với ảnh truy vấn, hệ thống dùng bộ tách nền nhóm tự viết. Bộ này tốt với ảnh nền trơn, còn với nền rối thì nên cung cấp mask.
+- **"Em có dùng thư viện không?"** Phần đặc trưng, khoảng cách, chỉ mục và tách nền ảnh truy vấn đều tự viết, nằm trong `tu_cai_dat.py`, `features.py`, `search.py`. Nhóm có công cụ chứng minh kết quả trùng với OpenCV trên 500 ảnh.
+- **"Mask của 500 ảnh kho lấy ở đâu?"** Nói thật: mask kho được chuẩn bị bằng mô hình tách nền có sẵn (BiRefNet), nhóm rà lại bằng mắt và lấp lỗ bằng code của nhóm. Với ảnh truy vấn, hệ thống dùng bộ tách nền nhóm tự viết. Bộ này tốt với ảnh nền trơn, còn với nền rối thì nên cung cấp mask.
 - **"Sao báo cáo Câu 2 có 4 bộ mà hệ thống có 6?"** Khi thử nghiệm, 4 bộ ban đầu nhầm màu ở vài ca vì nhãn sáng lấn át màu thân. Nhóm thêm PWH (đúng kỹ thuật histogram có trọng số ở slide 15) và C10 (tách màu thân khỏi màu nhãn). Báo cáo Câu 3–4 đã trình bày đủ 6 bộ và số liệu so sánh (mục 4c.4).
-- **"VP-tree là gì, sao không dùng cây k-d?"** VP-tree giống cây k-d ở chỗ mỗi nút chia đôi dữ liệu, nhưng chia theo khoảng cách tới một điểm mốc chứ không theo trục. Vector có 727 chiều và khoảng cách trộn L1 với L2, nên không chia theo trục được. Với 499 ảnh thì quét toàn bộ vẫn nhanh hơn (báo cáo 4c.6 đã ghi). Cây được giữ để thể hiện cấu trúc chỉ mục và sẽ có lợi khi kho lớn hơn.
+- **"VP-tree là gì, sao không dùng cây k-d?"** VP-tree giống cây k-d ở chỗ mỗi nút chia đôi dữ liệu, nhưng chia theo khoảng cách tới một điểm mốc chứ không theo trục. Vector có 727 chiều và khoảng cách trộn L1 với L2, nên không chia theo trục được. Với 500 ảnh thì quét toàn bộ vẫn nhanh hơn (báo cáo 4c.6 đã ghi). Cây được giữ để thể hiện cấu trúc chỉ mục và sẽ có lợi khi kho lớn hơn.
 - **"Bộ dữ liệu có nền rối, có tay cầm?"** Thừa nhận giới hạn. Đặc trưng chỉ tính trên vùng mask, nên nền không đi vào vector. Hướng cải thiện là chụp lại với nền trơn và tỉ lệ khung đồng đều.
 - **"Trọng số 0,7/0,25/0,05 ở đâu ra?"** Chọn qua đối chứng trên 8 truy vấn phát triển (báo cáo 4c.5). Đây là giới hạn: tập đánh giá còn nhỏ.
 
@@ -114,8 +114,8 @@ Theo kinh nghiệm của các nhóm đã bảo vệ: có 3 người hỏi, mỗi
 
 | Câu hỏi | Trả lời ngắn |
 |---|---|
-| Bộ dữ liệu có bao nhiêu ảnh, định dạng, kích thước? | 499 ảnh JPEG, hệ màu RGB, 300 × 400 (rộng × cao), tỉ lệ khung 3/4. Không có hai file trùng hệt (499 mã SHA-256 khác nhau). |
-| Đề yêu cầu ít nhất 500, báo cáo ghi 500, sao còn 499? | Lúc nộp có 500. Sau đó nhóm thấy `wine_0211` và `wine_0171` là cùng một ảnh, chỉ cắt khác nhau, nên bỏ `wine_0211` và tính lại chuẩn hóa, cây. Kho đang thiếu 1 ảnh so với đề. P@5 tính lại không đổi. |
+| Bộ dữ liệu có bao nhiêu ảnh, định dạng, kích thước? | 500 ảnh JPEG, hệ màu RGB, 300 × 400 (rộng × cao), tỉ lệ khung 3/4. Không có hai file trùng hệt (500 mã SHA-256 khác nhau). |
+| Kho bây giờ có đúng kho trong báo cáo không? | Khác 1 ảnh. Sau khi nộp nhóm thấy `wine_0211` và `wine_0171` là cùng một ảnh, chỉ cắt khác nhau, nên bỏ `wine_0211`, thêm `add_094` và tính lại chuẩn hóa, cây. Vẫn đủ 500 ảnh. P@5 trong báo cáo là số đo trên kho lúc nộp; kho mới có cặp `add_026`, `add_094` chưa chấm nhãn nên chưa tính lại P@5. |
 | Ảnh lấy ở đâu? | Nhóm sưu tầm trên mạng. Mỗi ảnh chọn một chai chính, chụp ngang tầm thân chai, chính diện, thấy nắp, cổ, thân, đáy. |
 | Chuẩn hóa ảnh thế nào? | Xoay theo EXIF, chuyển RGB, co đồng tỉ lệ (không kéo méo) và đặt giữa khung trắng 300 × 400. Code: `image_processing.canvas_transform`, `apply_canvas`. |
 | Các chai giống nhau ở đâu? | Cùng cấu trúc nắp, cổ, vai, thân, đáy; trục chai gần thẳng đứng; có nhãn trên thân. |
@@ -134,7 +134,7 @@ Theo kinh nghiệm của các nhóm đã bảo vệ: có 3 người hỏi, mỗi
 | Ảnh và đặc trưng liên kết thế nào? | Bằng mã ảnh: `images._id` = `pwh_body_features.image_id`. Mỗi document đặc trưng còn có `snapshot_id` cho biết thuộc phiên bản nào. |
 | Một document đặc trưng gồm gì? | `_id`, `snapshot_id`, `image_id`, `record` (mã băm ảnh, mã băm mask, `features` gồm 6 mảng: global_color 128, regions 384, shape 9, glcm 4, joint 192, body_conditional 10), `config`. |
 | Có đánh chỉ mục không? | Có hai loại. MongoDB có chỉ mục duy nhất (snapshot_id, image_id) để tra đặc trưng theo mã ảnh. Còn để tìm ảnh gần nhất theo nội dung thì nhóm tự cài VP-tree, vì MongoDB không hỗ trợ tìm láng giềng với khoảng cách tự định nghĩa. |
-| Khi truy vấn, CSDL được dùng thế nào? | Đọc 499 document từ `pwh_body_features` lấy vector, đọc scaler và cây từ `pwh_body_indexes`, rồi trích đặc trưng ảnh mới, tính D tới các ảnh và lấy 5 ảnh nhỏ nhất. Code: `database.Repository`. |
+| Khi truy vấn, CSDL được dùng thế nào? | Đọc 500 document từ `pwh_body_features` lấy vector, đọc scaler và cây từ `pwh_body_indexes`, rồi trích đặc trưng ảnh mới, tính D tới các ảnh và lấy 5 ảnh nhỏ nhất. Code: `database.Repository`. |
 | Thêm một ảnh mới vào kho thì sao? | Trích 6 vector, fit lại tham số chuẩn hóa trên kho mới và dựng lại cây, rồi ghi thành một phiên bản (snapshot) mới (`CHAY_DEMO.cmd build`, `init-db`). Phiên bản cũ vẫn giữ nguyên. |
 | Snapshot là gì? | Một phiên bản dữ liệu chạy: vector, tham số chuẩn hóa, cây. Mã snapshot là SHA-256 của nội dung, nên biết chắc đang dùng đúng dữ liệu nào. |
 | Liên hệ bài giảng? | Đây là siêu dữ liệu dựa trên nội dung (bài 6): đặc trưng ảnh lưu cùng ảnh. Mô hình document gần với mô hình hướng đối tượng (bài 5): mỗi ảnh là một đối tượng có tập thuộc tính. |

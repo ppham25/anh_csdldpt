@@ -9,7 +9,7 @@ Gói hoàn thiện là `dist/Nhom_11_CSDLDPT_NOP.zip`. Sau giải nén, thư m�
 | Báo cáo Câu 3–4                                 | `docs/BAO_CAO_CAU_3_4_NHOM_11_NOP.docx`, `.pdf`  |
 | Báo cáo Câu 1–2 để đối chiếu                    | `docs/BAO_CAO_CAU_1_2_NHOM_11.docx`              |
 | Mã trích đặc trưng, CSDL, tìm kiếm, giao diện   | Toàn bộ `src/`                                   |
-| 499 ảnh, mask, vector, scaler, chỉ mục và model | Toàn bộ `data/`                                  |
+| 500 ảnh, mask, vector, scaler, chỉ mục và model | Toàn bộ `data/`                                  |
 | Phiếu chấm và kết quả tái lập                   | `data/evaluation/`, đặc biệt `submission/`       |
 | Kiểm thử và mã thu minh chứng                   | `tests/`, `tools/verify_submission.py`           |
 | Cài đặt và khởi chạy                            | `README.md`, `requirements.txt`, `CHAY_DEMO.cmd` |
@@ -30,7 +30,7 @@ Không cần file `.sql`. `init-db` dựng lại ba collection từ ảnh, mask 
 
 ## Trình tự demo
 
-1. Cho xem MongoDB: 499 ảnh và 499 bản ghi của snapshot C70 đang chọn. CSDL có thể chứa nhiều snapshot nên tổng số document đặc trưng có thể lớn hơn 499.
+1. Cho xem MongoDB: 500 ảnh và 500 bản ghi của snapshot C70 đang chọn. CSDL có thể chứa nhiều snapshot nên tổng số document đặc trưng có thể lớn hơn 500.
 2. Mở giao diện, giữ tùy chọn MongoDB, chọn C70 và chọn ảnh chai nền trơn, ví dụ trong `data/demo`. Bỏ trống mask để minh họa hàm tách nền nhóm tự viết.
 3. Nếu có lỗ kín chưa được rà, xem vùng được đánh dấu và quyết định giữ/lấp dựa vào ảnh. Chờ đủ năm kết quả.
 4. Giải thích D nhỏ hơn là gần hơn. Mở tab giá trị trung gian, chỉ ra sáu bộ đặc trưng, đóng góp và tổng khoảng cách.
