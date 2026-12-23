@@ -1,12 +1,12 @@
 # Nộp bài và demo Câu 3–4 — Nhóm 11
 
-Gói hoàn thiện là `dist/Nhom_11_CSDLDPT_NOP.zip`. Sau giải nén, thư mục `Nhom_11/` chứa báo cáo, mã, dữ liệu, model, hướng dẫn và minh chứng. File V4 gốc trong Downloads được giữ nguyên; báo cáo đã sửa nằm tại `docs/BAO_CAO_CAU_3_4_NHOM_11_NOP.docx` và bản PDF cùng tên.
+Gói hoàn thiện là `dist/Nhom_11_CSDLDPT_NOP.zip`. Sau giải nén, thư mục `Nhom_11/` chứa báo cáo, mã, dữ liệu, model, hướng dẫn và minh chứng. File V4 gốc trong Downloads được giữ nguyên; báo cáo đã sửa nằm tại `docs/BAO_CAO_CSDLDPT_Nhom11.docx`.
 
 ## Thành phần nộp
 
 | Thành phần                                      | Vị trí                                           |
 | ----------------------------------------------- | ------------------------------------------------ |
-| Báo cáo Câu 3–4                                 | `docs/BAO_CAO_CAU_3_4_NHOM_11_NOP.docx`, `.pdf`  |
+| Báo cáo Câu 3–4                                 | `docs/BAO_CAO_CSDLDPT_Nhom11.docx`               |
 | Báo cáo Câu 1–2 để đối chiếu                    | `docs/BAO_CAO_CAU_1_2_NHOM_11.docx`              |
 | Mã trích đặc trưng, CSDL, tìm kiếm, giao diện   | Toàn bộ `src/`                                   |
 | 500 ảnh, mask, vector, scaler, chỉ mục và model | Toàn bộ `data/`                                  |

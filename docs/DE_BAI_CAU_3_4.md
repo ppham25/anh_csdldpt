@@ -12,4 +12,4 @@ Nguồn: báo cáo PDF lần đầu, được giữ trong `tai_lieu_goc/Báo Cá
 
 **c.** Đánh giá các kết quả đã đạt được.
 
-Báo cáo nộp tương ứng: `BAO_CAO_CAU_3_4_NHOM_11_NOP.docx` và bản PDF cùng tên. Câu 5 yêu cầu demo hệ thống, là mục riêng trong đề.
+Báo cáo nộp tương ứng: `BAO_CAO_CSDLDPT_Nhom11.docx`. Câu 5 yêu cầu demo hệ thống, là mục riêng trong đề.
