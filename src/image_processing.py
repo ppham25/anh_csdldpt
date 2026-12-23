@@ -1,12 +1,9 @@
 # Đọc ảnh, đưa về 300x400, tách nền, xử lý mask
 import hashlib
-import os
 from pathlib import Path
-from importlib.metadata import version
 import numpy as np
 from PIL import Image, ImageOps
 import tu_cai_dat as tcd
-ROOT = Path(__file__).resolve().parents[1]
 
 def array_hash(array):
     return hashlib.sha256(array.tobytes()).hexdigest()
@@ -54,45 +51,6 @@ def read_query(image, mask=None):
     if file_hash(image) != source_hash:
         raise ValueError('Source image changed during preparation')
     return (working, raw, provenance)
-
-# Tách nền bằng BiRefNet (thư viện, tùy chọn), chỉ dùng model đã tải về máy
-def local_cpu_session():
-    import onnxruntime as ort
-    from rembg import remove
-    from rembg.sessions.birefnet_general import BiRefNetSessionGeneral
-    from database import read_json, file_hash
-    folder = ROOT / 'data/models'
-    metadata = read_json(folder / 'model_info.json')
-    path = (folder / metadata['filename']).resolve()
-    if not path.is_relative_to(folder.resolve()) or not path.is_file():
-        raise RuntimeError('Missing data/models/birefnet-general.onnx')
-    if path.stat().st_size != metadata['bytes'] or file_hash(path) != metadata['sha256']:
-        raise ValueError('Local segmentation model checksum differs')
-
-    class LocalGeneral(BiRefNetSessionGeneral):
-
-        @classmethod
-        def download_models(cls, *args, **kwargs):
-            return str(path)
-    options = ort.SessionOptions()
-    if 'OMP_NUM_THREADS' in os.environ:
-        options.inter_op_num_threads = options.intra_op_num_threads = int(os.environ['OMP_NUM_THREADS'])
-    session = LocalGeneral('birefnet-general', options, providers=['CPUExecutionProvider'])
-    if session.inner_session.get_providers() != ['CPUExecutionProvider']:
-        raise RuntimeError('Expected CPUExecutionProvider only')
-    return (session, remove, dict(model_path=str(path), model_sha256=metadata['sha256'],
-        rembg_version=version('rembg'), onnxruntime_version=version('onnxruntime')))
-
-def predict_mask(rgb, session, remove):
-    if session.inner_session.get_providers() != ['CPUExecutionProvider']:
-        raise RuntimeError('Expected CPUExecutionProvider only')
-    soft = remove(Image.fromarray(rgb), session=session, only_mask=True, alpha_matting=False,
-        post_process_mask=False, decontaminate=False, vitmatte=False)
-    if not isinstance(soft, Image.Image) or soft.mode != 'L' or soft.size != (rgb.shape[1], rgb.shape[0]):
-        raise ValueError('Segmentation returned invalid mask dimensions/mode')
-    binary = (np.asarray(soft) >= 128).astype(np.uint8) * np.uint8(255)
-    validate(binary)
-    return binary
 
 def oriented_rgb(image):
     oriented = ImageOps.exif_transpose(image)
