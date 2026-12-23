@@ -115,7 +115,7 @@ Theo kinh nghiệm của các nhóm đã bảo vệ: có 3 người hỏi, mỗi
 | Câu hỏi | Trả lời ngắn |
 |---|---|
 | Bộ dữ liệu có bao nhiêu ảnh, định dạng, kích thước? | 500 ảnh JPEG, hệ màu RGB, 300 × 400 (rộng × cao), tỉ lệ khung 3/4. Không có hai file trùng nội dung (500 mã SHA-256 khác nhau). |
-| Ảnh lấy ở đâu? | Nhóm tự chụp và sưu tầm. Mỗi ảnh chọn một chai chính, chụp ngang tầm thân chai, chính diện, thấy nắp, cổ, thân, đáy. |
+| Ảnh lấy ở đâu? | Nhóm sưu tầm trên mạng. Mỗi ảnh chọn một chai chính, chụp ngang tầm thân chai, chính diện, thấy nắp, cổ, thân, đáy. |
 | Chuẩn hóa ảnh thế nào? | Xoay theo EXIF, chuyển RGB, co đồng tỉ lệ (không kéo méo) và đặt giữa khung trắng 300 × 400. Code: `image_processing.canvas_transform`, `apply_canvas`. |
 | Các chai giống nhau ở đâu? | Cùng cấu trúc nắp, cổ, vai, thân, đáy; trục chai gần thẳng đứng; có nhãn trên thân. |
 | Khác nhau ở đâu? | Dáng (thon hay bè: ví dụ w/h của wine_0567 ≈ 0,25, của wine_0563 ≈ 0,59), màu thân/nắp/nhãn, vị trí nhãn theo chiều cao, kết cấu (chữ, hoa văn). |
