@@ -18,7 +18,7 @@ src/
   so_sanh.py           Tab "Xem và so 2 ảnh": ảnh đã tách nền, 6 vector, khoảng cách từng bộ
   worker.py            Tiến trình nền dùng lại trong một phiên
   tu_cai_dat.py        Thuật toán nhóm tự viết: RGB→HSV, histogram, moment Hu, hộp bao, loang BFS, L1/L2
-  image_processing.py  Chuẩn hóa ảnh, tách nền tự viết (mặc định) hoặc BiRefNet, mask và lỗ kín
+  image_processing.py  Chuẩn hóa ảnh, tách nền tự viết, mask và lỗ kín
   features.py          Sáu bộ đặc trưng, scaler và đóng góp khoảng cách
   search.py            C70, VP-tree, đối chứng C100-C70 và xuất Top-5
   database.py          Manifest, checksum và khởi tạo/kiểm tra MongoDB
@@ -31,7 +31,7 @@ data/
   runtime.sha256       Mã nội dung snapshot C70
   mask_review.json     Bản đối chiếu quyết định rà lỗ trong runtime
   provenance.json      Danh mục và hồ sơ phân đoạn gốc
-  models/              Thông tin/checksum BiRefNet; tải file ONNX riêng (tùy chọn)
+  models/              Thông tin/checksum BiRefNet, mô hình đã tạo mask cho 500 ảnh kho
   demo/                20 ảnh chép từ kho, tách nền tự viết ra mask sạch, dùng để demo
   examples/            14 ảnh mẫu, mask và kết quả tham chiếu
   evaluation/          Nhãn chấm, protocol và hồ sơ các vòng phát triển
@@ -72,25 +72,9 @@ Trên máy phát triển, `CHAY_DEMO.cmd` ưu tiên `.venv-rembg`; trên máy kh
 
 Tab "Xem và so 2 ảnh" nhận mã hai ảnh trong kho, hiện ảnh gốc, mask, ảnh đã tách nền, vector thô, vector đã chuẩn hóa và phần góp của từng bộ vào D. Tab này chỉ đọc dữ liệu.
 
-Trong giao diện, chọn ảnh rồi tìm Top-5. Mask là tùy chọn. Nếu bỏ trống mask, mặc định ứng dụng tự tách nền bằng thuật toán nhóm tự viết (màu nền viền ảnh, ngưỡng Otsu, phép đóng, vùng liên thông lớn nhất), hợp với ảnh nền trơn (trắng hoặc có màu). Chọn "Tách nền: BiRefNet" (hoặc `--segmentation birefnet`) để dùng `data/models/birefnet-general.onnx` trên CPU; ảnh mới có thể mất hàng chục giây hoặc lâu hơn tùy máy. Model không được lưu trong Git và ứng dụng không tự tải model. Muốn tự tạo mask, tải model theo mục bên dưới. Nếu không có model, vẫn có thể tìm kiếm khi cung cấp mask PNG hợp lệ.
+Trong giao diện, chọn ảnh rồi tìm Top-5. Mask là tùy chọn. Nếu bỏ trống mask, ứng dụng tự tách nền bằng thuật toán nhóm tự viết (màu nền viền ảnh, ngưỡng Otsu, phép đóng, vùng liên thông lớn nhất), hợp với ảnh nền trơn (trắng hoặc có màu). Ảnh nền rối thì nên cung cấp mask.
 
-### Tải model BiRefNet (tùy chọn)
-
-Model ONNX có dung lượng khoảng 928 MB nên không được đưa lên GitHub cùng mã nguồn. Chỉ cần tải model nếu muốn ứng dụng tự phân đoạn ảnh truy vấn khi bạn không chọn mask. Từ thư mục gốc dự án, chạy PowerShell:
-
-```powershell
-Invoke-WebRequest `
-  -Uri "https://github.com/danielgatis/rembg/releases/download/v0.0.0/BiRefNet-general-epoch_244.onnx" `
-  -OutFile "data/models/birefnet-general.onnx"
-```
-
-Sau khi tải, kiểm tra SHA-256:
-
-```powershell
-(Get-FileHash "data/models/birefnet-general.onnx" -Algorithm SHA256).Hash.ToLowerInvariant()
-```
-
-Giá trị phải trùng với trường `sha256` trong [`data/models/model_info.json`](data/models/model_info.json). Nếu khác, tải lại model trước khi sử dụng. Nguồn tải: [bản ONNX BiRefNet-general do dự án rembg phát hành](https://github.com/danielgatis/rembg/releases/download/v0.0.0/BiRefNet-general-epoch_244.onnx).
+Mask của 500 ảnh kho (`data/masks`) được tạo từ trước bằng mô hình có sẵn BiRefNet, rồi nhóm rà lại; hồ sơ ở `data/provenance.json` và `data/models/model_info.json`. Ứng dụng không chạy BiRefNet.
 
 Mask cung cấp sẵn phải là PNG mode L, chỉ chứa 0 và 255, khớp kích thước ảnh sau khi chỉnh EXIF. Có thể bỏ chọn MongoDB để dùng snapshot cục bộ; khi đã chọn MongoDB, lỗi kết nối được báo trực tiếp.
 
@@ -109,9 +93,8 @@ Mask cung cấp sẵn phải là PNG mode L, chỉ chứa 0 và 255, khớp kíc
 # Dựng snapshot mới, giữ nguyên snapshot mặc định và MongoDB
 .\CHAY_DEMO.cmd build --output results/snapshot_tai_lap
 
-# Bật đủ 20 ca, gồm giao diện và suy luận CPU thật
+# Bật cả ca kiểm thử giao diện
 $env:RUN_GUI_TESTS="1"
-$env:RUN_MODEL_TESTS="1"
 .\.venv\Scripts\python.exe -B -m unittest discover -s tests -p test_system.py -v
 
 # Thu lại benchmark, kết quả GUI không cung cấp mask và minh chứng CSDL
@@ -137,16 +120,16 @@ Thêm `--cascade` vào lệnh `search` để chạy C100-C70. Snapshot dựng m�
 
 Tổng 727 giá trị thô. Khoảng cách mỗi bộ được chia trung vị khoảng cách dương giữa các cặp ảnh kho. Scaler chỉ fit trên kho. D nhỏ hơn nghĩa là gần hơn; D không phải phần trăm giống nhau. C70 trả Top-5 trên toàn kho hợp lệ, loại SHA-256 file nguồn trùng và phá hòa theo ID. Mỗi truy vấn được đối chiếu bằng quét toàn bộ.
 
-C100-C70 lấy chính xác 100 ứng viên gần nhất theo nhóm màu rồi tìm Top-5 C70 trong tập đó; không bảo đảm trùng Top-5 C70 trên toàn kho. Cache chỉ giữ tối đa 8 mask và 8 bộ vector trong RAM; không lưu sẵn Top-5.
+C100-C70 lấy chính xác 100 ứng viên gần nhất theo nhóm màu rồi tìm Top-5 C70 trong tập đó; không bảo đảm trùng Top-5 C70 trên toàn kho. Cache chỉ giữ tối đa 8 bộ vector trong RAM; không lưu sẵn Top-5.
 
 Snapshot mặc định: `c9cadbd5e84c6abfebab74f4d31abdb033b26003524abd1243125df9ce22f423`. Các đường dẫn lịch sử trong `record.source` và hồ sơ gốc được giữ để bảo toàn định danh và truy vết. Ứng dụng tra file hiện tại qua `data/manifest.csv`, không cần thư mục lịch sử tồn tại.
 
 ## Kết quả và giới hạn
 
 - Kiểm tra MongoDB và trích lại 500 ảnh, fit lại scaler, đối chiếu 500 truy vấn: [full_verification.json](data/evaluation/submission/full_verification.json).
-- Đủ 20/20 kiểm thử khi bật hai biến môi trường nêu trên: [tests.log](data/evaluation/submission/tests.log). Hồ sơ 210/46 ca trong `data/evaluation/performance/verification.json` thuộc bản mã lịch sử.
+- Bản đã nộp đạt 20/20 kiểm thử, khi đó còn ca chạy BiRefNet trên CPU: [tests.log](data/evaluation/submission/tests.log). Hồ sơ 210/46 ca trong `data/evaluation/performance/verification.json` thuộc bản mã lịch sử.
 - C70 có P@5 trung bình 0,90 trên tám truy vấn phát triển và 1,00 trên bốn truy vấn demo bổ sung. C100-C70 tương ứng 0,925 và 1,00. [Điểm tái tính](data/evaluation/submission/quality_scores.json).
-- [Benchmark bản nộp](data/evaluation/submission/benchmark.json) phân biệt tìm kiếm trong RAM, yêu cầu có mask, suy luận CPU và cache. [Ảnh giao diện truy vấn không có mask](data/evaluation/submission/gui_automatic_champagne.png).
+- [Benchmark bản nộp](data/evaluation/submission/benchmark.json) phân biệt tìm kiếm trong RAM, yêu cầu có mask, suy luận CPU và cache. Các số đo không có mask trong đó là của bản đã nộp, tách nền bằng BiRefNet. [Ảnh giao diện truy vấn không có mask](data/evaluation/submission/gui_automatic_champagne.png).
 
 P@5 dựa trên một người chấm và các truy vấn đã dùng khi phát triển/demo; đây không phải tập kiểm thử chất lượng độc lập. Một kết quả đạt khi cả điểm màu và dáng từ 0,5 trở lên. Không suy rộng số liệu này thành độ chính xác chung cho mọi ảnh mới.
 

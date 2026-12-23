@@ -14,7 +14,7 @@ Gói hoàn thiện là `dist/Nhom_11_CSDLDPT_NOP.zip`. Sau giải nén, thư m�
 | Kiểm thử và mã thu minh chứng                   | `tests/`, `tools/verify_submission.py`           |
 | Cài đặt và khởi chạy                            | `README.md`, `requirements.txt`, `CHAY_DEMO.cmd` |
 
-Đề không ấn định tên ZIP hoặc yêu cầu video/slide. Gói này là phương án nộp đầy đủ sản phẩm triển khai. Nếu hệ thống nhận bài yêu cầu tải báo cáo riêng, dùng PDF/Word cùng phiên bản trong ZIP. Model ONNX gần 973 MB làm gói nộp lớn; có thể gửi liên kết tải nếu cổng nộp giới hạn dung lượng và thầy cho phép.
+Đề không ấn định tên ZIP hoặc yêu cầu video/slide. Gói này là phương án nộp đầy đủ sản phẩm triển khai. Nếu hệ thống nhận bài yêu cầu tải báo cáo riêng, dùng PDF/Word cùng phiên bản trong ZIP.
 
 ## Dựng CSDL trên máy khác
 
@@ -31,7 +31,7 @@ Không cần file `.sql`. `init-db` dựng lại ba collection từ ảnh, mask 
 ## Trình tự demo
 
 1. Cho xem MongoDB: 500 ảnh và 500 bản ghi của snapshot C70 đang chọn. CSDL có thể chứa nhiều snapshot nên tổng số document đặc trưng có thể lớn hơn 500.
-2. Mở giao diện, giữ tùy chọn MongoDB, chọn C70 và chọn ảnh chai ngoài kho. Bỏ trống mask để minh họa BiRefNet thực tế; bước này có thể mất hàng chục giây hoặc lâu hơn trên CPU.
+2. Mở giao diện, giữ tùy chọn MongoDB, chọn C70 và chọn ảnh chai nền trơn, ví dụ trong `data/demo`. Bỏ trống mask để minh họa hàm tách nền nhóm tự viết.
 3. Nếu có lỗ kín chưa được rà, xem vùng được đánh dấu và quyết định giữ/lấp dựa vào ảnh. Chờ đủ năm kết quả.
 4. Giải thích D nhỏ hơn là gần hơn. Mở tab giá trị trung gian, chỉ ra sáu bộ đặc trưng, đóng góp và tổng khoảng cách.
 5. Mở ca `add_031` để giải thích một trường hợp kết quả chưa tốt về màu dù gần về dáng. Phân biệt tính đúng của tìm kiếm theo metric với chất lượng thị giác do người chấm đánh giá.

@@ -380,6 +380,12 @@ class RuntimeTests(unittest.TestCase):
                 self.assertEqual(query.call_count, 2)
                 self.assertTrue(second['acceleration']['feature_cache_hit'])
 
+    def test_query_without_mask_uses_own_segmentation(self):
+        with tempfile.TemporaryDirectory() as directory:
+            result = self.engine.search(image=ROOT / 'data/demo/01_wine_0483.jpg', output=Path(directory) / 'out')
+        self.assertEqual(result['state'], 'success')
+        self.assertEqual(result['query']['segmentation'], {'method': 'tu_viet_otsu'})
+
 class WorkerTests(unittest.TestCase):
 
     def test_worker_survives_bad_request_and_reuses_process(self):
@@ -401,27 +407,6 @@ class WorkerTests(unittest.TestCase):
             process = client.process
             client.close()
             self.assertIsNotNone(process.poll())
-
-@unittest.skipUnless(os.environ.get('RUN_MODEL_TESTS') == '1', 'Set RUN_MODEL_TESTS=1 for real CPU inference')
-class ModelTests(unittest.TestCase):
-
-    def test_real_masks_and_warm_cache_reproduce_reference(self):
-        engine = SearchEngine()
-        cases = {c['id']: c for c in read_json(ROOT / 'tests/fixtures/query_cases.json')['cases']}
-        try:
-            with tempfile.TemporaryDirectory() as directory:
-                for index, key in enumerate(('demo_green_rect', 'demo_champagne', 'demo_green_rect')):
-                    case = cases[key]
-                    output = Path(directory) / str(index)
-                    result = engine.search(image=ROOT / 'data' / case['image'], output=output)
-                    self.assertEqual(result['state'], 'success')
-                    with Image.open(output / 'query_mask_raw.png') as actual, Image.open(ROOT / 'data' / case['mask']) as expected:
-                        np.testing.assert_array_equal(np.array(actual), np.array(expected))
-                    self.assertEqual([r['image_id'] for r in result['top5']], [r['image_id'] for r in case['C70']])
-                self.assertTrue(result['acceleration']['mask_cache_hit'])
-                self.assertTrue(result['acceleration']['feature_cache_hit'])
-        finally:
-            engine.close()
 
 @unittest.skipUnless(os.environ.get('RUN_GUI_TESTS') == '1', 'Set RUN_GUI_TESTS=1 for desktop integration')
 class GuiTests(unittest.TestCase):

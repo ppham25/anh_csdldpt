@@ -1,6 +1,4 @@
 # Python 3.13, tested on Windows; Tkinter is supplied by the Python installer.
 numpy==2.5.3
 Pillow==12.3.0
-rembg[cpu]==2.0.85
-onnxruntime==1.31.0
 pymongo==4.19.0

@@ -155,9 +155,7 @@ class SearchEngine:
         self.mongodb, self.runtime, self.capacity = (mongodb, runtime, capacity)
         self.repository = None
         self.tree = self.cascade = self.blocks = None
-        self.masks, self.feature_cache = (OrderedDict(), OrderedDict())
-        self.session = None
-        self.model_stamp = None
+        self.feature_cache = OrderedDict()
         self.version_stamp = None
         self.code_stamp = stamp(Path(__file__).parent.glob('*.py'))
         self.stats = {}
@@ -169,8 +167,7 @@ class SearchEngine:
         runtime = Path(self.runtime).resolve() if self.runtime else data / 'runtime.json'
         current = stamp([runtime, runtime.with_suffix('.sha256'), data / 'manifest.csv'])
         hit = self.repository is not None and current == self.version_stamp
-        self.stats = dict(runtime_cache_hit=hit, mask_cache_hit=False, feature_cache_hit=False,
-            model_session_reused=False, cache_capacity=self.capacity)
+        self.stats = dict(runtime_cache_hit=hit, feature_cache_hit=False, cache_capacity=self.capacity)
         if not hit:
             if self.repository is not None:
                 self.repository.close()
@@ -201,31 +198,6 @@ class SearchEngine:
         cache.move_to_end(key)
         while len(cache) > self.capacity:
             cache.popitem(last=False)
-
-    def automatic_mask(self, rgb, timings):
-        folder = Path(__file__).resolve().parents[1] / 'data/models'
-        current = stamp([folder / 'birefnet-general.onnx', folder / 'model_info.json'])
-        if current != self.model_stamp:
-            self.session = None
-            self.masks.clear()
-            self.model_stamp = current
-        key = (imaging.array_hash(rgb), current, 128)
-        if key in self.masks:
-            self.masks.move_to_end(key)
-            self.stats['mask_cache_hit'] = True
-            self.stats['model_session_reused'] = self.session is not None
-            timings.update(model_initialization_seconds=0.0, model_inference_seconds=0.0)
-            return self.masks[key].copy()
-        started = perf_counter()
-        self.stats['model_session_reused'] = self.session is not None
-        if self.session is None:
-            self.session = imaging.local_cpu_session()
-        timings['model_initialization_seconds'] = perf_counter() - started
-        started = perf_counter()
-        mask = imaging.predict_mask(rgb, self.session[0], self.session[1])
-        timings['model_inference_seconds'] = perf_counter() - started
-        self.put(self.masks, key, mask)
-        return mask.copy()
 
     def extract(self, rgb, mask):
         key = (self.repository.sid, imaging.array_hash(rgb), imaging.array_hash(mask))
@@ -267,15 +239,12 @@ class SearchEngine:
             brute_force_verified=True, candidate_stage=copy.deepcopy(tree.last) if cascade else None)
 
     # Luồng truy vấn: đọc ảnh -> tách nền -> trích đặc trưng -> xếp hạng -> lưu kết quả
-    def search(self, image=None, mask=None, output=None, prepared=None, mask_choice=None, cascade=False,
-               segmentation='birefnet'):
+    def search(self, image=None, mask=None, output=None, prepared=None, mask_choice=None, cascade=False):
         started = perf_counter()
         repository, _ = self.load()
         timings = dict(snapshot_load_seconds=perf_counter() - started)
         out = Path(output).resolve()
         method = 'C100-C70' if cascade else 'C70'
-        if segmentation not in ('tu_viet', 'birefnet'):
-            raise ValueError('segmentation must be tu_viet or birefnet')
         if prepared:
             if Path(prepared).resolve() != out:
                 raise ValueError('Prepared/output directories differ')
@@ -302,12 +271,9 @@ class SearchEngine:
                 raise ValueError('Use a new output directory for each query')
             rgb, raw_mask, provenance = imaging.read_query(image, mask)
             t = perf_counter()
-            if raw_mask is None and segmentation == 'tu_viet':
+            if raw_mask is None:
                 raw_mask = imaging.tach_nen_tu_viet(rgb, provenance['canvas'])
                 provenance['segmentation'] = dict(method='tu_viet_otsu')
-            elif raw_mask is None:
-                raw_mask = self.automatic_mask(rgb, timings)
-                provenance['segmentation'] = self.session[2]
             timings['mask_and_model_seconds'] = perf_counter() - t
             out.mkdir(parents=True)
             Image.fromarray(rgb).save(out / 'query_working.png')
@@ -342,6 +308,5 @@ class SearchEngine:
     def close(self):
         if self.repository is not None:
             self.repository.close()
-        self.repository = self.tree = self.cascade = self.session = None
-        self.masks.clear()
+        self.repository = self.tree = self.cascade = None
         self.feature_cache.clear()

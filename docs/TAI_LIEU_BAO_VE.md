@@ -22,7 +22,7 @@ Tất cả phép tính cốt lõi đều do nhóm tự viết, **không dùng Op
 | Tách nền ảnh truy vấn (màu nền, Otsu, phép đóng, liên thông) | `tach_nen_tu_viet`, `nguong_otsu`, `gian_no`, `co_lai` | `src/image_processing.py` |
 | Lấp lỗ kín trong mask | `fill_enclosed` | `src/image_processing.py` |
 
-Thư viện chỉ dùng cho việc phụ trợ: NumPy (chứa mảng, cộng/nhân mảng), Pillow (đọc/ghi file ảnh, co ảnh), Tkinter (giao diện), PyMongo (kết nối MongoDB). BiRefNet là tùy chọn, dùng để chuẩn bị mask cho 500 ảnh kho, không nằm trong luồng mặc định.
+Thư viện chỉ dùng cho việc phụ trợ: NumPy (chứa mảng, cộng/nhân mảng), Pillow (đọc/ghi file ảnh, co ảnh), Tkinter (giao diện), PyMongo (kết nối MongoDB). BiRefNet chỉ được dùng để chuẩn bị mask cho 500 ảnh kho, ứng dụng không chạy nó.
 
 **Kiểm chứng:** `tools/so_sanh_tu_cai_dat.py` so hàm tự viết với OpenCV trên 500 ảnh: 0 khác biệt. Lệnh `CHAY_DEMO.cmd check --full` trích lại 500 ảnh bằng code mới: vector, scaler và 500 truy vấn cây đều khớp snapshot cũ.
 
@@ -90,7 +90,7 @@ Liên kết: `images._id` = `pwh_body_features.image_id`. Collection `pwh_body_f
 
 **Truy vấn** (giao diện hoặc `CHAY_DEMO.cmd search --image ... --output ...`):
 1. `image_processing.read_query`: đọc ảnh, xoay theo EXIF, đưa về khung 300×400.
-2. Có mask thì dùng mask đó. Không có thì gọi `image_processing.tach_nen_tu_viet` (mặc định) hoặc BiRefNet (tùy chọn).
+2. Có mask thì dùng mask đó. Không có thì gọi `image_processing.tach_nen_tu_viet`.
 3. `image_processing.resolve_mask`: lấp lỗ kín.
 4. `features.extract`: tính 6 vector (727 số).
 5. `features.transform` + `features.pack`: chuẩn hóa bằng tham số của kho.
@@ -99,8 +99,8 @@ Liên kết: `images._id` = `pwh_body_features.image_id`. Collection `pwh_body_f
 
 ## 6. Câu hỏi có thể gặp và gợi ý trả lời
 
-- **"Em có dùng thư viện không?"** Phần đặc trưng, khoảng cách, chỉ mục và tách nền mặc định đều tự viết, nằm trong `tu_cai_dat.py`, `features.py`, `search.py`. Nhóm có công cụ chứng minh kết quả trùng với OpenCV trên 500 ảnh.
-- **"Mask của 500 ảnh kho lấy ở đâu?"** Nói thật: mask kho được chuẩn bị bằng mô hình tách nền có sẵn (BiRefNet), nhóm rà lại bằng mắt và lấp lỗ bằng code của nhóm. Với ảnh truy vấn, mặc định dùng bộ tách nền nhóm tự viết. Bộ này tốt với ảnh nền trơn, còn với nền rối thì nên cung cấp mask.
+- **"Em có dùng thư viện không?"** Phần đặc trưng, khoảng cách, chỉ mục và tách nền ảnh truy vấn đều tự viết, nằm trong `tu_cai_dat.py`, `features.py`, `search.py`. Nhóm có công cụ chứng minh kết quả trùng với OpenCV trên 500 ảnh.
+- **"Mask của 500 ảnh kho lấy ở đâu?"** Nói thật: mask kho được chuẩn bị bằng mô hình tách nền có sẵn (BiRefNet), nhóm rà lại bằng mắt và lấp lỗ bằng code của nhóm. Với ảnh truy vấn, hệ thống dùng bộ tách nền nhóm tự viết. Bộ này tốt với ảnh nền trơn, còn với nền rối thì nên cung cấp mask.
 - **"Sao báo cáo Câu 2 có 4 bộ mà hệ thống có 6?"** Khi thử nghiệm, 4 bộ ban đầu nhầm màu ở vài ca vì nhãn sáng lấn át màu thân. Nhóm thêm PWH (đúng kỹ thuật histogram có trọng số ở slide 15) và C10 (tách màu thân khỏi màu nhãn). Báo cáo Câu 3–4 đã trình bày đủ 6 bộ và số liệu so sánh (mục 4c.4).
 - **"VP-tree là gì, sao không dùng cây k-d?"** VP-tree giống cây k-d ở chỗ mỗi nút chia đôi dữ liệu, nhưng chia theo khoảng cách tới một điểm mốc chứ không theo trục. Vector có 727 chiều và khoảng cách trộn L1 với L2, nên không chia theo trục được. Với 500 ảnh thì quét toàn bộ vẫn nhanh hơn (báo cáo 4c.6 đã ghi). Cây được giữ để thể hiện cấu trúc chỉ mục và sẽ có lợi khi kho lớn hơn.
 - **"Bộ dữ liệu có nền rối, có tay cầm?"** Thừa nhận giới hạn. Đặc trưng chỉ tính trên vùng mask, nên nền không đi vào vector. Hướng cải thiện là chụp lại với nền trơn và tỉ lệ khung đồng đều.

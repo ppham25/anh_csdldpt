@@ -51,9 +51,6 @@ class App:
         ttk.Button(bar, text='1. Chọn ảnh mới', command=self.choose_image).pack(side='left', padx=5)
         ttk.Button(bar, text='2. Mask có sẵn (tùy chọn)', command=self.choose_mask).pack(side='left', padx=5)
         ttk.Button(bar, text='Bỏ mask (tự tách nền)', command=self.clear_mask).pack(side='left', padx=5)
-        self.segmentation = tk.StringVar(value='Tách nền: tự viết')
-        ttk.Combobox(bar, textvariable=self.segmentation, state='readonly', width=18,
-            values=['Tách nền: tự viết', 'Tách nền: BiRefNet']).pack(side='left', padx=5)
         self.mongo = tk.BooleanVar(value=True)
         ttk.Checkbutton(bar, text='Đọc snapshot từ MongoDB', variable=self.mongo).pack(side='left', padx=5)
         default = 'C70'
@@ -95,7 +92,7 @@ class App:
 
     def clear_mask(self):
         self.mask = None
-        self.status.set('Không dùng mask có sẵn: hệ thống tự tách nền theo lựa chọn ở ô "Tách nền".')
+        self.status.set('Không dùng mask có sẵn: hệ thống tự tách nền bằng hàm nhóm tự viết.')
 
     def start(self):
         if self.process is not None:
@@ -110,7 +107,6 @@ class App:
             command += ['--cascade']
         if self.mask:
             command += ['--mask', str(self.mask)]
-        command += ['--segmentation', 'birefnet' if 'BiRefNet' in self.segmentation.get() else 'tu_viet']
         if self.mongo.get():
             command += ['--mongodb']
         self.launch(command, output)
@@ -205,9 +201,7 @@ class App:
         total = r.get('processing_until_result_export_seconds', r.get('prepare_and_search_seconds'))
         mask_seconds = r.get('timings', {}).get('mask_and_model_seconds')
         elapsed = f' · Tổng xử lý {total:.1f} s' if total is not None else ''
-        if r.get('acceleration', {}).get('mask_cache_hit'):
-            elapsed += ' · Dùng lại mask đã tính'
-        elif mask_seconds is not None:
+        if mask_seconds is not None:
             elapsed += f' · Tạo mask {mask_seconds:.1f} s'
         self.status.set(f"{r.get('method', 'PWH v1')} · {r['source']}{elapsed} · {r['search_seconds'] * 1000:.2f} ms tìm cây · {r['distance_calls']} phép tính · {p}")
 
@@ -238,8 +232,6 @@ def main():
     query.add_argument('--mask-choice', choices=['keep', 'fill'])
     query.add_argument('--cascade', action='store_true')
     query.add_argument('--mongodb', action='store_true')
-    query.add_argument('--segmentation', choices=['tu_viet', 'birefnet'], default='tu_viet',
-        help='Cách tạo mask khi không cung cấp mask: tu_viet (mặc định, nhóm tự cài đặt) hoặc birefnet')
     query.add_argument('--runtime', help='Snapshot JSON khác; mặc định data/runtime.json')
     check = commands.add_parser('check', help='Kiểm tra ảnh, mask, runtime và cây')
     check.add_argument('--mongodb', action='store_true')
