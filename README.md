@@ -32,6 +32,7 @@ data/
   mask_review.json     Bản đối chiếu quyết định rà lỗ trong runtime
   provenance.json      Danh mục và hồ sơ phân đoạn gốc
   models/              Thông tin/checksum BiRefNet; tải file ONNX riêng (tùy chọn)
+  demo/                20 ảnh chép từ kho, tách nền tự viết ra mask sạch, dùng để demo
   examples/            14 ảnh mẫu, mask và kết quả tham chiếu
   evaluation/          Nhãn chấm, protocol và hồ sơ các vòng phát triển
     submission/        Minh chứng MongoDB, benchmark, GUI và kiểm thử bản nộp
