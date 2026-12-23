@@ -5407,6 +5407,110 @@
       "manual_postprocessing": false
     }
   },
+  "add_095": {
+    "note": "Thêm ngày 2026-12-23, sau khi nộp báo cáo, khi thay các ảnh trùng. Ảnh do nhóm gửi, đưa về khung 300x400.",
+    "source_sha256": "dde8a21cccd09b4f302a3c207fe4445819e0809245008688dabb50ba79c8ec80",
+    "mask_sha256": "c86453b072a03deb8562d0dd37f0e3f9786e131a730c63352c79a975c114af82",
+    "segmentation": {
+      "model": "birefnet-general",
+      "threshold": 128,
+      "model_sha256": "58f621f00f5d756097615970a88a791584600dcf7c45b18a0a6267535a1ebd3c",
+      "rembg_version": "2.0.85",
+      "onnxruntime_version": "1.31.0",
+      "manual_postprocessing": false
+    }
+  },
+  "add_096": {
+    "note": "Thêm ngày 2026-12-23, sau khi nộp báo cáo, khi thay các ảnh trùng. Ảnh do nhóm gửi, đưa về khung 300x400.",
+    "source_sha256": "28e0ae1a69ed1fb11bb6c69177e4131e1894be26c793acaedc332bd5c31a9107",
+    "mask_sha256": "7bb60b2eb4fa63763a8347e56e1450755a9fe501624bd35ef55cfb8b97902196",
+    "segmentation": {
+      "model": "birefnet-general",
+      "threshold": 128,
+      "model_sha256": "58f621f00f5d756097615970a88a791584600dcf7c45b18a0a6267535a1ebd3c",
+      "rembg_version": "2.0.85",
+      "onnxruntime_version": "1.31.0",
+      "manual_postprocessing": false
+    }
+  },
+  "add_097": {
+    "note": "Thêm ngày 2026-12-23, sau khi nộp báo cáo, khi thay các ảnh trùng. Ảnh do nhóm gửi, đưa về khung 300x400.",
+    "source_sha256": "8cea63991b67dbb218b4494cf9787429ad57a0655a83afb37e1da07ec956e859",
+    "mask_sha256": "b67371205229c3a18d351a5ea959d8b826307d76da868787b78ec02e2cf0c17a",
+    "segmentation": {
+      "model": "birefnet-general",
+      "threshold": 128,
+      "model_sha256": "58f621f00f5d756097615970a88a791584600dcf7c45b18a0a6267535a1ebd3c",
+      "rembg_version": "2.0.85",
+      "onnxruntime_version": "1.31.0",
+      "manual_postprocessing": false
+    }
+  },
+  "add_098": {
+    "note": "Thêm ngày 2026-12-23, sau khi nộp báo cáo, khi thay các ảnh trùng. Ảnh do nhóm gửi, đưa về khung 300x400.",
+    "source_sha256": "e168a065260756db3044341fbbb102aa09307a32ed8458c54ffb7059a60eab59",
+    "mask_sha256": "0ec7be131e45920715ed02a21f4147ad831e73e903c3b4f9d29b48cb6dc5d217",
+    "segmentation": {
+      "model": "birefnet-general",
+      "threshold": 128,
+      "model_sha256": "58f621f00f5d756097615970a88a791584600dcf7c45b18a0a6267535a1ebd3c",
+      "rembg_version": "2.0.85",
+      "onnxruntime_version": "1.31.0",
+      "manual_postprocessing": false
+    }
+  },
+  "add_099": {
+    "note": "Thêm ngày 2026-12-23, sau khi nộp báo cáo, khi thay các ảnh trùng. Ảnh do nhóm gửi, đưa về khung 300x400.",
+    "source_sha256": "ed69d522181dc7a53e6b0660f76879d3e38095303bbe9fa9d22f56497f365e71",
+    "mask_sha256": "a87ebef1036231294ecbdd75fdb1a9ab555e40e16c3a21ba17790175fa3ccfda",
+    "segmentation": {
+      "model": "birefnet-general",
+      "threshold": 128,
+      "model_sha256": "58f621f00f5d756097615970a88a791584600dcf7c45b18a0a6267535a1ebd3c",
+      "rembg_version": "2.0.85",
+      "onnxruntime_version": "1.31.0",
+      "manual_postprocessing": false
+    }
+  },
+  "add_100": {
+    "note": "Thêm ngày 2026-12-23, sau khi nộp báo cáo, khi thay các ảnh trùng. Ảnh do nhóm gửi, đưa về khung 300x400.",
+    "source_sha256": "e04f2458d7f9dfc03ad1b12b7f85e22d8e6968d22808a49aaf377ca696d1ed14",
+    "mask_sha256": "ccc190465df03cc8cc1d939cf46244236887fb1c32765177c268fef1e727a466",
+    "segmentation": {
+      "model": "birefnet-general",
+      "threshold": 128,
+      "model_sha256": "58f621f00f5d756097615970a88a791584600dcf7c45b18a0a6267535a1ebd3c",
+      "rembg_version": "2.0.85",
+      "onnxruntime_version": "1.31.0",
+      "manual_postprocessing": false
+    }
+  },
+  "add_101": {
+    "note": "Thêm ngày 2026-12-23, sau khi nộp báo cáo, khi thay các ảnh trùng. Ảnh do nhóm gửi, đưa về khung 300x400.",
+    "source_sha256": "d7cb1d539d8c229cc511fe0e59f0fae7479de9ecdf2d2223d2c3c90151c6109d",
+    "mask_sha256": "a87f1f59cd280406c408b87ea4a5051d5b1702576dbf312efb71229881eda430",
+    "segmentation": {
+      "model": "birefnet-general",
+      "threshold": 128,
+      "model_sha256": "58f621f00f5d756097615970a88a791584600dcf7c45b18a0a6267535a1ebd3c",
+      "rembg_version": "2.0.85",
+      "onnxruntime_version": "1.31.0",
+      "manual_postprocessing": false
+    }
+  },
+  "add_102": {
+    "note": "Thêm ngày 2026-12-23, sau khi nộp báo cáo, khi thay các ảnh trùng. Ảnh do nhóm gửi, đưa về khung 300x400.",
+    "source_sha256": "e1cff12d57d05239a9161a6fa4c4f28664da2bef01be6b25904f0e0a92d729bc",
+    "mask_sha256": "2a8a3f0183f82f1cba64cadcc2bfd51c5ff126d841e6e6c5bf3f3cd94f13eef8",
+    "segmentation": {
+      "model": "birefnet-general",
+      "threshold": 128,
+      "model_sha256": "58f621f00f5d756097615970a88a791584600dcf7c45b18a0a6267535a1ebd3c",
+      "rembg_version": "2.0.85",
+      "onnxruntime_version": "1.31.0",
+      "manual_postprocessing": false
+    }
+  },
   "wine_0001": {
     "original_manifest": {
       "image_id": "wine_0001",

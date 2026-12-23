@@ -30,7 +30,7 @@ data/
   runtime.json         Vector thô, scaler, vector đóng gói, cây và cấu hình
   runtime.sha256       Mã nội dung snapshot C70
   mask_review.json     Bản đối chiếu quyết định rà lỗ trong runtime
-  provenance.json      Danh mục và hồ sơ phân đoạn gốc (gồm cả wine_0211 đã bỏ)
+  provenance.json      Danh mục và hồ sơ phân đoạn gốc (gồm cả các ảnh trùng đã bỏ)
   models/              Thông tin/checksum BiRefNet, mô hình đã tạo mask cho 500 ảnh kho
   demo/                20 ảnh đánh số chép từ kho, tách nền tự viết ra mask sạch, và vài ảnh thêm để demo
   examples/            14 ảnh mẫu, mask và kết quả tham chiếu (kho lúc nộp)
@@ -68,7 +68,7 @@ Khởi động MongoDB, hoặc container MongoDB có cổng `27017` được án
 
 `init-db` thêm document còn thiếu (và trường mask nếu CSDL cũ chưa có), từ chối nội dung xung đột và không ghi đè dữ liệu đã có. Không cần file SQL: ba collection là `wine_cbir_trial.images`, `pwh_body_features`, `pwh_body_indexes`; ảnh, mask và snapshot kèm dự án đủ để khôi phục chúng. Khi bật MongoDB, ảnh Top-5 được đọc từ collection `images`. Các lệnh kiểm tra và truy vấn không ghi MongoDB.
 
-Máy đã có CSDL cũ: `init-db` chỉ thêm, không xóa ảnh cũ, nên `images` vẫn còn `wine_0211`. Muốn CSDL chỉ có đúng 500 ảnh của kho thì xóa database `wine_cbir_trial` rồi chạy lại `init-db`, dữ liệu dựng lại được hết từ dự án:
+Máy đã có CSDL cũ: `init-db` chỉ thêm, không xóa ảnh cũ, nên `images` vẫn còn các ảnh trùng đã bỏ. Muốn CSDL chỉ có đúng 500 ảnh của kho thì xóa database `wine_cbir_trial` rồi chạy lại `init-db`, dữ liệu dựng lại được hết từ dự án:
 
 ```powershell
 .\.venv\Scripts\python.exe -c "from pymongo import MongoClient; MongoClient().drop_database('wine_cbir_trial')"
@@ -129,11 +129,11 @@ Tổng 727 giá trị thô. Khoảng cách mỗi bộ được chia trung vị k
 
 C100-C70 lấy chính xác 100 ứng viên gần nhất theo nhóm màu rồi tìm Top-5 C70 trong tập đó; không bảo đảm trùng Top-5 C70 trên toàn kho. Cache chỉ giữ tối đa 8 bộ vector trong RAM; không lưu sẵn Top-5.
 
-Snapshot mặc định: `e297b9367219968114339dad5f31cf2dc0718826e37c2fe1e2fe6b262d033901`. Các đường dẫn lịch sử trong `record.source` và hồ sơ gốc được giữ để bảo toàn định danh và truy vết. Ứng dụng tra file hiện tại qua `data/manifest.csv`, không cần thư mục lịch sử tồn tại.
+Snapshot mặc định: `085b02391d5c0d18f3946edf424054c0e5a0e40f8020640fee808ae064516ded`. Các đường dẫn lịch sử trong `record.source` và hồ sơ gốc được giữ để bảo toàn định danh và truy vết. Ứng dụng tra file hiện tại qua `data/manifest.csv`, không cần thư mục lịch sử tồn tại.
 
 ## Kết quả và giới hạn
 
-- Các hồ sơ dưới đây làm trên kho 500 ảnh của bản đã nộp (snapshot `c9cadbd5…`). Sau đó nhóm bỏ `wine_0211` vì trùng ảnh với `wine_0171` và thêm `add_094`, kho vẫn đủ 500 ảnh. Trong 12 truy vấn đánh giá, chỉ Top-5 của `add_026` có thêm `add_094`; cặp này chưa chấm nhãn nên `evaluate` trả `null` cho nhóm phát triển.
+- Các hồ sơ dưới đây làm trên kho 500 ảnh của bản đã nộp (snapshot `c9cadbd5…`). Sau đó nhóm bỏ 9 ảnh trùng và thêm 9 ảnh khác (`add_094` đến `add_102`), kho vẫn đủ 500 ảnh. Một số Top-5 đánh giá có ảnh mới chưa được chấm nhãn nên `evaluate` trả `null` trên kho hiện tại; số liệu P@5 dưới đây là của kho lúc nộp.
 - Kiểm tra MongoDB và trích lại 500 ảnh, fit lại scaler, đối chiếu 500 truy vấn: [full_verification.json](data/evaluation/submission/full_verification.json).
 - Bản đã nộp đạt 20/20 kiểm thử, khi đó còn ca chạy BiRefNet trên CPU: [tests.log](data/evaluation/submission/tests.log). Hồ sơ 210/46 ca trong `data/evaluation/performance/verification.json` thuộc bản mã lịch sử.
 - C70 có P@5 trung bình 0,90 trên tám truy vấn phát triển và 1,00 trên bốn truy vấn demo bổ sung. C100-C70 tương ứng 0,925 và 1,00. [Điểm tái tính](data/evaluation/submission/quality_scores.json).
