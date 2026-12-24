@@ -63,11 +63,11 @@ class Repository:
         self._asset_stamps = {}
         if mongodb:
             try:
-                # scaler, vector đã chuẩn hóa và cây đọc từ pwh_body_indexes
+                # scaler và cây đọc từ pwh_body_indexes
                 stored = self.db.pwh_body_indexes.find_one({'_id': self.sid})
                 if stored is None or stored != self.index_document():
                     raise ValueError('MongoDB index missing/different; run init-db explicitly')
-                snapshot = {**d, **{k: stored[k] for k in ('ids', 'scalers', 'blocks', 'tree')}}
+                snapshot = {**d, **{k: stored[k] for k in ('ids', 'scalers', 'tree')}}
                 # đọc 6 vector của từng ảnh từ pwh_body_features
                 rows = {f['image_id']: f['features'] for f in
                     self.db.pwh_body_features.find({'snapshot_id': self.sid})}
@@ -142,7 +142,7 @@ class Repository:
     # document chỉ mục: chỉ giữ phần dùng chung để tìm kiếm
     def index_document(self):
         d = self.snapshot
-        return {'_id': self.sid, 'ids': d['ids'], 'scalers': d['scalers'], 'blocks': d['blocks'], 'tree': d['tree']}
+        return {'_id': self.sid, 'ids': d['ids'], 'scalers': d['scalers'], 'tree': d['tree']}
 
     def verify_database(self):
         # đọc lại từ DB để kiểm tra đã lưu đúng
