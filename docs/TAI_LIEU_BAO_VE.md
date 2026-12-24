@@ -115,7 +115,7 @@ Theo kinh nghiệm của các nhóm đã bảo vệ: có 3 người hỏi, mỗi
 | Câu hỏi | Trả lời ngắn |
 |---|---|
 | Bộ dữ liệu có bao nhiêu ảnh, định dạng, kích thước? | 500 ảnh JPEG, hệ màu RGB, 300 × 400 (rộng × cao), tỉ lệ khung 3/4. Không có hai file trùng hệt (500 mã SHA-256 khác nhau). |
-| Kho bây giờ có đúng kho trong báo cáo không? | Khác 10 ảnh. Sau khi nộp nhóm thấy 9 ảnh bị trùng (cùng một ảnh, chỉ khác khung cắt hoặc cỡ) và 1 ảnh nền rối, nên bỏ và thêm 10 ảnh khác; 322 ảnh có nền chưa trắng cũng đã được tô trắng phần ngoài chai (một số ảnh nền màu trơn được giữ nguyên), rồi tính lại chuẩn hóa và cây. Vẫn đủ 500 ảnh. P@5 trong báo cáo là số đo trên kho lúc nộp; kho mới có vài ảnh trong Top-5 chưa chấm nhãn nên chưa tính lại P@5. |
+| Kho bây giờ có đúng kho trong báo cáo không? | Khác 10 ảnh. Sau khi nộp nhóm thấy 9 ảnh bị trùng (cùng một ảnh, chỉ khác khung cắt hoặc cỡ) và 1 ảnh nền rối, nên bỏ và thêm 10 ảnh khác; 267 ảnh có nền chưa trắng cũng đã được tô trắng phần ngoài chai (một số ảnh nền màu trơn được giữ nguyên), rồi tính lại chuẩn hóa và cây. Vẫn đủ 500 ảnh. P@5 trong báo cáo là số đo trên kho lúc nộp; kho mới có vài ảnh trong Top-5 chưa chấm nhãn nên chưa tính lại P@5. |
 | Ảnh lấy ở đâu? | Nhóm sưu tầm trên mạng. Mỗi ảnh chọn một chai chính, chụp ngang tầm thân chai, chính diện, thấy nắp, cổ, thân, đáy. |
 | Chuẩn hóa ảnh thế nào? | Xoay theo EXIF, chuyển RGB, co đồng tỉ lệ (không kéo méo) và đặt giữa khung trắng 300 × 400. Code: `image_processing.canvas_transform`, `apply_canvas`. |
 | Các chai giống nhau ở đâu? | Cùng cấu trúc nắp, cổ, vai, thân, đáy; trục chai gần thẳng đứng; có nhãn trên thân. |
