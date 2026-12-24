@@ -63,16 +63,17 @@ class Repository:
         self._asset_stamps = {}
         if mongodb:
             try:
+                # scaler và cây đọc từ pwh_body_indexes
                 stored = self.db.pwh_body_indexes.find_one({'_id': self.sid})
-                if stored is None or identity(stored['snapshot']) != self.sid:
-                    raise ValueError('MongoDB runtime missing/different; run init-db explicitly')
-                snapshot = stored['snapshot']
+                if stored is None or stored != self.index_document():
+                    raise ValueError('MongoDB index missing/different; run init-db explicitly')
+                snapshot = {**d, **{k: stored[k] for k in ('ids', 'scalers', 'tree')}}
                 # đọc 6 vector của từng ảnh từ pwh_body_features
-                rows = {f['image_id']: f['record'] for f in
+                rows = {f['image_id']: f['features'] for f in
                     self.db.pwh_body_features.find({'snapshot_id': self.sid})}
                 if set(rows) != set(snapshot['ids']):
                     raise ValueError('MongoDB feature documents differ from snapshot IDs')
-                snapshot['records'] = [rows[image_id] for image_id in snapshot['ids']]
+                snapshot['records'] = [{**r, 'features': rows[r['id']]} for r in snapshot['records']]
                 self.snapshot = snapshot
             except Exception:
                 self.close()
@@ -88,8 +89,7 @@ class Repository:
 
     def check_database(self):
         if self.mongodb:
-            row = self.db.pwh_body_indexes.find_one({'_id': self.sid}, {'snapshot.model_id': 1})
-            if row is None or row['snapshot']['model_id'] != self.snapshot['model_id']:
+            if self.db.pwh_body_indexes.find_one({'_id': self.sid}, {'_id': 1}) is None:
                 raise ValueError('MongoDB snapshot is no longer available')
 
     def asset(self, image_id, kind='image', verify=True):
@@ -131,7 +131,7 @@ class Repository:
                 raise ValueError('Reviewed final mask differs: ' + record['id'])
         buffer = io.BytesIO()
         Image.fromarray(mask).save(buffer, format='PNG')
-        return {'bytes': buffer.getvalue(), 'mime': 'image/png', 'array_sha256': record['mask_array_sha256']}
+        return {'bytes': buffer.getvalue(), 'mime': 'image/png'}
 
     def check_mask(self, image, record):
         if 'mask' not in image:
@@ -139,18 +139,23 @@ class Repository:
         with Image.open(io.BytesIO(bytes(image['mask']['bytes']))) as opened:
             return array_hash(np.array(opened)) == record['mask_array_sha256']
 
+    # document chỉ mục: chỉ giữ phần dùng chung để tìm kiếm
+    def index_document(self):
+        d = self.snapshot
+        return {'_id': self.sid, 'ids': d['ids'], 'scalers': d['scalers'], 'tree': d['tree']}
+
     def verify_database(self):
         # đọc lại từ DB để kiểm tra đã lưu đúng
         d = self.snapshot
         stored = self.db.pwh_body_indexes.find_one({'_id': self.sid})
-        if stored is None or identity(stored['snapshot']) != self.sid:
+        if stored is None or stored != self.index_document():
             raise ValueError('MongoDB snapshot differs')
         count = self.db.pwh_body_features.count_documents({'snapshot_id': self.sid})
         if count != len(d['ids']):
             raise ValueError('MongoDB feature count differs')
         for r in d['records']:
             f = self.db.pwh_body_features.find_one({'_id': self.sid + ':' + r['id']})
-            if f is None or f['record'] != r:
+            if f is None or f['features'] != r['features']:
                 raise ValueError('MongoDB feature differs: ' + r['id'])
             image = self.db.images.find_one({'_id': r['id']})
             if image is None or hashlib.sha256(bytes(image['image']['bytes'])).hexdigest() != r['sha']:
@@ -163,7 +168,7 @@ class Repository:
         # Lưu DB (lệnh init-db): chỉ thêm phần còn thiếu, không ghi đè
         from bson import Binary, BSON
         db, d = (self.db, self.snapshot)
-        index = {'_id': self.sid, 'snapshot': d}
+        index = self.index_document()
         if len(BSON.encode(index)) >= 16 * 1024 * 1024:
             raise ValueError('Runtime exceeds MongoDB document size limit')
         documents = []
@@ -184,11 +189,11 @@ class Repository:
                     width, height = opened.size
                 # ảnh gốc và mask
                 documents.append((db.images, {'_id': r['id'], 'image': {'bytes': Binary(path.read_bytes()),
-                    'filename': path.name, 'mime': 'image/jpeg', 'width': width, 'height': height, 'sha256': r['sha']},
+                    'filename': path.name, 'mime': 'image/jpeg', 'width': width, 'height': height},
                     'mask': self.mask_document(r)}))
             # đặc trưng của ảnh, nối với images qua image_id
             feature = {'_id': self.sid + ':' + r['id'], 'snapshot_id': self.sid, 'image_id': r['id'],
-                'record': r}
+                'features': r['features']}
             documents.append((db.pwh_body_features, feature))
         documents.append((db.pwh_body_indexes, index))
         missing = []

@@ -101,8 +101,8 @@ class DatabaseTests(unittest.TestCase):
                 self.assertEqual(second['writes'], 0)
                 self.assertEqual(len(db.images.documents), 500)
                 self.assertEqual(len(db.pwh_body_features.documents), 500)
-                self.assertEqual(identity(db.pwh_body_indexes.documents[repository.sid]['snapshot']),
-                    repository.sid)
+                self.assertEqual(db.pwh_body_indexes.documents[repository.sid],
+                    repository.index_document())
         finally:
             repository.close()
 
@@ -139,7 +139,7 @@ class DatabaseTests(unittest.TestCase):
             with patch.object(Repository, 'db', new_callable=unittest.mock.PropertyMock, return_value=db):
                 repository.initialize_database()
                 key = repository.sid + ':' + repository.snapshot['ids'][0]
-                db.pwh_body_features.documents[key]['record']['features']['glcm'][0] = 123.0
+                db.pwh_body_features.documents[key]['features']['glcm'][0] = 123.0
                 loaded = Repository(mongodb=True)
                 self.assertEqual(loaded.snapshot['records'][0]['features']['glcm'][0], 123.0)
                 del db.pwh_body_features.documents[key]
