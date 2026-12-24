@@ -129,11 +129,11 @@ Tổng 727 giá trị thô. Khoảng cách mỗi bộ được chia trung vị k
 
 C100-C70 lấy chính xác 100 ứng viên gần nhất theo nhóm màu rồi tìm Top-5 C70 trong tập đó; không bảo đảm trùng Top-5 C70 trên toàn kho. Cache chỉ giữ tối đa 8 bộ vector trong RAM; không lưu sẵn Top-5.
 
-Snapshot mặc định: `210057b735519d11c41514eb7f851e23263aca8b1349338534238bff1ab9e314`. Các đường dẫn lịch sử trong `record.source` và hồ sơ gốc được giữ để bảo toàn định danh và truy vết. Ứng dụng tra file hiện tại qua `data/manifest.csv`, không cần thư mục lịch sử tồn tại.
+Snapshot mặc định: `fb36b4963cdce420b1ba1930ebacefbbfa77af3f535b8ebd3e3b8c0dec2f337d`. Các đường dẫn lịch sử trong `record.source` và hồ sơ gốc được giữ để bảo toàn định danh và truy vết. Ứng dụng tra file hiện tại qua `data/manifest.csv`, không cần thư mục lịch sử tồn tại.
 
 ## Kết quả và giới hạn
 
-- Các hồ sơ dưới đây làm trên kho 500 ảnh của bản đã nộp (snapshot `c9cadbd5…`). Sau đó nhóm bỏ 9 ảnh trùng và thêm 9 ảnh khác (`add_094` đến `add_102`), sau đó thay `wine_0533` (nền rối) bằng `add_103`; kho vẫn đủ 500 ảnh. Ngày 25/12, 304 ảnh có nền màu được tô trắng phần ngoài mask (chai và khung 300 × 400 giữ nguyên). Một số Top-5 đánh giá có ảnh mới chưa được chấm nhãn nên `evaluate` trả `null` trên kho hiện tại; số liệu P@5 dưới đây là của kho lúc nộp.
+- Các hồ sơ dưới đây làm trên kho 500 ảnh của bản đã nộp (snapshot `c9cadbd5…`). Sau đó nhóm bỏ 9 ảnh trùng và thêm 9 ảnh khác (`add_094` đến `add_102`), sau đó thay `wine_0533` (nền rối) bằng `add_103`; kho vẫn đủ 500 ảnh. Ngày 25/12, 335 ảnh có nền chưa trắng được tô trắng phần ngoài mask (chai và khung 300 × 400 giữ nguyên). Một số Top-5 đánh giá có ảnh mới chưa được chấm nhãn nên `evaluate` trả `null` trên kho hiện tại; số liệu P@5 dưới đây là của kho lúc nộp.
 - Kiểm tra MongoDB và trích lại 500 ảnh, fit lại scaler, đối chiếu 500 truy vấn: [full_verification.json](data/evaluation/submission/full_verification.json).
 - Bản đã nộp đạt 20/20 kiểm thử, khi đó còn ca chạy BiRefNet trên CPU: [tests.log](data/evaluation/submission/tests.log). Hồ sơ 210/46 ca trong `data/evaluation/performance/verification.json` thuộc bản mã lịch sử.
 - C70 có P@5 trung bình 0,90 trên tám truy vấn phát triển và 1,00 trên bốn truy vấn demo bổ sung. C100-C70 tương ứng 0,925 và 1,00. [Điểm tái tính](data/evaluation/submission/quality_scores.json).
