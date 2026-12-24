@@ -772,12 +772,6 @@
       "status": "completed",
       "source_unchanged": true,
       "processing_seconds": 24.114423999912106
-    },
-    "background_whitened": {
-      "date": "2026-12-25",
-      "note": "Tô trắng phần ngoài mask, giữ nguyên chai và khung 300x400.",
-      "image_sha256_before": "4501b1eec6d5bc850b75cb31a52789bab8e6647a16f1c6384c896f5e14f3da86",
-      "image_sha256": "11207e25740af66325e75befb32282a27da474b9228c5ce5864c1cf540c10595"
     }
   },
   "add_015": {
@@ -914,12 +908,6 @@
       "status": "completed",
       "source_unchanged": true,
       "processing_seconds": 24.49119359999895
-    },
-    "background_whitened": {
-      "date": "2026-12-25",
-      "note": "Tô trắng phần ngoài mask, giữ nguyên chai và khung 300x400.",
-      "image_sha256_before": "20580f9333cb854ecd983d058ea614f7078c46284e84c8a966966bbf1a57c65c",
-      "image_sha256": "27f9950a5e4521a5b05dad1068c72e94979b4fcf35019faa2c78a4ac602b21e6"
     }
   },
   "add_017": {
@@ -2055,12 +2043,6 @@
       "status": "completed",
       "source_unchanged": true,
       "processing_seconds": 25.268965999945067
-    },
-    "background_whitened": {
-      "date": "2026-12-25",
-      "note": "Tô trắng phần ngoài mask, giữ nguyên chai và khung 300x400.",
-      "image_sha256_before": "18aae0388aeabdac666a91e1530cf8a51b8feb67e99deca1320c6e1dd720994a",
-      "image_sha256": "2a0ac4b7fd9def755e1cc13e24dfb4ca3d4cf48e89c0d7da99da0e505edecb63"
     }
   },
   "add_037": {
@@ -2197,12 +2179,6 @@
       "status": "completed",
       "source_unchanged": true,
       "processing_seconds": 26.76985209994018
-    },
-    "background_whitened": {
-      "date": "2026-12-25",
-      "note": "Tô trắng phần ngoài mask, giữ nguyên chai và khung 300x400.",
-      "image_sha256_before": "f2db0793ea7af6915da146504bb0c77d7844e96d760dc3981f0b7097694ff754",
-      "image_sha256": "f8cea3b6af5badb8eb2047551c1c82b18019dbee4d7454d4d599055407c4ca2e"
     }
   },
   "add_042": {
@@ -2540,12 +2516,6 @@
       "status": "completed",
       "source_unchanged": true,
       "processing_seconds": 31.95767249999335
-    },
-    "background_whitened": {
-      "date": "2026-12-25",
-      "note": "Tô trắng phần ngoài mask, giữ nguyên chai và khung 300x400.",
-      "image_sha256_before": "ade1a7edcc56fb06a2066e75808c8d88bd7b15a0586c04485658a817db241694",
-      "image_sha256": "44078d909535247bca31fdb2e231a3c7f3015992bc2f3ac4a8b86d01f6578432"
     }
   },
   "add_048": {
@@ -2682,12 +2652,6 @@
       "status": "completed",
       "source_unchanged": true,
       "processing_seconds": 32.3936789999716
-    },
-    "background_whitened": {
-      "date": "2026-12-25",
-      "note": "Tô trắng phần ngoài mask, giữ nguyên chai và khung 300x400.",
-      "image_sha256_before": "6249cd811c406cb9c2ae8a4af2514b580a1a087f206e6e672c562660ebe0fc1f",
-      "image_sha256": "37b1b5ae5e4298ebf92a6b6fd1d23ee3cd14f60b385a2c7dc498e75d245f7b72"
     }
   },
   "add_050": {
@@ -2753,12 +2717,6 @@
       "status": "completed",
       "source_unchanged": true,
       "processing_seconds": 25.880329700012226
-    },
-    "background_whitened": {
-      "date": "2026-12-25",
-      "note": "Tô trắng phần ngoài mask, giữ nguyên chai và khung 300x400.",
-      "image_sha256_before": "14b7abb319725a18b9c962306f03081b08c9e474b692d988b4cdf2227fba2a91",
-      "image_sha256": "26e885e084a5946a7958705217560b16639668f796f86ce29014e95c7a1de71f"
     }
   },
   "add_051": {
@@ -2966,12 +2924,6 @@
       "status": "completed",
       "source_unchanged": true,
       "processing_seconds": 26.917580500012264
-    },
-    "background_whitened": {
-      "date": "2026-12-25",
-      "note": "Tô trắng phần ngoài mask, giữ nguyên chai và khung 300x400.",
-      "image_sha256_before": "d94b82d240bc10f1feeed933667d40231121c1af43667522e28a8bc7e31f3fc4",
-      "image_sha256": "c4a0ef593229db46ded40e3e0e58110f738c53b9c98a9adc5231cf818c8923d4"
     }
   },
   "add_054": {
@@ -4776,12 +4728,6 @@
       "status": "completed",
       "source_unchanged": true,
       "processing_seconds": 28.734972599952016
-    },
-    "background_whitened": {
-      "date": "2026-12-25",
-      "note": "Tô trắng phần ngoài mask, giữ nguyên chai và khung 300x400.",
-      "image_sha256_before": "37f2db31fd3f39517f10ab9b9deacee7095482153dcdbe429294ee76c3999bc7",
-      "image_sha256": "da2f3b91c867f896fc83c4307b5c6af07d71cc9e212ed8714b44d55a02936c9d"
     }
   },
   "add_080": {
@@ -5814,12 +5760,6 @@
       "rembg_version": "2.0.85",
       "onnxruntime_version": "1.31.0",
       "manual_postprocessing": false
-    },
-    "background_whitened": {
-      "date": "2026-12-25",
-      "note": "Tô trắng phần ngoài mask, giữ nguyên chai và khung 300x400.",
-      "image_sha256_before": "d7cb1d539d8c229cc511fe0e59f0fae7479de9ecdf2d2223d2c3c90151c6109d",
-      "image_sha256": "fab3d9f013bbbf53a2a020d4880f10946127dd126eabd1249f4dee092d9374fc"
     }
   },
   "add_102": {
@@ -5833,12 +5773,6 @@
       "rembg_version": "2.0.85",
       "onnxruntime_version": "1.31.0",
       "manual_postprocessing": false
-    },
-    "background_whitened": {
-      "date": "2026-12-25",
-      "note": "Tô trắng phần ngoài mask, giữ nguyên chai và khung 300x400.",
-      "image_sha256_before": "e1cff12d57d05239a9161a6fa4c4f28664da2bef01be6b25904f0e0a92d729bc",
-      "image_sha256": "771609fcb24bb3bf122a5860ad785c05576c30281c1249c3ca6e736172820e9f"
     }
   },
   "add_103": {
@@ -6124,12 +6058,6 @@
       "status": "completed",
       "source_unchanged": true,
       "processing_seconds": 23.49149689998012
-    },
-    "background_whitened": {
-      "date": "2026-12-25",
-      "note": "Tô trắng phần ngoài mask, giữ nguyên chai và khung 300x400.",
-      "image_sha256_before": "64580667fb2fef1f92e3ad323a011f8b8f8370631499f8067e97565487cdf17b",
-      "image_sha256": "edfa9dcdb3f864c981a2b809003dd62add0d5177443d3b7c00281ac05bed3b80"
     }
   },
   "wine_0006": {
@@ -34395,12 +34323,6 @@
       "warnings": [],
       "source_sha256": "f39486c1a4a16d46d96f186c9e0b74955649fffdf748217ef2a1f3f581270383",
       "source_unchanged": true
-    },
-    "background_whitened": {
-      "date": "2026-12-25",
-      "note": "Tô trắng phần ngoài mask, giữ nguyên chai và khung 300x400.",
-      "image_sha256_before": "f39486c1a4a16d46d96f186c9e0b74955649fffdf748217ef2a1f3f581270383",
-      "image_sha256": "7e7b2e80bb9ec0fb4646a655e6df28927bf2ad81196a9159f8497ae2efb7ece6"
     }
   },
   "wine_0567": {
