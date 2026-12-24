@@ -68,11 +68,11 @@ class Repository:
                     raise ValueError('MongoDB runtime missing/different; run init-db explicitly')
                 snapshot = stored['snapshot']
                 # đọc 6 vector của từng ảnh từ pwh_body_features
-                rows = {f['image_id']: f['record'] for f in
+                rows = {f['image_id']: f['features'] for f in
                     self.db.pwh_body_features.find({'snapshot_id': self.sid})}
                 if set(rows) != set(snapshot['ids']):
                     raise ValueError('MongoDB feature documents differ from snapshot IDs')
-                snapshot['records'] = [rows[image_id] for image_id in snapshot['ids']]
+                snapshot['records'] = [{**r, 'features': rows[r['id']]} for r in snapshot['records']]
                 self.snapshot = snapshot
             except Exception:
                 self.close()
@@ -131,7 +131,7 @@ class Repository:
                 raise ValueError('Reviewed final mask differs: ' + record['id'])
         buffer = io.BytesIO()
         Image.fromarray(mask).save(buffer, format='PNG')
-        return {'bytes': buffer.getvalue(), 'mime': 'image/png', 'array_sha256': record['mask_array_sha256']}
+        return {'bytes': buffer.getvalue(), 'mime': 'image/png'}
 
     def check_mask(self, image, record):
         if 'mask' not in image:
@@ -150,7 +150,7 @@ class Repository:
             raise ValueError('MongoDB feature count differs')
         for r in d['records']:
             f = self.db.pwh_body_features.find_one({'_id': self.sid + ':' + r['id']})
-            if f is None or f['record'] != r:
+            if f is None or f['features'] != r['features']:
                 raise ValueError('MongoDB feature differs: ' + r['id'])
             image = self.db.images.find_one({'_id': r['id']})
             if image is None or hashlib.sha256(bytes(image['image']['bytes'])).hexdigest() != r['sha']:
@@ -184,11 +184,11 @@ class Repository:
                     width, height = opened.size
                 # ảnh gốc và mask
                 documents.append((db.images, {'_id': r['id'], 'image': {'bytes': Binary(path.read_bytes()),
-                    'filename': path.name, 'mime': 'image/jpeg', 'width': width, 'height': height, 'sha256': r['sha']},
+                    'filename': path.name, 'mime': 'image/jpeg', 'width': width, 'height': height},
                     'mask': self.mask_document(r)}))
             # đặc trưng của ảnh, nối với images qua image_id
             feature = {'_id': self.sid + ':' + r['id'], 'snapshot_id': self.sid, 'image_id': r['id'],
-                'record': r}
+                'features': r['features']}
             documents.append((db.pwh_body_features, feature))
         documents.append((db.pwh_body_indexes, index))
         missing = []
