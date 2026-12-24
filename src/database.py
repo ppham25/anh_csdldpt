@@ -63,10 +63,11 @@ class Repository:
         self._asset_stamps = {}
         if mongodb:
             try:
+                # scaler, vector đã chuẩn hóa và cây đọc từ pwh_body_indexes
                 stored = self.db.pwh_body_indexes.find_one({'_id': self.sid})
-                if stored is None or identity(stored['snapshot']) != self.sid:
-                    raise ValueError('MongoDB runtime missing/different; run init-db explicitly')
-                snapshot = stored['snapshot']
+                if stored is None or stored != self.index_document():
+                    raise ValueError('MongoDB index missing/different; run init-db explicitly')
+                snapshot = {**d, **{k: stored[k] for k in ('ids', 'scalers', 'blocks', 'tree')}}
                 # đọc 6 vector của từng ảnh từ pwh_body_features
                 rows = {f['image_id']: f['features'] for f in
                     self.db.pwh_body_features.find({'snapshot_id': self.sid})}
@@ -88,8 +89,7 @@ class Repository:
 
     def check_database(self):
         if self.mongodb:
-            row = self.db.pwh_body_indexes.find_one({'_id': self.sid}, {'snapshot.model_id': 1})
-            if row is None or row['snapshot']['model_id'] != self.snapshot['model_id']:
+            if self.db.pwh_body_indexes.find_one({'_id': self.sid}, {'_id': 1}) is None:
                 raise ValueError('MongoDB snapshot is no longer available')
 
     def asset(self, image_id, kind='image', verify=True):
@@ -139,11 +139,16 @@ class Repository:
         with Image.open(io.BytesIO(bytes(image['mask']['bytes']))) as opened:
             return array_hash(np.array(opened)) == record['mask_array_sha256']
 
+    # document chỉ mục: chỉ giữ phần dùng chung để tìm kiếm
+    def index_document(self):
+        d = self.snapshot
+        return {'_id': self.sid, 'ids': d['ids'], 'scalers': d['scalers'], 'blocks': d['blocks'], 'tree': d['tree']}
+
     def verify_database(self):
         # đọc lại từ DB để kiểm tra đã lưu đúng
         d = self.snapshot
         stored = self.db.pwh_body_indexes.find_one({'_id': self.sid})
-        if stored is None or identity(stored['snapshot']) != self.sid:
+        if stored is None or stored != self.index_document():
             raise ValueError('MongoDB snapshot differs')
         count = self.db.pwh_body_features.count_documents({'snapshot_id': self.sid})
         if count != len(d['ids']):
@@ -163,7 +168,7 @@ class Repository:
         # Lưu DB (lệnh init-db): chỉ thêm phần còn thiếu, không ghi đè
         from bson import Binary, BSON
         db, d = (self.db, self.snapshot)
-        index = {'_id': self.sid, 'snapshot': d}
+        index = self.index_document()
         if len(BSON.encode(index)) >= 16 * 1024 * 1024:
             raise ValueError('Runtime exceeds MongoDB document size limit')
         documents = []

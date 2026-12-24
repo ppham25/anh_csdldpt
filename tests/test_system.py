@@ -101,8 +101,8 @@ class DatabaseTests(unittest.TestCase):
                 self.assertEqual(second['writes'], 0)
                 self.assertEqual(len(db.images.documents), 500)
                 self.assertEqual(len(db.pwh_body_features.documents), 500)
-                self.assertEqual(identity(db.pwh_body_indexes.documents[repository.sid]['snapshot']),
-                    repository.sid)
+                self.assertEqual(db.pwh_body_indexes.documents[repository.sid],
+                    repository.index_document())
         finally:
             repository.close()
 
