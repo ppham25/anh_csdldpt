@@ -8,7 +8,7 @@ import features
 from database import Repository
 
 TEN_BO = {'global_color': 'HSV128 (màu cả chai)', 'regions': 'HSV384 (màu 3 dải)', 'shape': 'Shape9 (hình dạng)',
-    'glcm': 'GLCM4 (kết cấu)', 'joint': 'PWH192 (màu bỏ phiếu)', 'body_conditional': 'C10 (màu thân)'}
+    'glcm': 'GLCM4 (kết cấu)', 'joint': 'PWH192 (màu đếm mềm)', 'body_conditional': 'C10 (màu thân)'}
 DAI = ('trên', 'giữa', 'dưới')
 
 
@@ -86,8 +86,8 @@ class SoSanhTab:
             o = ttk.Label(hang_anh, text=('Ảnh gốc', 'Mask', 'Đã tách nền')[cot % 3], compound='bottom')
             o.grid(row=0, column=cot, padx=(24 if cot == 3 else 4, 4))
             self.o_anh.append(o)
-        self.bang_d = self.tao_bang(khung, 7, (('Bộ đặc trưng', 260), ('Khoảng cách', 110),
-            ('Đã chuẩn hóa', 130), ('Trọng số', 110), ('Góp vào D', 130)))
+        self.bang_d = self.tao_bang(khung, 7, (('Bộ đặc trưng', 260), ('Độ khác', 130),
+            ('Trọng số', 110), ('Góp vào D', 130)))
         dong = ttk.Frame(khung)
         dong.pack(fill='x', pady=(6, 2))
         ttk.Label(dong, text='Xem từng số của bộ:').pack(side='left', padx=5)
@@ -95,7 +95,7 @@ class SoSanhTab:
         chon_bo = ttk.Combobox(dong, textvariable=self.bo, state='readonly', width=28, values=list(TEN_BO.values()))
         chon_bo.pack(side='left')
         chon_bo.bind('<<ComboboxSelected>>', lambda _: self.hien_vector())
-        self.bang_v = self.tao_bang(khung, 9, (('Thứ tự', 60), ('Ý nghĩa', 380), ('A thô', 120),
+        self.bang_v = self.tao_bang(khung, 9, (('Ý nghĩa', 380), ('A thô', 120),
             ('A chuẩn hóa', 120), ('B thô', 120), ('B chuẩn hóa', 120)), gian=True)
 
     def tao_bang(self, cha, cao, cot, gian=False):
@@ -142,9 +142,8 @@ class SoSanhTab:
         kq = self.ket_qua
         self.bang_d.delete(*self.bang_d.get_children())
         for bo, w, g in zip(features.KEYS, features.WEIGHTS, kq['dong_gop']):
-            self.bang_d.insert('', 'end', values=(TEN_BO[bo], 'L2' if bo in ('shape', 'glcm') else 'L1',
-                f'{g / w:.4f}', f'{w:.2f}', f'{g:.4f}'))
-        self.bang_d.insert('', 'end', values=('Tổng D', '', '', '1.00', f"{kq['D']:.4f}"))
+            self.bang_d.insert('', 'end', values=(TEN_BO[bo], f'{g / w:.4f}', f'{w:.2f}', f'{g:.4f}'))
+        self.bang_d.insert('', 'end', values=('Tổng D', '', '1.00', f"{kq['D']:.4f}"))
         nguon = 'MongoDB' if kho.mongodb else 'file'
         self.tong.set(f"D = {kq['D']:.4f} (nhỏ là giống)   S = 1/(1+D) = {kq['S']:.4f}   Đọc từ {nguon}")
         self.hien_vector()
@@ -156,7 +155,7 @@ class SoSanhTab:
         bo = next(k for k, ten in TEN_BO.items() if ten == self.bo.get())
         cot = [v[bo] for cap in zip(self.ket_qua['tho'], self.ket_qua['chuan']) for v in cap]
         for i, so in enumerate(zip(*cot)):
-            self.bang_v.insert('', 'end', values=(i, y_nghia(bo, i), *(f'{x:.4f}' for x in so)))
+            self.bang_v.insert('', 'end', values=(y_nghia(bo, i), *(f'{x:.4f}' for x in so)))
 
     def dong(self):
         if self.kho is not None:
